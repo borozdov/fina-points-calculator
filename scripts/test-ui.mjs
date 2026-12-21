@@ -210,8 +210,40 @@ async function mobileScreen() {
         assert.deepEqual(issues, [], label);
     }
 
-    await resize(320, 568);
+    // Проверяем реальные строки кнопок после изменения стиля, бассейна и поворота.
+    async function distanceRows() {
+        await settle(page);
+        return page.locator('#event-grid span:visible').evaluateAll(buttons => {
+            const rows = new Map();
+            for (const button of buttons) {
+                const y = Math.round(button.getBoundingClientRect().top);
+                if (!rows.has(y)) rows.set(y, []);
+                rows.get(y).push(button.textContent);
+            }
+            return [...rows.values()];
+        });
+    }
+    const freestyle = [['50', '100', '200'], ['400', '800', '1500']];
+    await resize(692, 726);
     await page.goto(origin);
+    assert.deepEqual(await distanceRows(), freestyle);
+    await page.click('#event-grid input[value="1500m Freestyle"] + span');
+    await page.click('input[value=LCM] + span');
+    await page.click('input[value=Women] + span');
+    for (const [w, h] of [[390, 844], [844, 390], [568, 320], [320, 568]]) {
+        await resize(w, h);
+        assert.deepEqual(await distanceRows(), freestyle);
+        assert.equal(await page.inputValue('#event-grid input:checked'), '1500m Freestyle');
+        await check('Вольный стиль ' + w + '×' + h);
+    }
+    await resize(692, 726);
+    for (const style of ['Backstroke', 'Breaststroke', 'Butterfly', 'Medley']) {
+        await page.click('input[value="' + style + '"] + span');
+        assert.deepEqual(await distanceRows(), [style === 'Medley' ? ['200', '400'] : ['50', '100', '200']]);
+    }
+    await page.click('#reset');
+    await resize(320, 568);
+    assert.deepEqual(await distanceRows(), freestyle);
     await check('Маленький экран');
     await page.fill('#t-quick', '1:61.09');
     assert.ok(await page.isVisible('#error'));

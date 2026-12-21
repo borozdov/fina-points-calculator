@@ -119,6 +119,22 @@
     .pickers svg { position: absolute; right: 8px; top: 50%; width: 15px; transform: translateY(-50%) rotate(90deg); pointer-events: none }
 }
 
+/* В узкой колонке оставляем место для второго ряда дистанций. */
+@container phone (width <= 500px) and (height >= 550px) {
+    .workspace:has(input[value="Freestyle"]:checked) {
+        --space: clamp(4px, 6cqh - 43px, 14px);
+        :is(#style-grid, #event-grid) { row-gap: 4px }
+    }
+}
+@container phone (width <= 500px) and (665px <= height < 740px) {
+    .workspace:has(input[value="Freestyle"]:checked) {
+        .hero { padding-block: 4px }
+        .metric { margin: 0 }
+        #result { padding-block: 0 4px }
+        .line { min-height: 26px }
+    }
+}
+
 /* На средних экранах остаются те же кнопки с полными названиями. */
 @container phone (height < 800px) {
     .pair legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
@@ -167,6 +183,16 @@
 @container phone (height < 565px) and ((width < 560px) or (height < 315px)) {
     .choices > fieldset:not(.mode) { display: none }
     .pickers { display: grid }
+}
+/* В низком окне освобождаем место для шести кнопок дистанций за счёт выбора стиля. */
+@container phone ((width < 448px) and (550px <= height < 610px)) or
+                 ((width >= 448px) and (315px <= height < 360px)) or
+                 ((448px <= width < 560px) and (360px <= height < 565px)) {
+    .choices:has(input[value="Freestyle"]:checked) {
+        fieldset:has(#style-grid), .pickers label:has(#event-select) { display: none }
+        fieldset:has(#event-grid) { display: block }
+        .pickers { display: grid; grid-template-columns: 1fr; grid-row: 3 }
+    }
 }
 @container phone (width < 448px) and (height < 480px) {
     .top, .workspace { --space: 4px }
@@ -285,7 +311,7 @@
     #targets button { font-size: 10px }
     .bar .product img { width: 24px; height: 24px }
 }
-@container phone (min-width: 448px) and (min-height: 388px) and (max-height: 660px) {
+@container phone (min-width: 448px) and (min-height: 425px) and (max-height: 660px) {
     .choices legend:not(.sr-only) { position: static; width: auto; height: auto; clip-path: none; margin-bottom: 4px }
     .choices { align-content: space-between }
 }

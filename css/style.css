@@ -115,6 +115,10 @@ legend, .entry-label { color: var(--bz-soft); font-weight: var(--bz-weight-label
 .mode .options :checked + span { background: var(--bz-ink); color: var(--bz-canvas) }
 .pair { gap: 24px }
 #style-grid label { flex: 1 1 auto }
+form:has(input[value="Freestyle"]:checked) #event-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
 #event-grid span { font: 500 15px/1 var(--bz-font-mono); font-variant-numeric: tabular-nums }
 .entry-label { height: 22px; margin-bottom: 8px }
 .entry-label .quiet, #reset { font-size: 13px }
@@ -305,6 +309,14 @@ dialog > .btn { width: 100%; margin-top: 12px }
     .footer { padding-block: 8px }
     .hero { min-height: 172px; padding-block: 20px }
     #result, #guide { padding-block: 8px 10px }
+}
+@media (min-width:901px) and (620px < height <= 960px) {
+    .workspace:has(input[value="Freestyle"]:checked) {
+        padding-block: clamp(8px, 15vh - 100px, 32px) 8px;
+        .title-row { margin-bottom: clamp(8px, 10vh - 64px, 24px) }
+        form { gap: clamp(8px, 10vh - 66px, 16px) }
+        .input-box { height: clamp(54px, 20vh - 90px, 72px) }
+    }
 }
 @media (max-width:900px) {
     .bar { min-height: 68px }
