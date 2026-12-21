@@ -6,6 +6,7 @@
   "description": "FINA Points Calculator Android wrapper",
   "scripts": {
     "check": "node scripts/check-basetimes.mjs && npm test",
+    "build:icons": "node scripts/build-icons.mjs",
     "build:pages": "node scripts/build-pages.mjs",
     "build:checked": "node scripts/check-basetimes.mjs && npm run build:pages && npm test",
     "build:site": "npm run build:checked && node scripts/build-www.mjs --site",
@@ -32,6 +33,7 @@
     "@capacitor/assets": "3.0.5",
     "@capacitor/cli": "8.3.4",
     "axe-core": "4.14.1",
-    "playwright": "1.66.0"
+    "playwright": "1.66.0",
+    "sharp": "0.32.6"
   }
 }

@@ -62,7 +62,7 @@ h3 { font-size: 16px; margin: 20px 0 4px }
 }
 .bar { min-height: 80px }
 .product { font-size: 23px; font-weight: var(--bz-weight-display); line-height: 1; gap: 12px }
-.product img { border-radius: 7px; outline: 1px solid var(--bz-line) }
+.product img { border-radius: 16%; outline: 1px solid var(--bz-line) }
 .bar nav { gap: 28px; font-size: 15px; color: var(--bz-soft) }
 .bar nav button, .bar nav a { font-weight: var(--bz-weight-label) }
 .tools { position: relative; padding-left: 16px }
@@ -343,7 +343,7 @@ dialog > .btn { width: 100%; margin-top: 12px }
 @media (max-width:700px) {
     :root { --edge: 16px }
     .product { font-size: 19px; gap: 8px }
-    .product img { height: 28px; width: 28px; border-radius: 5px }
+    .product img { height: 28px; width: 28px }
     .bar { min-height: 60px }
     .bar nav { gap: 0 }
     .bar nav > :is(button, a) { width: 44px; position: relative }

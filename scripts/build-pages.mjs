@@ -82,9 +82,9 @@ async function page(path, heading, description, body, { title = heading + ' | ' 
     <meta name="theme-color" id="meta-theme-color" content="#0d0d0d">
     <meta name="format-detection" content="telephone=no">
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
-    <link rel="icon" href="/assets/img/icon-192.png" sizes="192x192" type="image/png">
-    <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+    <link rel="icon" href="/assets/img/favicon.png" sizes="120x120" type="image/png">
+    <link rel="icon" href="/assets/img/icon.svg" sizes="any" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
     <script src="/js/theme.js"></script>
     <link rel="preload" href="/assets/fonts/BorozdovDisplay-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>

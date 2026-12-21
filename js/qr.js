@@ -1,5 +1,6 @@
 import { copyLink, native, toast } from './ui/common.js';
 import { trackGoal } from './helpers/analytics.js';
+import { markPath, markStroke } from './data/mark.js';
 
 const url = 'https://fina.borozdov.ru/';
 
@@ -73,12 +74,16 @@ function renderQR() {
         ctx.fillRect(sx + pad, sy + pad, sSize - pad * 2, sSize - pad * 2);
     }
     ctx.fillStyle = TITAN;
-    // Геометрия той же F, что и в assets/img/icon.svg.
     ctx.save();
     ctx.translate(sx + pad, sy + pad);
-    const scale = (sSize - pad * 2) / 64;
+    const scale = (sSize - pad * 2) / 100;
     ctx.scale(scale, scale);
-    ctx.fill(new Path2D('M18.946 51.84V12.16H45.054V18.906H27.083V29.986H43.301V36.617H27.083V51.84Z'));
+    const mark = new Path2D(markPath);
+    ctx.fill(mark);
+    ctx.strokeStyle = TITAN;
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = markStroke;
+    ctx.stroke(mark);
     ctx.restore();
     container.replaceChildren();
     container.appendChild(canvas);
