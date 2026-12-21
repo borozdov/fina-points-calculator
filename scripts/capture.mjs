@@ -44,6 +44,7 @@ try {
         <link rel="stylesheet" href="/css/style.css"><style>
             body {position:relative; isolation:isolate; justify-content:space-between; align-items:start; padding:64px 72px; background:var(--bz-inset); overflow:hidden}
             .product {font-size:40px;gap:18px} h1 {font-size:86px;line-height:1.04;font-weight:900}
+            .product img {border-radius:16%;outline:1px solid var(--bz-line)}
             .wave {inset: 0 -6% -8% 34%;opacity:.62}
             .line {min-height:32px;color:var(--bz-muted);font-size:26px;font-weight:500}
             .signature {width:216px;height:26px}

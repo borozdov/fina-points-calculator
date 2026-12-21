@@ -220,7 +220,7 @@
 
 @container phone (width < 318px) {
     .top, .workspace { --edge: 8px }
-    .product img, #mobile-update svg { display: none }
+    .product svg, #mobile-update svg { display: none }
     .mode .options span { gap: 4px; font-size: 14px }
 }
 
@@ -321,7 +321,7 @@
     .input-box { font-size: 19px; padding-left: 6px }
     .metric-label, .context { font-size: 11px }
     #targets button { font-size: 10px }
-    .bar .product img { width: 24px; height: 24px }
+    .bar .product svg { width: 24px; height: 24px }
 }
 @container phone (min-width: 448px) and (min-height: 425px) and (max-height: 660px) {
     .choices legend:not(.sr-only) { position: static; width: auto; height: auto; clip-path: none; margin-bottom: 4px }

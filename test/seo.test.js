@@ -96,6 +96,15 @@ test('Одна каноническая ссылка, уникальные на�
     }
 });
 
+test('В шапке каждой страницы стоит отдельная F, во вкладке остаётся иконка приложения', () => {
+    for (const html of [...routes.map(page), page('/qr/'), read('404.html')]) {
+        const product = html.match(/<a class="product"[^>]*>([\s\S]*?)<\/a>/)[1];
+        assert.ok(product.includes('href="/assets/img/icons.svg#fina"'));
+        assert.ok(!product.includes('/assets/img/icon.svg'));
+        assert.ok(html.includes('rel="icon" href="/assets/img/icon.svg"'));
+    }
+});
+
 test('Сайт и блог автора доступны из подвала всех страниц', () => {
     const pages = [...routes.map(page), page('/qr/'), read('404.html')];
     for (const html of pages) {

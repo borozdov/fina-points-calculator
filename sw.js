@@ -1,6 +1,6 @@
 // Обновление вступает в силу по кнопке или когда закрыты все вкладки.
 importScripts('/js/table-paths.js');
-const CACHE_NAME = 'fina-calc-v39';
+const CACHE_NAME = 'fina-calc-v40';
 const ASSETS = [
     '/', '/qr/', '/404.html', '/favicon.ico', '/manifest.json',
     '/excel/fina-points-calculator.xlsx', '/excel/base-times.csv', '/excel/fina-points.csv', '/excel/ranks.csv',
