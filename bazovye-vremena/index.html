@@ -1,167 +1,112 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="dark">
-
+<html lang="ru" data-theme="obsidian">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <base href="/">
-
-    <title>Базовые времена FINA 2026 — таблица для бассейнов 25 и 50 м</title>
-    <meta name="description" content="Базовые времена World Aquatics (FINA) редакции 2026: все 70 дистанций для бассейнов 25 и 50 м, мужчины и женщины. Из этих секунд считаются очки, и ровно они дают 1000.">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Базовые времена FINA | FINA Points</title>
+    <meta name="description" content="Базовые времена World Aquatics для всех 70 вариантов расчёта в бассейнах 25 и 50 м.">
     <link rel="canonical" href="https://fina.borozdov.ru/bazovye-vremena/">
-    <meta name="robots" content="index, follow">
-
     <meta property="og:type" content="article">
-    <meta property="og:title" content="Базовые времена FINA 2026 — таблица для бассейнов 25 и 50 м">
-    <meta property="og:description" content="Базовые времена World Aquatics (FINA) редакции 2026: все 70 дистанций для бассейнов 25 и 50 м, мужчины и женщины. Из этих секунд считаются очки, и ровно они дают 1000.">
+    <meta property="og:title" content="Базовые времена FINA | FINA Points">
+    <meta property="og:description" content="Базовые времена World Aquatics для всех 70 вариантов расчёта в бассейнах 25 и 50 м.">
     <meta property="og:url" content="https://fina.borozdov.ru/bazovye-vremena/">
+    <meta property="og:image" content="https://fina.borozdov.ru/assets/img/og-card.png">
     <meta property="og:locale" content="ru_RU">
-    <meta property="og:site_name" content="FINA Points Borozdov">
-
-    <link rel="icon" href="/favicon.ico" sizes="32x32">
-    <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
     <meta name="theme-color" id="meta-theme-color" content="#0d0d0d">
-    <meta name="color-scheme" content="dark light">
     <meta name="format-detection" content="telephone=no">
-
-    <script>
-        (function () {
-            try {
-                var stored = localStorage.getItem('fina_lik');
-                var theme = (stored === 'dark' || stored === 'light')
-                    ? stored
-                    : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-                document.documentElement.setAttribute('data-theme', theme);
-                var mt = document.getElementById('meta-theme-color');
-                if (mt) mt.content = theme === 'light' ? '#fafafa' : '#0d0d0d';
-            } catch (e) { }
-        })();
-    </script>
-    <link rel="stylesheet" href="css/pages.css">
-
-    <script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-        {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Калькулятор очков FINA",
-            "item": "https://fina.borozdov.ru/"
-        },
-        {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Базовые времена"
-        }
-    ]
-}
-    </script>
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+    <script src="/js/theme.js"></script>
+    <link rel="preload" href="/assets/fonts/BorozdovDisplay-Medium.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/fonts.css">
+    <link rel="stylesheet" href="/css/tokens.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/pages.css">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Калькулятор","item":"https://fina.borozdov.ru/"},{"@type":"ListItem","position":2,"name":"Базовые времена FINA","item":"https://fina.borozdov.ru/bazovye-vremena/"}]}</script>
+    <script type="module" src="/js/pages.js"></script>
 </head>
-
 <body>
-    <div class="wrap">
-        <header class="head">
-            <a class="logo" href="/">
-                <span class="logo-top">FINA POINTS</span>
-                <span class="logo-bottom">BY BOROZDOV</span>
-            </a>
-            <a class="calc-link" href="/">Калькулятор</a>
-        </header>
-
-        <nav class="crumbs" aria-label="Хлебные крошки">
-            <a href="/">Калькулятор очков FINA</a><span class="sep" aria-hidden="true">/</span>
-            <span aria-current="page">Базовые времена</span>
+    <header class="top">
+        <div class="wrap bar">
+            <a class="product" href="/" aria-label="FINA Points, главная"><img width="36" height="36" src="/assets/img/icon.svg" alt="">FINA Points</a>
+            <nav aria-label="Приложение">
+                <a class="back" href="/"><svg aria-hidden="true"><use href="/assets/img/icons.svg#back"/></svg>Калькулятор</a>
+                <button class="icon-btn" type="button" id="theme-toggle" aria-label="Переключить тему"><svg class="when-dark" aria-hidden="true"><use href="/assets/img/icons.svg#sun"/></svg><svg class="when-light" aria-hidden="true"><use href="/assets/img/icons.svg#moon"/></svg></button>
+            </nav>
+        </div>
+    </header>
+    <main class="wrap article">
+        <nav class="crumbs" aria-label="Навигация">
+            <a href="/">Калькулятор</a> /
+            <span aria-current="page">Базовые времена FINA</span>
         </nav>
-
-        <h1>Базовые времена FINA 2026</h1>
-
-        <p class="lead">
-            Базовое время — та секунда, из которой считается ровно 1000 очков. Это мировой рекорд,
-            утверждённый на дату начала действия таблицы, поэтому у каждой редакции свой срок,
-            и у двух бассейнов он разный: 25 м обновляется 1 сентября, 50 м — 1 января.
-        </p>
-        <p class="lead">
-            Система после переименования федерации в 2023 году официально называется
-            World Aquatics Points; в России её по-прежнему ищут как «очки FINA».
-            <a href="https://resources.fina.org/fina/document/2026/09/05/9b48fb98-233c-4ce9-b67b-bc6163319bbd/Points-Base-times-SCM-and-LCM-2026_09.2026.pdf" rel="nofollow noopener">Официальный PDF</a>.
-        </p>
-
-        <h2>Бассейн 25 м</h2>
-        <p class="note">SCM (25 м) 2026, действует с 01.09.2026 по 31.08.2027.</p>
-        <div class="scroll">
+        <h1>Базовые времена FINA</h1>
+        <p>Базовое время даёт ровно 1000 очков. Его фиксируют по утверждённому мировому рекорду на дату отсечения для каждого бассейна.</p>
+        <p>Формула World Aquatics <code>P = 1000 × (B / T)³</code> использует базовое время B и результат заплыва T. Дробную часть очков отбрасывают.</p>
+        <div class="links"><a href="https://resources.fina.org/fina/document/2026/09/05/9b48fb98-233c-4ce9-b67b-bc6163319bbd/Points-Base-times-SCM-and-LCM-2026_09.2026.pdf" rel="noopener">Официальный PDF</a><a href="/tablica-ochkov/">Таблицы очков</a></div>
+        <h2>Бассейн 25 м</h2><p class="note">SCM (25 м) 2026 · 01.09.2026 — 31.08.2027</p>
+        <div class="scroll" role="region" aria-label="SCM (25 м) 2026 · 01.09.2026 — 31.08.2027" tabindex="0">
             <table>
-                <thead>
-                    <tr><th scope="col">Дистанция</th><th scope="col">Мужчины</th><th scope="col">Женщины</th></tr>
-                </thead>
+                <thead><tr><th scope="col">Дистанция</th><th scope="col">Мужчины</th><th scope="col">Женщины</th></tr></thead>
                 <tbody>
-                    <tr><th scope="row">вольный стиль 50 м</th><td><span class="num">19.90</span></td><td><span class="num">22.83</span></td></tr>
-                    <tr><th scope="row">вольный стиль 100 м</th><td><span class="num">44.84</span></td><td><span class="num">49.93</span></td></tr>
-                    <tr><th scope="row">вольный стиль 200 м</th><td><span class="num">1:38.61</span></td><td><span class="num">1:49.36</span></td></tr>
-                    <tr><th scope="row">вольный стиль 400 м</th><td><span class="num">3:32.25</span></td><td><span class="num">3:50.25</span></td></tr>
-                    <tr><th scope="row">вольный стиль 800 м</th><td><span class="num">7:20.46</span></td><td><span class="num">7:54.00</span></td></tr>
-                    <tr><th scope="row">вольный стиль 1500 м</th><td><span class="num">14:06.88</span></td><td><span class="num">15:08.24</span></td></tr>
-                    <tr><th scope="row">на спине 50 м</th><td><span class="num">22.11</span></td><td><span class="num">25.23</span></td></tr>
-                    <tr><th scope="row">на спине 100 м</th><td><span class="num">48.16</span></td><td><span class="num">54.02</span></td></tr>
-                    <tr><th scope="row">на спине 200 м</th><td><span class="num">1:45.12</span></td><td><span class="num">1:57.33</span></td></tr>
-                    <tr><th scope="row">брасс 50 м</th><td><span class="num">24.95</span></td><td><span class="num">28.37</span></td></tr>
-                    <tr><th scope="row">брасс 100 м</th><td><span class="num">55.28</span></td><td><span class="num">1:02.36</span></td></tr>
-                    <tr><th scope="row">брасс 200 м</th><td><span class="num">1:59.52</span></td><td><span class="num">2:12.50</span></td></tr>
-                    <tr><th scope="row">баттерфляй 50 м</th><td><span class="num">21.32</span></td><td><span class="num">23.72</span></td></tr>
-                    <tr><th scope="row">баттерфляй 100 м</th><td><span class="num">47.68</span></td><td><span class="num">52.71</span></td></tr>
-                    <tr><th scope="row">баттерфляй 200 м</th><td><span class="num">1:46.85</span></td><td><span class="num">1:59.32</span></td></tr>
-                    <tr><th scope="row">комплексное плавание 100 м</th><td><span class="num">49.28</span></td><td><span class="num">55.11</span></td></tr>
-                    <tr><th scope="row">комплексное плавание 200 м</th><td><span class="num">1:48.88</span></td><td><span class="num">2:01.63</span></td></tr>
-                    <tr><th scope="row">комплексное плавание 400 м</th><td><span class="num">3:54.81</span></td><td><span class="num">4:15.48</span></td></tr>
+                    <tr><th scope="row"><a href="/tablica-ochkov/scm/50-volnyy-stil/">50 м · вольный стиль</a></th><td><a href="/?pool=scm&amp;sex=m&amp;stroke=free&amp;d=50&amp;mode=time&amp;t=19.9" aria-label="Открыть расчёт · Мужчины · 19.90">19.90</a></td><td><a href="/?pool=scm&amp;sex=f&amp;stroke=free&amp;d=50&amp;mode=time&amp;t=22.83" aria-label="Открыть расчёт · Женщины · 22.83">22.83</a></td></tr>
+                    <tr><th scope="row"><a href="/tablica-ochkov/scm/100-volnyy-stil/">100 м · вольный стиль</a></th><td><a href="/?pool=scm&amp;sex=m&amp;stroke=free&amp;d=100&amp;mode=time&amp;t=44.84" aria-label="Открыть расчёт · Мужчины · 44.84">44.84</a></td><td><a href="/?pool=scm&amp;sex=f&amp;stroke=free&amp;d=100&amp;mode=time&amp;t=49.93" aria-label="Открыть расчёт · Женщины · 49.93">49.93</a></td></tr>
+                    <tr><th scope="row"><a href="/tablica-ochkov/scm/200-volnyy-stil/">200 м · вольный стиль</a></th><td><a href="/?pool=scm&amp;sex=m&amp;stroke=free&amp;d=200&amp;mode=time&amp;t=98.61" aria-label="Открыть расчёт · Мужчины · 1:38.61">1:38.61</a></td><td><a href="/?pool=scm&amp;sex=f&amp;stroke=free&amp;d=200&amp;mode=time&amp;t=109.36" aria-label="Открыть расчёт · Женщины · 1:49.36">1:49.36</a></td></tr>
+                    <tr><th scope="row"><a href="/tablica-ochkov/scm/400-volnyy-stil/">400 м · вольный стиль</a></th><td><a href="/?pool=scm&amp;sex=m&amp;stroke=free&amp;d=400&amp;mode=time&amp;t=212.25" aria-label="Открыть расчёт · Мужчины · 3:32.25">3:32.25</a></td><td><a href="/?pool=scm&amp;sex=f&amp;stroke=free&amp;d=400&amp;mode=time&amp;t=230.25" aria-label="Открыть расчёт · Женщины · 3:50.25">3:50.25</a></td></tr>
+                    <tr><th scope="row"><a href="/tablica-ochkov/scm/800-volnyy-stil/">800 м · вольный стиль</a></th><td><a href="/?pool=scm&amp;sex=m&amp;stroke=free&amp;d=800&amp;mode=time&amp;t=440.46" aria-label="Открыть расчёт · Мужчины · 7:20.46">7:20.46</a></td><td><a href="/?pool=scm&amp;sex=f&amp;stroke=free&amp;d=800&amp;mode=time&amp;t=474" aria-label="Открыть расчёт · Женщины · 7:54.00">7:54.00</a></td></tr>
+                    <tr><th scope="row"><a href="/tablica-ochkov/scm/1500-volnyy-stil/">1500 м · вольный стиль</a></th><td><a href="/?pool=scm&amp;sex=m&amp;stroke=free&amp;d=1500&amp;mode=time&amp;t=846.88" aria-label="Открыть расчёт · Мужчины · 14:06.88">14:06.88</a></td><td><a href="/?pool=scm&amp;sex=f&amp;stroke=free&amp;d=1500&amp;mode=time&amp;t=908.24" aria-label="Открыть расчёт · Женщины · 15:08.24">15:08.24</a></td></tr>
+                    <tr><th scope="row"><a href="/tablica-ochkov/scm/50-na-spine/">50 м · на спине</a></th><td><a href="/?pool=scm&amp;sex=m&amp;stroke=back&amp;d=50&amp;mode=time&amp;t=22.11" aria-label="Открыть расчёт · Мужчины · 22.11">22.11</a></td><td><a href="/?pool=scm&amp;sex=f&amp;stroke=back&amp;d=50&amp;mode=time&amp;t=25.23" aria-label="Открыть расчёт · Женщины · 25.23">25.23</a></td></tr>
+                    <tr><th scope="row"><a href="/tablica-ochkov/scm/100-na-spine/">100 м · на спине</a></th><td><a href="/?pool=scm&amp;sex=m&amp;stroke=back&amp;d=100&amp;mode=time&amp;t=48.16" aria-label="Открыть расчёт · Мужчины · 48.16">48.16</a></td><td><a href="/?pool=scm&amp;sex=f&amp;stroke=back&amp;d=100&amp;mode=time&amp;t=54.02" aria-label="Открыть расчёт · Женщины · 54.02">54.02</a></td></tr>
+                    <tr><th scope="row"><a href="/tablica-ochkov/scm/200-na-spine/">200 м · на спине</a></th><td><a href="/?pool=scm&amp;sex=m&amp;stroke=back&amp;d=200&amp;mode=time&amp;t=105.12" aria-label="Открыть расчёт · Мужчины · 1:45.12">1:45.12</a></td><td><a href="/?pool=scm&amp;sex=f&amp;stroke=back&amp;d=200&amp;mode=time&amp;t=117.33" aria-label="Открыть расчёт · Женщины · 1:57.33">1:57.33</a></td></tr>
+                    <tr><th scope="row"><a href="/tablica-ochkov/scm/50-brass/">50 м · брасс</a></th><td><a href="/?pool=scm&amp;sex=m&amp;stroke=breast&amp;d=50&amp;mode=time&amp;t=24.95" aria-label="Открыть расчёт · Мужчины · 24.95">24.95</a></td><td><a href="/?pool=scm&amp;sex=f&amp;stroke=breast&amp;d=50&amp;mode=time&amp;t=28.37" aria-label="Открыть расчёт · Женщины · 28.37">28.37</a></td></tr>
+                    <tr><th scope="row"><a href="/tablica-ochkov/scm/100-brass/">100 м · брасс</a></th><td><a href="/?pool=scm&amp;sex=m&amp;stroke=breast&amp;d=100&amp;mode=time&amp;t=55.28" aria-label="Открыть расчёт · Мужчины · 55.28">55.28</a></td><td><a href="/?pool=scm&amp;sex=f&amp;stroke=breast&amp;d=100&amp;mode=time&amp;t=62.36" aria-label="Открыть расчёт · Женщины · 1:02.36">1:02.36</a></td></tr>
+                    <tr><th scope="row"><a href="/tablica-ochkov/scm/200-brass/">200 м · брасс</a></th><td><a href="/?pool=scm&amp;sex=m&amp;stroke=breast&amp;d=200&amp;mode=time&amp;t=119.52" aria-label="Открыть расчёт · Мужчины · 1:59.52">1:59.52</a></td><td><a href="/?pool=scm&amp;sex=f&amp;stroke=breast&amp;d=200&amp;mode=time&amp;t=132.5" aria-label="Открыть расчёт · Женщины · 2:12.50">2:12.50</a></td></tr>
+                    <tr><th scope="row"><a href="/tablica-ochkov/scm/50-batterflyay/">50 м · баттерфляй</a></th><td><a href="/?pool=scm&amp;sex=m&amp;stroke=fly&amp;d=50&amp;mode=time&amp;t=21.32" aria-label="Открыть расчёт · Мужчины · 21.32">21.32</a></td><td><a href="/?pool=scm&amp;sex=f&amp;stroke=fly&amp;d=50&amp;mode=time&amp;t=23.72" aria-label="Открыть расчёт · Женщины · 23.72">23.72</a></td></tr>
+                    <tr><th scope="row"><a href="/tablica-ochkov/scm/100-batterflyay/">100 м · баттерфляй</a></th><td><a href="/?pool=scm&amp;sex=m&amp;stroke=fly&amp;d=100&amp;mode=time&amp;t=47.68" aria-label="Открыть расчёт · Мужчины · 47.68">47.68</a></td><td><a href="/?pool=scm&amp;sex=f&amp;stroke=fly&amp;d=100&amp;mode=time&amp;t=52.71" aria-label="Открыть расчёт · Женщины · 52.71">52.71</a></td></tr>
+                    <tr><th scope="row"><a href="/tablica-ochkov/scm/200-batterflyay/">200 м · баттерфляй</a></th><td><a href="/?pool=scm&amp;sex=m&amp;stroke=fly&amp;d=200&amp;mode=time&amp;t=106.85" aria-label="Открыть расчёт · Мужчины · 1:46.85">1:46.85</a></td><td><a href="/?pool=scm&amp;sex=f&amp;stroke=fly&amp;d=200&amp;mode=time&amp;t=119.32" aria-label="Открыть расчёт · Женщины · 1:59.32">1:59.32</a></td></tr>
+                    <tr><th scope="row"><a href="/tablica-ochkov/scm/100-kompleks/">100 м · комплекс</a></th><td><a href="/?pool=scm&amp;sex=m&amp;stroke=medley&amp;d=100&amp;mode=time&amp;t=49.28" aria-label="Открыть расчёт · Мужчины · 49.28">49.28</a></td><td><a href="/?pool=scm&amp;sex=f&amp;stroke=medley&amp;d=100&amp;mode=time&amp;t=55.11" aria-label="Открыть расчёт · Женщины · 55.11">55.11</a></td></tr>
+                    <tr><th scope="row"><a href="/tablica-ochkov/scm/200-kompleks/">200 м · комплекс</a></th><td><a href="/?pool=scm&amp;sex=m&amp;stroke=medley&amp;d=200&amp;mode=time&amp;t=108.88" aria-label="Открыть расчёт · Мужчины · 1:48.88">1:48.88</a></td><td><a href="/?pool=scm&amp;sex=f&amp;stroke=medley&amp;d=200&amp;mode=time&amp;t=121.63" aria-label="Открыть расчёт · Женщины · 2:01.63">2:01.63</a></td></tr>
+                    <tr><th scope="row"><a href="/tablica-ochkov/scm/400-kompleks/">400 м · комплекс</a></th><td><a href="/?pool=scm&amp;sex=m&amp;stroke=medley&amp;d=400&amp;mode=time&amp;t=234.81" aria-label="Открыть расчёт · Мужчины · 3:54.81">3:54.81</a></td><td><a href="/?pool=scm&amp;sex=f&amp;stroke=medley&amp;d=400&amp;mode=time&amp;t=255.48" aria-label="Открыть расчёт · Женщины · 4:15.48">4:15.48</a></td></tr>
                 </tbody>
             </table>
         </div>
-
-        <h2>Бассейн 50 м</h2>
-        <p class="note">LCM (50 м) 2026, действует с 01.01.2026 по 31.12.2026.</p>
-        <div class="scroll">
+<h2>Бассейн 50 м</h2><p class="note">LCM (50 м) 2026 · 01.01.2026 — 31.12.2026</p>
+        <div class="scroll" role="region" aria-label="LCM (50 м) 2026 · 01.01.2026 — 31.12.2026" tabindex="0">
             <table>
-                <thead>
-                    <tr><th scope="col">Дистанция</th><th scope="col">Мужчины</th><th scope="col">Женщины</th></tr>
-                </thead>
+                <thead><tr><th scope="col">Дистанция</th><th scope="col">Мужчины</th><th scope="col">Женщины</th></tr></thead>
                 <tbody>
-                    <tr><th scope="row">вольный стиль 50 м</th><td><span class="num">20.91</span></td><td><span class="num">23.61</span></td></tr>
-                    <tr><th scope="row">вольный стиль 100 м</th><td><span class="num">46.40</span></td><td><span class="num">51.71</span></td></tr>
-                    <tr><th scope="row">вольный стиль 200 м</th><td><span class="num">1:42.00</span></td><td><span class="num">1:52.23</span></td></tr>
-                    <tr><th scope="row">вольный стиль 400 м</th><td><span class="num">3:39.96</span></td><td><span class="num">3:54.18</span></td></tr>
-                    <tr><th scope="row">вольный стиль 800 м</th><td><span class="num">7:32.12</span></td><td><span class="num">8:04.12</span></td></tr>
-                    <tr><th scope="row">вольный стиль 1500 м</th><td><span class="num">14:30.67</span></td><td><span class="num">15:20.48</span></td></tr>
-                    <tr><th scope="row">на спине 50 м</th><td><span class="num">23.55</span></td><td><span class="num">26.86</span></td></tr>
-                    <tr><th scope="row">на спине 100 м</th><td><span class="num">51.60</span></td><td><span class="num">57.13</span></td></tr>
-                    <tr><th scope="row">на спине 200 м</th><td><span class="num">1:51.92</span></td><td><span class="num">2:03.14</span></td></tr>
-                    <tr><th scope="row">брасс 50 м</th><td><span class="num">25.95</span></td><td><span class="num">29.16</span></td></tr>
-                    <tr><th scope="row">брасс 100 м</th><td><span class="num">56.88</span></td><td><span class="num">1:04.13</span></td></tr>
-                    <tr><th scope="row">брасс 200 м</th><td><span class="num">2:05.48</span></td><td><span class="num">2:17.55</span></td></tr>
-                    <tr><th scope="row">баттерфляй 50 м</th><td><span class="num">22.27</span></td><td><span class="num">24.43</span></td></tr>
-                    <tr><th scope="row">баттерфляй 100 м</th><td><span class="num">49.45</span></td><td><span class="num">54.60</span></td></tr>
-                    <tr><th scope="row">баттерфляй 200 м</th><td><span class="num">1:50.34</span></td><td><span class="num">2:01.81</span></td></tr>
-                    <tr><th scope="row">комплексное плавание 200 м</th><td><span class="num">1:52.69</span></td><td><span class="num">2:05.70</span></td></tr>
-                    <tr><th scope="row">комплексное плавание 400 м</th><td><span class="num">4:02.50</span></td><td><span class="num">4:23.65</span></td></tr>
+                    <tr><th scope="row"><a href="/tablica-ochkov/lcm/50-volnyy-stil/">50 м · вольный стиль</a></th><td><a href="/?pool=lcm&amp;sex=m&amp;stroke=free&amp;d=50&amp;mode=time&amp;t=20.91" aria-label="Открыть расчёт · Мужчины · 20.91">20.91</a></td><td><a href="/?pool=lcm&amp;sex=f&amp;stroke=free&amp;d=50&amp;mode=time&amp;t=23.61" aria-label="Открыть расчёт · Женщины · 23.61">23.61</a></td></tr>
+                    <tr><th scope="row"><a href="/tablica-ochkov/lcm/100-volnyy-stil/">100 м · вольный стиль</a></th><td><a href="/?pool=lcm&amp;sex=m&amp;stroke=free&amp;d=100&amp;mode=time&amp;t=46.4" aria-label="Открыть расчёт · Мужчины · 46.40">46.40</a></td><td><a href="/?pool=lcm&amp;sex=f&amp;stroke=free&amp;d=100&amp;mode=time&amp;t=51.71" aria-label="Открыть расчёт · Женщины · 51.71">51.71</a></td></tr>
+                    <tr><th scope="row"><a href="/tablica-ochkov/lcm/200-volnyy-stil/">200 м · вольный стиль</a></th><td><a href="/?pool=lcm&amp;sex=m&amp;stroke=free&amp;d=200&amp;mode=time&amp;t=102" aria-label="Открыть расчёт · Мужчины · 1:42.00">1:42.00</a></td><td><a href="/?pool=lcm&amp;sex=f&amp;stroke=free&amp;d=200&amp;mode=time&amp;t=112.23" aria-label="Открыть расчёт · Женщины · 1:52.23">1:52.23</a></td></tr>
+                    <tr><th scope="row"><a href="/tablica-ochkov/lcm/400-volnyy-stil/">400 м · вольный стиль</a></th><td><a href="/?pool=lcm&amp;sex=m&amp;stroke=free&amp;d=400&amp;mode=time&amp;t=219.96" aria-label="Открыть расчёт · Мужчины · 3:39.96">3:39.96</a></td><td><a href="/?pool=lcm&amp;sex=f&amp;stroke=free&amp;d=400&amp;mode=time&amp;t=234.18" aria-label="Открыть расчёт · Женщины · 3:54.18">3:54.18</a></td></tr>
+                    <tr><th scope="row"><a href="/tablica-ochkov/lcm/800-volnyy-stil/">800 м · вольный стиль</a></th><td><a href="/?pool=lcm&amp;sex=m&amp;stroke=free&amp;d=800&amp;mode=time&amp;t=452.12" aria-label="Открыть расчёт · Мужчины · 7:32.12">7:32.12</a></td><td><a href="/?pool=lcm&amp;sex=f&amp;stroke=free&amp;d=800&amp;mode=time&amp;t=484.12" aria-label="Открыть расчёт · Женщины · 8:04.12">8:04.12</a></td></tr>
+                    <tr><th scope="row"><a href="/tablica-ochkov/lcm/1500-volnyy-stil/">1500 м · вольный стиль</a></th><td><a href="/?pool=lcm&amp;sex=m&amp;stroke=free&amp;d=1500&amp;mode=time&amp;t=870.67" aria-label="Открыть расчёт · Мужчины · 14:30.67">14:30.67</a></td><td><a href="/?pool=lcm&amp;sex=f&amp;stroke=free&amp;d=1500&amp;mode=time&amp;t=920.48" aria-label="Открыть расчёт · Женщины · 15:20.48">15:20.48</a></td></tr>
+                    <tr><th scope="row"><a href="/tablica-ochkov/lcm/50-na-spine/">50 м · на спине</a></th><td><a href="/?pool=lcm&amp;sex=m&amp;stroke=back&amp;d=50&amp;mode=time&amp;t=23.55" aria-label="Открыть расчёт · Мужчины · 23.55">23.55</a></td><td><a href="/?pool=lcm&amp;sex=f&amp;stroke=back&amp;d=50&amp;mode=time&amp;t=26.86" aria-label="Открыть расчёт · Женщины · 26.86">26.86</a></td></tr>
+                    <tr><th scope="row"><a href="/tablica-ochkov/lcm/100-na-spine/">100 м · на спине</a></th><td><a href="/?pool=lcm&amp;sex=m&amp;stroke=back&amp;d=100&amp;mode=time&amp;t=51.6" aria-label="Открыть расчёт · Мужчины · 51.60">51.60</a></td><td><a href="/?pool=lcm&amp;sex=f&amp;stroke=back&amp;d=100&amp;mode=time&amp;t=57.13" aria-label="Открыть расчёт · Женщины · 57.13">57.13</a></td></tr>
+                    <tr><th scope="row"><a href="/tablica-ochkov/lcm/200-na-spine/">200 м · на спине</a></th><td><a href="/?pool=lcm&amp;sex=m&amp;stroke=back&amp;d=200&amp;mode=time&amp;t=111.92" aria-label="Открыть расчёт · Мужчины · 1:51.92">1:51.92</a></td><td><a href="/?pool=lcm&amp;sex=f&amp;stroke=back&amp;d=200&amp;mode=time&amp;t=123.14" aria-label="Открыть расчёт · Женщины · 2:03.14">2:03.14</a></td></tr>
+                    <tr><th scope="row"><a href="/tablica-ochkov/lcm/50-brass/">50 м · брасс</a></th><td><a href="/?pool=lcm&amp;sex=m&amp;stroke=breast&amp;d=50&amp;mode=time&amp;t=25.95" aria-label="Открыть расчёт · Мужчины · 25.95">25.95</a></td><td><a href="/?pool=lcm&amp;sex=f&amp;stroke=breast&amp;d=50&amp;mode=time&amp;t=29.16" aria-label="Открыть расчёт · Женщины · 29.16">29.16</a></td></tr>
+                    <tr><th scope="row"><a href="/tablica-ochkov/lcm/100-brass/">100 м · брасс</a></th><td><a href="/?pool=lcm&amp;sex=m&amp;stroke=breast&amp;d=100&amp;mode=time&amp;t=56.88" aria-label="Открыть расчёт · Мужчины · 56.88">56.88</a></td><td><a href="/?pool=lcm&amp;sex=f&amp;stroke=breast&amp;d=100&amp;mode=time&amp;t=64.13" aria-label="Открыть расчёт · Женщины · 1:04.13">1:04.13</a></td></tr>
+                    <tr><th scope="row"><a href="/tablica-ochkov/lcm/200-brass/">200 м · брасс</a></th><td><a href="/?pool=lcm&amp;sex=m&amp;stroke=breast&amp;d=200&amp;mode=time&amp;t=125.48" aria-label="Открыть расчёт · Мужчины · 2:05.48">2:05.48</a></td><td><a href="/?pool=lcm&amp;sex=f&amp;stroke=breast&amp;d=200&amp;mode=time&amp;t=137.55" aria-label="Открыть расчёт · Женщины · 2:17.55">2:17.55</a></td></tr>
+                    <tr><th scope="row"><a href="/tablica-ochkov/lcm/50-batterflyay/">50 м · баттерфляй</a></th><td><a href="/?pool=lcm&amp;sex=m&amp;stroke=fly&amp;d=50&amp;mode=time&amp;t=22.27" aria-label="Открыть расчёт · Мужчины · 22.27">22.27</a></td><td><a href="/?pool=lcm&amp;sex=f&amp;stroke=fly&amp;d=50&amp;mode=time&amp;t=24.43" aria-label="Открыть расчёт · Женщины · 24.43">24.43</a></td></tr>
+                    <tr><th scope="row"><a href="/tablica-ochkov/lcm/100-batterflyay/">100 м · баттерфляй</a></th><td><a href="/?pool=lcm&amp;sex=m&amp;stroke=fly&amp;d=100&amp;mode=time&amp;t=49.45" aria-label="Открыть расчёт · Мужчины · 49.45">49.45</a></td><td><a href="/?pool=lcm&amp;sex=f&amp;stroke=fly&amp;d=100&amp;mode=time&amp;t=54.6" aria-label="Открыть расчёт · Женщины · 54.60">54.60</a></td></tr>
+                    <tr><th scope="row"><a href="/tablica-ochkov/lcm/200-batterflyay/">200 м · баттерфляй</a></th><td><a href="/?pool=lcm&amp;sex=m&amp;stroke=fly&amp;d=200&amp;mode=time&amp;t=110.34" aria-label="Открыть расчёт · Мужчины · 1:50.34">1:50.34</a></td><td><a href="/?pool=lcm&amp;sex=f&amp;stroke=fly&amp;d=200&amp;mode=time&amp;t=121.81" aria-label="Открыть расчёт · Женщины · 2:01.81">2:01.81</a></td></tr>
+                    <tr><th scope="row"><a href="/tablica-ochkov/lcm/200-kompleks/">200 м · комплекс</a></th><td><a href="/?pool=lcm&amp;sex=m&amp;stroke=medley&amp;d=200&amp;mode=time&amp;t=112.69" aria-label="Открыть расчёт · Мужчины · 1:52.69">1:52.69</a></td><td><a href="/?pool=lcm&amp;sex=f&amp;stroke=medley&amp;d=200&amp;mode=time&amp;t=125.7" aria-label="Открыть расчёт · Женщины · 2:05.70">2:05.70</a></td></tr>
+                    <tr><th scope="row"><a href="/tablica-ochkov/lcm/400-kompleks/">400 м · комплекс</a></th><td><a href="/?pool=lcm&amp;sex=m&amp;stroke=medley&amp;d=400&amp;mode=time&amp;t=242.5" aria-label="Открыть расчёт · Мужчины · 4:02.50">4:02.50</a></td><td><a href="/?pool=lcm&amp;sex=f&amp;stroke=medley&amp;d=400&amp;mode=time&amp;t=263.65" aria-label="Открыть расчёт · Женщины · 4:23.65">4:23.65</a></td></tr>
                 </tbody>
             </table>
         </div>
-
-        <h2>Что с ними делать</h2>
-        <p>
-            Формула <code>P = 1000 · (B / T)³</code>: подставьте своё время вместо <code>T</code> и
-            базовое вместо <code>B</code>. Считать руками не обязательно —
-            <a href="/">калькулятор</a> сделает это в обе стороны, а
-            <a href="/tablica-ochkov/">таблицы целевых времён</a> показывают, что нужно проплыть
-            на круглое число очков.
-        </p>
-
-        <footer class="foot">
-            <span>Сделал <b>Nikita Borozdov</b>, мастер спорта по плаванию</span>
-            <a href="https://borozdov.ru/?utm_source=fina.borozdov.ru&amp;utm_medium=referral&amp;utm_campaign=pages" rel="author">borozdov.ru</a>
-        </footer>
-    </div>
+    </main>
+    <footer class="wrap footer">
+        <a id="author-exit" href="https://borozdov.ru/?utm_source=fina.borozdov.ru&amp;utm_medium=referral&amp;utm_campaign=pages" rel="author" aria-label="Сделал Никита Бороздов, мастер спорта по плаванию">
+            <span class="signature"></span>
+        </a>
+        <nav aria-label="Справочные материалы">
+            <a href="/bazovye-vremena/">Базовые времена</a>
+            <a href="/ochki-i-razryady/">Очки и разряды</a>
+            <a href="/excel/fina-points-calculator.xlsx" id="excel" download><svg aria-hidden="true"><use href="/assets/img/icons.svg#download"/></svg> Excel</a>
+        </nav>
+    </footer>
 </body>
-
 </html>

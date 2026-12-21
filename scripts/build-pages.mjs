@@ -1,595 +1,185 @@
-/*
-  Статические страницы из тех же данных, которыми считает калькулятор.
-
-  Приложение это один экран, и поиску оно показывает подписи контролов: ни базовых времён,
-  ни нормативов, ни одной цифры в HTML. Данные при этом в репозитории есть — 70 базовых
-  времён и 630 нормативов. Этот скрипт печатает их страницами.
-
-  Шаблонизатора в проекте нет и не заводится: страницы простые, а лишняя зависимость в
-  сборке, которой раньше не было вовсе, дороже пары шаблонных строк здесь.
-
-  Единственный источник правды остаётся в js/data/*.js. Всё, что ниже, только печатает.
-*/
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { dirname, join } from 'node:path';
+// 35 дисциплин и 3 справочника. Все адреса общие с калькулятором.
+import { mkdir, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-
-import { BASE_TIMES, BT, RANKS, RU, STD_MAP, STYLE_ORDER, STYLE_RU } from '../js/data/constants.js';
-import { STANDARDS } from '../js/data/standards.js';
+import { BASE_TIMES, BT, RANKS } from '../js/data/constants.js';
 import { Calculator } from '../js/core/Calculator.js';
-import { fmt } from '../js/helpers/utils.js';
+import { tablePath, GENDERS, POOLS } from '../js/core/Swim.js';
+import { fmt, eventName, resultQuery } from '../js/helpers/utils.js';
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const ORIGIN = 'https://fina.borozdov.ru';
-const RANK_SITE = 'https://razryad.borozdov.ru';
-
-/** Каталоги, которые скрипт полностью владеет и пересоздаёт. Ничего другого он не трогает. */
-const OWNED = ['bazovye-vremena', 'ochki-i-razryady', 'tablica-ochkov'];
-
-const POOLS = [
-  { key: 'SCM', slug: 'scm', metres: 25, label: 'Бассейн 25 м' },
-  { key: 'LCM', slug: 'lcm', metres: 50, label: 'Бассейн 50 м' },
-];
-
-const GENDERS = [
-  { key: 'Men', label: 'Мужчины' },
-  { key: 'Women', label: 'Женщины' },
-];
-
-/** Очки, на которые печатаются целевые времена. Ниже 400 таблица никому не нужна. */
-const TARGETS = [400, 500, 600, 700, 800, 900, 1000];
-
-const esc = (text) =>
-  String(text).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-
-/** «100m Freestyle» → «100-vol-stil»: адрес читается и не зависит от языка данных. */
-const STROKE_SLUG = {
-  Freestyle: 'volnyy-stil',
-  Backstroke: 'na-spine',
-  Breaststroke: 'brass',
-  Butterfly: 'batterflyay',
-  Medley: 'kompleks',
+const root = fileURLToPath(new URL('../', import.meta.url));
+const origin = 'https://fina.borozdov.ru';
+const paths = [];
+const events = pool => Object.keys(BT[pool].Men);
+const pools = Object.keys(POOLS);
+const genders = Object.keys(GENDERS);
+const dates = pool => {
+    const { edition, from, to } = BASE_TIMES[pool];
+    const ru = date => date.split('-').reverse().join('.');
+    return `${edition} · ${ru(from)} — ${ru(to)}`;
 };
+const escape = s => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 
-const STROKE_FULL = {
-  Freestyle: 'вольный стиль',
-  Backstroke: 'на спине',
-  Breaststroke: 'брасс',
-  Butterfly: 'баттерфляй',
-  Medley: 'комплексное плавание',
-};
-
-/** Событие датасета: ключ «100m Freestyle» плюс всё, что нужно странице. */
-const events = (poolKey) => {
-  const seen = Object.keys(BT[poolKey].Men);
-  return seen.map((key) => {
-    const [distancePart, stroke] = [key.slice(0, key.indexOf('m ')), key.slice(key.indexOf('m ') + 2)];
-    const distance = Number(distancePart);
-    return {
-      key,
-      stroke,
-      distance,
-      slug: `${distance}-${STROKE_SLUG[stroke]}`,
-      short: RU[key],
-      full: `${STROKE_FULL[stroke]} ${distance} м`,
+async function page(path, heading, description, body, detail = false) {
+    const crumbs = [['Калькулятор', '/']];
+    if (detail) crumbs.push(['Таблицы очков', '/tablica-ochkov/']);
+    crumbs.push([heading, path]);
+    const breadcrumb = {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: crumbs.map(([name, href], index) => ({
+            '@type': 'ListItem', position: index + 1, name, item: origin + href
+        }))
     };
-  });
-};
-
-/** Общая обвязка страницы: та же шапка, тот же лик, тот же счётчик, что у приложения. */
-const page = ({ path, title, description, heading, crumbs, body }) => {
-  const url = `${ORIGIN}${path}`;
-  const breadcrumb = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: crumbs.map(({ name, href }, index) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      name,
-      ...(href ? { item: `${ORIGIN}${href}` } : {}),
-    })),
-  };
-
-  return `<!DOCTYPE html>
-<html lang="ru" data-theme="dark">
-
+    const title = escape(heading + ' | FINA Points');
+    const html = `<!DOCTYPE html>
+<html lang="ru" data-theme="obsidian">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <base href="/">
-
-    <title>${esc(title)}</title>
-    <meta name="description" content="${esc(description)}">
-    <link rel="canonical" href="${url}">
-    <meta name="robots" content="index, follow">
-
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>${title}</title>
+    <meta name="description" content="${escape(description)}">
+    <link rel="canonical" href="${origin}${path}">
     <meta property="og:type" content="article">
-    <meta property="og:title" content="${esc(title)}">
-    <meta property="og:description" content="${esc(description)}">
-    <meta property="og:url" content="${url}">
+    <meta property="og:title" content="${title}">
+    <meta property="og:description" content="${escape(description)}">
+    <meta property="og:url" content="${origin}${path}">
+    <meta property="og:image" content="${origin}/assets/img/og-card.png">
     <meta property="og:locale" content="ru_RU">
-    <meta property="og:site_name" content="FINA Points Borozdov">
-
-    <link rel="icon" href="/favicon.ico" sizes="32x32">
-    <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
     <meta name="theme-color" id="meta-theme-color" content="#0d0d0d">
-    <meta name="color-scheme" content="dark light">
     <meta name="format-detection" content="telephone=no">
-
-    <script>
-        (function () {
-            try {
-                var stored = localStorage.getItem('fina_lik');
-                var theme = (stored === 'dark' || stored === 'light')
-                    ? stored
-                    : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-                document.documentElement.setAttribute('data-theme', theme);
-                var mt = document.getElementById('meta-theme-color');
-                if (mt) mt.content = theme === 'light' ? '#fafafa' : '#0d0d0d';
-            } catch (e) { }
-        })();
-    </script>
-    <link rel="stylesheet" href="css/pages.css">
-
-    <script type="application/ld+json">
-${JSON.stringify(breadcrumb, null, 4)}
-    </script>
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+    <script src="/js/theme.js"></script>
+    <link rel="preload" href="/assets/fonts/BorozdovDisplay-Medium.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/fonts.css">
+    <link rel="stylesheet" href="/css/tokens.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/pages.css">
+    <script type="application/ld+json">${JSON.stringify(breadcrumb)}</script>
+    <script type="module" src="/js/pages.js"></script>
 </head>
-
 <body>
-    <div class="wrap">
-        <header class="head">
-            <a class="logo" href="/">
-                <span class="logo-top">FINA POINTS</span>
-                <span class="logo-bottom">BY BOROZDOV</span>
-            </a>
-            <a class="calc-link" href="/">Калькулятор</a>
-        </header>
-
-        <nav class="crumbs" aria-label="Хлебные крошки">
-            ${crumbs
-              .map(({ name, href }, index) =>
-                index === crumbs.length - 1
-                  ? `<span aria-current="page">${esc(name)}</span>`
-                  : `<a href="${href}">${esc(name)}</a><span class="sep" aria-hidden="true">/</span>`,
-              )
-              .join('\n            ')}
+    <header class="top">
+        <div class="wrap bar">
+            <a class="product" href="/" aria-label="FINA Points, главная"><img width="36" height="36" src="/assets/img/icon.svg" alt="">FINA Points</a>
+            <nav aria-label="Приложение">
+                <a class="back" href="/"><svg aria-hidden="true"><use href="/assets/img/icons.svg#back"/></svg>Калькулятор</a>
+                <button class="icon-btn" type="button" id="theme-toggle" aria-label="Переключить тему"><svg class="when-dark" aria-hidden="true"><use href="/assets/img/icons.svg#sun"/></svg><svg class="when-light" aria-hidden="true"><use href="/assets/img/icons.svg#moon"/></svg></button>
+            </nav>
+        </div>
+    </header>
+    <main class="wrap article">
+        <nav class="crumbs" aria-label="Навигация">
+            ${crumbs.slice(0, -1).map(([label, href]) => `<a href="${href}">${label}</a> /`).join(' ')}
+            <span aria-current="page">${detail ? 'Дистанция' : escape(heading)}</span>
         </nav>
-
-        <h1>${esc(heading)}</h1>
-
-${body}
-
-        <footer class="foot">
-            <span>Сделал <b>Nikita Borozdov</b>, мастер спорта по плаванию</span>
-            <a href="https://borozdov.ru/?utm_source=fina.borozdov.ru&amp;utm_medium=referral&amp;utm_campaign=pages" rel="author">borozdov.ru</a>
-        </footer>
-    </div>
+        <h1>${escape(heading)}</h1>
+        ${body}
+    </main>
+    <footer class="wrap footer">
+        <a id="author-exit" href="https://borozdov.ru/?utm_source=fina.borozdov.ru&amp;utm_medium=referral&amp;utm_campaign=pages" rel="author" aria-label="Сделал Никита Бороздов, мастер спорта по плаванию">
+            <span class="signature"></span>
+        </a>
+        <nav aria-label="Справочные материалы">
+            <a href="/bazovye-vremena/">Базовые времена</a>
+            <a href="/ochki-i-razryady/">Очки и разряды</a>
+            <a href="/excel/fina-points-calculator.xlsx" id="excel" download><svg aria-hidden="true"><use href="/assets/img/icons.svg#download"/></svg> Excel</a>
+        </nav>
+    </footer>
 </body>
-
 </html>
 `;
-};
+    await mkdir(join(root, path), { recursive: true });
+    await writeFile(join(root, path, 'index.html'), html);
+    paths.push(path);
+}
 
-/** Строка «действует с … по …», одна на обе страницы, где она нужна. */
-const validity = (poolKey) => {
-  const { edition, from, to } = BASE_TIMES[poolKey];
-  const ru = (iso) => iso.split('-').reverse().join('.');
-  return `${edition}, действует с ${ru(from)} по ${ru(to)}`;
-};
-
-const table = (headers, rows) => `        <div class="scroll">
+function table(title, headers, rows) {
+    return `<div class="scroll" role="region" aria-label="${escape(title)}" tabindex="0">
             <table>
-                <thead>
-                    <tr>${headers.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr>
-                </thead>
+                <thead><tr>${headers.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead>
                 <tbody>
-${rows.map((r) => `                    <tr>${r.map((c, i) => (i === 0 ? `<th scope="row">${c}</th>` : `<td>${c}</td>`)).join('')}</tr>`).join('\n')}
+${rows.map(cells => `                    <tr><th scope="row">${cells[0]}</th>${cells.slice(1).map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('\n')}
                 </tbody>
             </table>
         </div>`;
-
-// ─── Страница 1: базовые времена ────────────────────────────────────────────────
-
-const baseTimesPage = () => {
-  const sections = POOLS.map((pool) => {
-    const rows = events(pool.key).map((event) => [
-      esc(event.full),
-      `<span class="num">${fmt(BT[pool.key].Men[event.key])}</span>`,
-      `<span class="num">${fmt(BT[pool.key].Women[event.key])}</span>`,
-    ]);
-    return `        <h2>${esc(pool.label)}</h2>
-        <p class="note">${esc(validity(pool.key))}.</p>
-${table(['Дистанция', 'Мужчины', 'Женщины'], rows)}`;
-  }).join('\n\n');
-
-  return page({
-    path: '/bazovye-vremena/',
-    title: 'Базовые времена FINA 2026 — таблица для бассейнов 25 и 50 м',
-    description:
-      'Базовые времена World Aquatics (FINA) редакции 2026: все 70 дистанций для бассейнов ' +
-      '25 и 50 м, мужчины и женщины. Из этих секунд считаются очки, и ровно они дают 1000.',
-    heading: 'Базовые времена FINA 2026',
-    crumbs: [
-      { name: 'Калькулятор очков FINA', href: '/' },
-      { name: 'Базовые времена' },
-    ],
-    body: `        <p class="lead">
-            Базовое время — та секунда, из которой считается ровно 1000 очков. Это мировой рекорд,
-            утверждённый на дату начала действия таблицы, поэтому у каждой редакции свой срок,
-            и у двух бассейнов он разный: 25 м обновляется 1 сентября, 50 м — 1 января.
-        </p>
-        <p class="lead">
-            Система после переименования федерации в 2023 году официально называется
-            World Aquatics Points; в России её по-прежнему ищут как «очки FINA».
-            <a href="${BASE_TIMES.source}" rel="nofollow noopener">Официальный PDF</a>.
-        </p>
-
-${sections}
-
-        <h2>Что с ними делать</h2>
-        <p>
-            Формула <code>P = 1000 · (B / T)³</code>: подставьте своё время вместо <code>T</code> и
-            базовое вместо <code>B</code>. Считать руками не обязательно —
-            <a href="/">калькулятор</a> сделает это в обе стороны, а
-            <a href="/tablica-ochkov/">таблицы целевых времён</a> показывают, что нужно проплыть
-            на круглое число очков.
-        </p>`,
-  });
-};
-
-// ─── Страница 2: очки и разряды ─────────────────────────────────────────────────
-
-/** Очки, которые даёт норматив разряда на этом событии. Разряд у ЕВСК свой на каждый пол. */
-const rankPoints = (poolKey, gender, event) => {
-  const key = `${event.distance}, ${STD_MAP[event.stroke]}`;
-  const pool = poolKey === 'SCM' ? '25m' : '50m';
-  const table = STANDARDS[gender === 'Men' ? 'men' : 'women']?.[pool]?.[key];
-  if (!table) return null;
-  const base = BT[poolKey][gender][event.key];
-  return RANKS.map((rank) => {
-    const seconds = parseStandard(table[rank]);
-    return seconds === null ? null : Math.floor(Calculator.calcPts(base, seconds));
-  });
-};
-
-/** «01:02.30» и «58.05» из датасета нормативов — в секунды. */
-const parseStandard = (printed) => {
-  if (!printed) return null;
-  const parts = String(printed).split(':');
-  return parts.length === 2
-    ? Number(parts[0]) * 60 + Number(parts[1])
-    : Number(parts[0]);
-};
-
-const pointsAndRanksPage = () => {
-  const sections = POOLS.flatMap((pool) =>
-    GENDERS.map((gender) => {
-      const rows = events(pool.key).flatMap((event) => {
-        const points = rankPoints(pool.key, gender.key, event);
-        return points === null ? [] : [[esc(event.full), ...points.map((p) => `<span class="num">${p}</span>`)]];
-      });
-      if (rows.length === 0) return [];
-      return `        <h2>${esc(pool.label)}, ${esc(gender.label.toLowerCase())}</h2>
-${table(['Дистанция', ...RANKS], rows)}`;
-    }),
-  ).join('\n\n');
-
-  return page({
-    path: '/ochki-i-razryady/',
-    title: 'Сколько очков FINA нужно на разряд — таблица по всем дистанциям',
-    description:
-      'Сколько очков FINA даёт каждый разряд ЕВСК: от III юношеского до МСМК, по всем ' +
-      'дистанциям обоих бассейнов, мужчины и женщины. Посчитано из нормативов приказа № 1092.',
-    heading: 'Сколько очков FINA нужно на разряд',
-    crumbs: [
-      { name: 'Калькулятор очков FINA', href: '/' },
-      { name: 'Очки и разряды' },
-    ],
-    body: `        <p class="lead">
-            Калькулятор выдаёт число, и следом возникает вопрос: много это или мало. Здесь ответ
-            в привычной шкале — сколько очков FINA стоит каждая ступень ЕВСК на каждой дистанции.
-            Очки посчитаны из нормативов приказа Минспорта № 1092 по базовым временам ${esc(BASE_TIMES.LCM.edition)}
-            и ${esc(BASE_TIMES.SCM.edition)}, той же формулой, что и в калькуляторе.
-        </p>
-        <p class="lead">
-            Сами нормативы в секундах, страницы отдельных дистанций и калькулятор разряда живут на
-            <a href="${RANK_SITE}/">razryad.borozdov.ru</a>. Здесь только перевод в очки.
-        </p>
-
-${sections}
-
-        <h2>Оговорка</h2>
-        <p>
-            Очки — международная шкала сравнения, разряд — статус, который присваивают по протоколу
-            соревнования. Совпадение времени с нормативом само по себе разряда не даёт, и таблица
-            выше не заменяет протокол.
-        </p>`,
-  });
-};
-
-// ─── Страницы 3: целевые времена по событиям ────────────────────────────────────
-
-const targetPage = (pool, event) => {
-  const base = { Men: BT[pool.key].Men[event.key], Women: BT[pool.key].Women[event.key] };
-  /* Оба пола в одной таблице, а не двумя страницами: две страницы на событие были бы
-     половинами одной, а половина данных на странице это ровно тот околодубль, который
-     поисковики называют малополезным контентом. */
-  const rows = TARGETS.map((points) => [
-    `<span class="num">${points}</span>`,
-    `<span class="num">${fmt(Calculator.calcTime(base.Men, points))}</span>`,
-    `<span class="num">${fmt(Calculator.calcTime(base.Women, points))}</span>`,
-  ]);
-  const heading = `${event.full}, ${pool.label.toLowerCase()}`;
-  const path = `/tablica-ochkov/${pool.slug}/${event.slug}/`;
-
-  return {
-    path,
-    html: page({
-      path,
-      title: `Очки FINA: ${heading}`,
-      description:
-        `Какое время нужно на 400–1000 очков FINA: ${heading}, мужчины и женщины. ` +
-        `Базовые времена ${fmt(base.Men)} и ${fmt(base.Women)}, редакция ${BASE_TIMES[pool.key].edition}.`,
-      heading: `Очки FINA: ${heading}`,
-      crumbs: [
-        { name: 'Калькулятор очков FINA', href: '/' },
-        { name: 'Таблицы очков', href: '/tablica-ochkov/' },
-        { name: heading },
-      ],
-      body: `        <p class="lead">
-            Ровно 1000 очков даёт базовое время: <b class="num">${fmt(base.Men)}</b> у мужчин и
-            <b class="num">${fmt(base.Women)}</b> у женщин. ${esc(validity(pool.key))}.
-        </p>
-
-${table(['Очки', 'Мужчины', 'Женщины'], rows)}
-
-        <p class="note">
-            Промежуточные значения считает <a href="/">калькулятор</a>: он работает в обе стороны и
-            подписывает разряд, который время закрывает. Сколько очков стоит каждый разряд, показывает
-            <a href="/ochki-i-razryady/">таблица очков и разрядов</a>.
-        </p>`,
-    }),
-  };
-};
-
-const hubPage = (pages) => {
-  const sections = POOLS.map((pool) => {
-    const links = events(pool.key)
-      .map(
-        (event) =>
-          `                <li><a href="/tablica-ochkov/${pool.slug}/${event.slug}/">${esc(event.full)}</a></li>`,
-      )
-      .join('\n');
-    return `        <h2>${esc(pool.label)}</h2>
-            <ul class="links">
-${links}
-            </ul>`;
-  }).join('\n\n');
-
-  return page({
-    path: '/tablica-ochkov/',
-    title: 'Таблицы очков FINA по дистанциям — какое время на 500, 700, 900 очков',
-    description:
-      `Целевые времена по очкам FINA для всех ${pages} дистанций обоих бассейнов: ` +
-      'сколько нужно проплыть на 400, 500, 600, 700, 800, 900 и 1000 очков.',
-    heading: 'Таблицы очков FINA по дистанциям',
-    crumbs: [
-      { name: 'Калькулятор очков FINA', href: '/' },
-      { name: 'Таблицы очков' },
-    ],
-    body: `        <p class="lead">
-            На каждой странице — какое время даёт круглое число очков на этой дистанции, от 400 до
-            1000, у мужчин и у женщин. Полные официальные таблицы это стостраничные PDF; здесь то же
-            самое, но по одной дистанции и с телефона.
-        </p>
-
-${sections}`,
-  });
-};
-
-// ─── Стили страниц ──────────────────────────────────────────────────────────────
-
-/*
-  Токены лика не дублируются, а вырезаются из style.css: у страниц и приложения обязан
-  быть один источник цвета, иначе они разъедутся при первой же правке темы.
-*/
-const buildStylesheet = async () => {
-  const app = await readFile(join(ROOT, 'css/style.css'), 'utf8');
-  const take = (selector) => {
-    const start = app.indexOf(selector);
-    if (start === -1) throw new Error(`В css/style.css нет блока ${selector}`);
-    return app.slice(start, app.indexOf('}', start) + 1);
-  };
-  const fonts = [...app.matchAll(/@font-face\s*\{[^}]*\}/g)].map((m) => m[0]).join('\n');
-
-  return `/*
-  Стили статических страниц. Собирается scripts/build-pages.mjs — правьте генератор, не этот файл.
-  Токены лика и @font-face вырезаны из css/style.css, чтобы цвет и шрифт были одни на весь сайт.
-*/
-${take(':root {')}
-
-${take('[data-theme="dark"] {')}
-
-${take('[data-theme="light"] {')}
-
-${fonts}
-
-* { box-sizing: border-box; }
-
-html { -webkit-text-size-adjust: 100%; }
-
-body {
-    margin: 0;
-    background: var(--canvas);
-    color: var(--text);
-    font-family: var(--font);
-    font-size: 0.875rem;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
 }
 
-.wrap {
-    max-width: 480px;
-    margin: 0 auto;
-    padding: max(10px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 40px max(14px, env(safe-area-inset-left));
+function calcLink(pool, gender, eventKey, mode, value, text) {
+    const query = resultQuery({pool, gender, eventKey, mode, value});
+    const label = `Открыть расчёт · ${GENDERS[gender]} · ${text}`;
+    return `<a href="/?${escape(query)}" aria-label="${label}">${text}</a>`;
 }
 
-.head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--border);
+function eventLink(pool, key) {
+    return `<a href="${tablePath(pool, key)}">${eventName(key)}</a>`;
 }
 
-.logo { display: flex; flex-direction: column; line-height: 1; text-decoration: none; }
-.logo-top { font-size: 1.05rem; font-weight: 600; text-transform: uppercase; letter-spacing: -0.02em; color: var(--text); }
-.logo-bottom { margin-top: 3px; font-size: 0.55rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; color: var(--slate); }
+const hub = pools.map(pool => `<section>
+            <h2>Бассейн ${POOLS[pool]} м</h2>
+            <ul class="event-links">
+${events(pool).map(key => `                <li>${eventLink(pool, key)}</li>`).join('\n')}
+            </ul>
+        </section>`).join('\n');
+await page('/tablica-ochkov/', 'Таблицы очков FINA',
+    'Целевое время на 400–1000 очков FINA для мужчин и женщин, бассейны 25 и 50 м.',
+    `<p>Выбери дистанцию, чтобы посмотреть время на 400–1000 очков у мужчин и женщин.</p>
+        <div class="links"><a href="/bazovye-vremena/">Базовые времена</a><a href="/ochki-i-razryady/">Очки и разряды</a></div>
+        <input type="search" id="filter" aria-label="Найти дистанцию" placeholder="Стиль или дистанция, например 100 брасс" hidden>
+        <p id="no-match" role="status" hidden>Нет такой дистанции. Попробуй другой стиль или метраж.</p>
+        <div class="catalog">${hub}</div>`);
 
-.calc-link {
-    padding: 7px 12px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    color: var(--text);
-    font-size: 0.75rem;
-    text-decoration: none;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+const bases = pools.map(pool => {
+    const rows = events(pool).map(key => [eventLink(pool, key),
+        ...genders.map(gender => calcLink(pool, gender, key, 'time', BT[pool][gender][key], fmt(BT[pool][gender][key])))]);
+    return `<h2>Бассейн ${POOLS[pool]} м</h2><p class="note">${dates(pool)}</p>
+        ${table(dates(pool), ['Дистанция', ...Object.values(GENDERS)], rows)}`;
+});
+await page('/bazovye-vremena/', 'Базовые времена FINA',
+    'Базовые времена World Aquatics для всех 70 вариантов расчёта в бассейнах 25 и 50 м.',
+    `<p>Базовое время даёт ровно 1000 очков. Его фиксируют по утверждённому мировому рекорду на дату отсечения для каждого бассейна.</p>
+        <p>Формула World Aquatics <code>P = 1000 × (B / T)³</code> использует базовое время B и результат заплыва T. Дробную часть очков отбрасывают.</p>
+        <div class="links"><a href="${BASE_TIMES.source}" rel="noopener">Официальный PDF</a><a href="/tablica-ochkov/">Таблицы очков</a></div>
+        ${bases.join('\n')}`);
+
+const ranks = pools.flatMap(pool => genders.map(gender => {
+    const title = `${GENDERS[gender]} · ${POOLS[pool]} м`;
+    const rows = events(pool).map(key => [eventLink(pool, key),
+        ...Calculator.getStandards(pool, gender, key).map(([, time]) =>
+            calcLink(pool, gender, key, 'time', time, Calculator.calcPts(BT[pool][gender][key], time)))]);
+    return `<h2>${title}</h2>${table(title, ['Дистанция', ...RANKS], rows)}`;
+}));
+await page('/ochki-i-razryady/', 'Очки FINA и разряды',
+    'Сколько очков FINA дают нормативы ЕВСК на каждой дистанции у мужчин и женщин.',
+    `<p>Очки рассчитаны по времени каждого норматива ЕВСК. Нажми на число, чтобы открыть заплыв в калькуляторе.</p>
+        <p>Здесь показан только уровень по времени. При присвоении разряда также учитывают возраст и условия соревнований по <a href="https://russwimming.ru/documents/players/evsk/">ЕВСК 2026–2029</a>.</p>
+        <div class="links"><a href="https://razryad.borozdov.ru/">Нормативы по времени</a><a href="/tablica-ochkov/">Таблицы очков</a></div>
+        ${ranks.join('\n')}`);
+
+for (const pool of pools) {
+    for (const key of events(pool)) {
+        const heading = `${eventName(key)} · бассейн ${POOLS[pool]} м`;
+        const rows = [400, 500, 600, 700, 800, 900, 1000].map(points => [
+            points, ...genders.map(gender => calcLink(pool, gender, key, 'points', points,
+                fmt(Calculator.calcTime(BT[pool][gender][key], points))))
+        ]);
+        const other = pool === 'SCM' ? 'LCM' : 'SCM';
+        const counterpart = BT[other].Men[key]
+            ? `<a href="${tablePath(other, key)}">Бассейн ${POOLS[other]} м</a>` : '';
+        await page(tablePath(pool, key), heading, `Время на 400–1000 очков FINA. ${heading}. ${dates(pool)}.`,
+            `<p>Время, которое даёт не меньше указанных очков FINA. Нажми на результат, чтобы посмотреть разряд и темп.</p>
+        <p class="note">${dates(pool)}</p>
+        ${table(heading, ['Очки', ...Object.values(GENDERS)], rows)}
+        <div class="links">${counterpart}<a href="/tablica-ochkov/">Все дистанции</a><a href="/ochki-i-razryady/">Очки и разряды</a></div>`, true);
+    }
 }
 
-.calc-link:hover { border-color: var(--border-strong); }
-
-.crumbs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin: 14px 0 10px;
-    color: var(--slate);
-    font-size: 0.62rem;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-}
-
-.crumbs a { color: var(--slate); text-decoration: none; }
-.crumbs a:hover { color: var(--text); }
-.crumbs .sep { color: var(--border); }
-
-h1 { margin: 0 0 12px; font-size: 1.125rem; font-weight: 600; line-height: 1.2; text-transform: uppercase; letter-spacing: -0.02em; }
-h2 { margin: 26px 0 8px; font-size: 0.62rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; color: var(--slate); }
-
-p { margin: 0 0 10px; }
-.lead { color: var(--text); }
-.note { color: var(--slate); font-size: 0.8125rem; }
-
-code { font-family: var(--mono); font-size: 0.9em; white-space: nowrap; }
-
-a { color: var(--text); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
-a:hover { text-decoration-color: var(--text); }
-
-/* Таблица шире экрана прокручивается внутри себя, а не тащит за собой страницу. */
-.scroll { overflow-x: auto; margin: 0 0 6px; }
-
-table { width: 100%; border-collapse: collapse; font-size: 0.8125rem; }
-th, td { padding: 7px 10px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
-thead th { color: var(--slate); font-size: 0.62rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; }
-tbody th { font-weight: 400; }
-/* Заголовок встаёт над своей колонкой: числа прижаты вправо, значит и подпись тоже. */
-th:not(:first-child), td { text-align: right; }
-
-/* Любое число моноширинное и с табличными цифрами: колонки обязаны стоять столбиком. */
-.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-
-.links { margin: 0; padding: 0; list-style: none; columns: 2; }
-.links li { margin-bottom: 5px; break-inside: avoid; }
-
-.foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-top: 32px;
-    padding-top: 12px;
-    border-top: 1px solid var(--border);
-    color: var(--slate);
-    font-size: 0.7rem;
-}
-`;
-};
-
-// ─── Сборка ─────────────────────────────────────────────────────────────────────
-
-const write = async (path, html) => {
-  const file = join(ROOT, path.replace(/^\//, ''), 'index.html');
-  await mkdir(dirname(file), { recursive: true });
-  await writeFile(file, html);
-  return path;
-};
-
-/*
-  sitemap.xml и предкэш service worker пишутся здесь же, из того же списка страниц.
-  Руками их не ведут: sitemap уже застыл на одном адресе и дате первого коммита, а
-  isCacheable() в sw.js это жёсткий белый список — файл, не попавший в него, не кэшируется
-  вовсе, и оффлайн ломается молча.
-*/
-const writeSitemap = async (paths) => {
-  const today = new Date().toISOString().slice(0, 10);
-  const urls = ['/', ...paths]
-    .map((path) => {
-      const priority = path === '/' ? '1.0' : path.split('/').filter(Boolean).length === 1 ? '0.8' : '0.6';
-      return `    <url>
-        <loc>${ORIGIN}${path}</loc>
-        <lastmod>${today}</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>${priority}</priority>
-    </url>`;
-    })
-    .join('\n');
-
-  await writeFile(
-    join(ROOT, 'sitemap.xml'),
-    `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls}
-</urlset>
-`,
-  );
-};
-
-/** Хабы и сам стиль страниц кладём в предкэш, 35 таблиц — нет: оболочка это не весь сайт. */
-const updateServiceWorker = async () => {
-  const file = join(ROOT, 'sw.js');
-  const source = await readFile(file, 'utf8');
-  const additions = ['/css/pages.css', '/bazovye-vremena/', '/ochki-i-razryady/', '/tablica-ochkov/'];
-  const missing = additions.filter((path) => !source.includes(`'${path}'`));
-  if (missing.length === 0) return;
-  const anchor = "    '/qr/',";
-  if (!source.includes(anchor)) throw new Error('В sw.js не найден якорь предкэша');
-  const inserted = source.replace(anchor, [anchor, ...missing.map((p) => `    '${p}',`)].join('\n'));
-  await writeFile(file, inserted);
-  console.log(`В предкэш sw.js добавлено: ${missing.join(', ')}`);
-};
-
-const run = async () => {
-  for (const dir of OWNED) await rm(join(ROOT, dir), { recursive: true, force: true });
-
-  const written = [];
-  written.push(await write('/bazovye-vremena/', baseTimesPage()));
-  written.push(await write('/ochki-i-razryady/', pointsAndRanksPage()));
-
-  const targets = POOLS.flatMap((pool) => events(pool.key).map((event) => targetPage(pool, event)));
-  for (const { path, html } of targets) written.push(await write(path, html));
-
-  written.push(await write('/tablica-ochkov/', hubPage(targets.length)));
-
-  await writeFile(join(ROOT, 'css/pages.css'), await buildStylesheet());
-  await writeSitemap(written);
-  await updateServiceWorker();
-
-  console.log(`Собрано страниц: ${written.length}, плюс css/pages.css и sitemap.xml`);
-  return written;
-};
-
-const written = await run();
-export { written };
+// Обычная пересборка не меняет дату последней редакции содержимого.
+const urls = ['/', ...paths].map(path => `    <url><loc>${origin}${path}</loc></url>`).join('\n');
+await writeFile(join(root, 'sitemap.xml'),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
+await writeFile(join(root, 'js/table-paths.js'), `// Генерирует scripts/build-pages.mjs\nconst TABLE_PATHS = ${JSON.stringify(paths, null, 4)};\n`);
+console.log('Собрано страниц: ' + paths.length);

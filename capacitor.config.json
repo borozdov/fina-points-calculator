@@ -6,10 +6,9 @@
         "androidScheme": "https"
     },
     "plugins": {
-        "StatusBar": {
-            "overlaysWebView": true,
-            "style": "DARK",
-            "backgroundColor": "#0d0d0d"
+        "SystemBars": {
+            "style": "DEFAULT",
+            "insetsHandling": "css"
         }
     }
 }

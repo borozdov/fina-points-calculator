@@ -1,123 +1,75 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="dark">
-
+<html lang="ru" data-theme="obsidian">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <base href="/">
-
-    <title>Очки FINA: брасс 50 м, бассейн 50 м</title>
-    <meta name="description" content="Какое время нужно на 400–1000 очков FINA: брасс 50 м, бассейн 50 м, мужчины и женщины. Базовые времена 25.95 и 29.16, редакция LCM (50 м) 2026.">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>50 м · брасс · бассейн 50 м | FINA Points</title>
+    <meta name="description" content="Время на 400–1000 очков FINA. 50 м · брасс · бассейн 50 м. LCM (50 м) 2026 · 01.01.2026 — 31.12.2026.">
     <link rel="canonical" href="https://fina.borozdov.ru/tablica-ochkov/lcm/50-brass/">
-    <meta name="robots" content="index, follow">
-
     <meta property="og:type" content="article">
-    <meta property="og:title" content="Очки FINA: брасс 50 м, бассейн 50 м">
-    <meta property="og:description" content="Какое время нужно на 400–1000 очков FINA: брасс 50 м, бассейн 50 м, мужчины и женщины. Базовые времена 25.95 и 29.16, редакция LCM (50 м) 2026.">
+    <meta property="og:title" content="50 м · брасс · бассейн 50 м | FINA Points">
+    <meta property="og:description" content="Время на 400–1000 очков FINA. 50 м · брасс · бассейн 50 м. LCM (50 м) 2026 · 01.01.2026 — 31.12.2026.">
     <meta property="og:url" content="https://fina.borozdov.ru/tablica-ochkov/lcm/50-brass/">
+    <meta property="og:image" content="https://fina.borozdov.ru/assets/img/og-card.png">
     <meta property="og:locale" content="ru_RU">
-    <meta property="og:site_name" content="FINA Points Borozdov">
-
-    <link rel="icon" href="/favicon.ico" sizes="32x32">
-    <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
     <meta name="theme-color" id="meta-theme-color" content="#0d0d0d">
-    <meta name="color-scheme" content="dark light">
     <meta name="format-detection" content="telephone=no">
-
-    <script>
-        (function () {
-            try {
-                var stored = localStorage.getItem('fina_lik');
-                var theme = (stored === 'dark' || stored === 'light')
-                    ? stored
-                    : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-                document.documentElement.setAttribute('data-theme', theme);
-                var mt = document.getElementById('meta-theme-color');
-                if (mt) mt.content = theme === 'light' ? '#fafafa' : '#0d0d0d';
-            } catch (e) { }
-        })();
-    </script>
-    <link rel="stylesheet" href="css/pages.css">
-
-    <script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-        {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Калькулятор очков FINA",
-            "item": "https://fina.borozdov.ru/"
-        },
-        {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Таблицы очков",
-            "item": "https://fina.borozdov.ru/tablica-ochkov/"
-        },
-        {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "брасс 50 м, бассейн 50 м"
-        }
-    ]
-}
-    </script>
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+    <script src="/js/theme.js"></script>
+    <link rel="preload" href="/assets/fonts/BorozdovDisplay-Medium.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/fonts.css">
+    <link rel="stylesheet" href="/css/tokens.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/pages.css">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Калькулятор","item":"https://fina.borozdov.ru/"},{"@type":"ListItem","position":2,"name":"Таблицы очков","item":"https://fina.borozdov.ru/tablica-ochkov/"},{"@type":"ListItem","position":3,"name":"50 м · брасс · бассейн 50 м","item":"https://fina.borozdov.ru/tablica-ochkov/lcm/50-brass/"}]}</script>
+    <script type="module" src="/js/pages.js"></script>
 </head>
-
 <body>
-    <div class="wrap">
-        <header class="head">
-            <a class="logo" href="/">
-                <span class="logo-top">FINA POINTS</span>
-                <span class="logo-bottom">BY BOROZDOV</span>
-            </a>
-            <a class="calc-link" href="/">Калькулятор</a>
-        </header>
-
-        <nav class="crumbs" aria-label="Хлебные крошки">
-            <a href="/">Калькулятор очков FINA</a><span class="sep" aria-hidden="true">/</span>
-            <a href="/tablica-ochkov/">Таблицы очков</a><span class="sep" aria-hidden="true">/</span>
-            <span aria-current="page">брасс 50 м, бассейн 50 м</span>
+    <header class="top">
+        <div class="wrap bar">
+            <a class="product" href="/" aria-label="FINA Points, главная"><img width="36" height="36" src="/assets/img/icon.svg" alt="">FINA Points</a>
+            <nav aria-label="Приложение">
+                <a class="back" href="/"><svg aria-hidden="true"><use href="/assets/img/icons.svg#back"/></svg>Калькулятор</a>
+                <button class="icon-btn" type="button" id="theme-toggle" aria-label="Переключить тему"><svg class="when-dark" aria-hidden="true"><use href="/assets/img/icons.svg#sun"/></svg><svg class="when-light" aria-hidden="true"><use href="/assets/img/icons.svg#moon"/></svg></button>
+            </nav>
+        </div>
+    </header>
+    <main class="wrap article">
+        <nav class="crumbs" aria-label="Навигация">
+            <a href="/">Калькулятор</a> / <a href="/tablica-ochkov/">Таблицы очков</a> /
+            <span aria-current="page">Дистанция</span>
         </nav>
-
-        <h1>Очки FINA: брасс 50 м, бассейн 50 м</h1>
-
-        <p class="lead">
-            Ровно 1000 очков даёт базовое время: <b class="num">25.95</b> у мужчин и
-            <b class="num">29.16</b> у женщин. LCM (50 м) 2026, действует с 01.01.2026 по 31.12.2026.
-        </p>
-
-        <div class="scroll">
+        <h1>50 м · брасс · бассейн 50 м</h1>
+        <p>Время, которое даёт не меньше указанных очков FINA. Нажми на результат, чтобы посмотреть разряд и темп.</p>
+        <p class="note">LCM (50 м) 2026 · 01.01.2026 — 31.12.2026</p>
+        <div class="scroll" role="region" aria-label="50 м · брасс · бассейн 50 м" tabindex="0">
             <table>
-                <thead>
-                    <tr><th scope="col">Очки</th><th scope="col">Мужчины</th><th scope="col">Женщины</th></tr>
-                </thead>
+                <thead><tr><th scope="col">Очки</th><th scope="col">Мужчины</th><th scope="col">Женщины</th></tr></thead>
                 <tbody>
-                    <tr><th scope="row"><span class="num">400</span></th><td><span class="num">35.22</span></td><td><span class="num">39.58</span></td></tr>
-                    <tr><th scope="row"><span class="num">500</span></th><td><span class="num">32.69</span></td><td><span class="num">36.74</span></td></tr>
-                    <tr><th scope="row"><span class="num">600</span></th><td><span class="num">30.77</span></td><td><span class="num">34.57</span></td></tr>
-                    <tr><th scope="row"><span class="num">700</span></th><td><span class="num">29.23</span></td><td><span class="num">32.84</span></td></tr>
-                    <tr><th scope="row"><span class="num">800</span></th><td><span class="num">27.95</span></td><td><span class="num">31.41</span></td></tr>
-                    <tr><th scope="row"><span class="num">900</span></th><td><span class="num">26.88</span></td><td><span class="num">30.20</span></td></tr>
-                    <tr><th scope="row"><span class="num">1000</span></th><td><span class="num">25.95</span></td><td><span class="num">29.16</span></td></tr>
+                    <tr><th scope="row">400</th><td><a href="/?pool=lcm&amp;sex=m&amp;stroke=breast&amp;d=50&amp;mode=points&amp;p=400" aria-label="Открыть расчёт · Мужчины · 35.21">35.21</a></td><td><a href="/?pool=lcm&amp;sex=f&amp;stroke=breast&amp;d=50&amp;mode=points&amp;p=400" aria-label="Открыть расчёт · Женщины · 39.57">39.57</a></td></tr>
+                    <tr><th scope="row">500</th><td><a href="/?pool=lcm&amp;sex=m&amp;stroke=breast&amp;d=50&amp;mode=points&amp;p=500" aria-label="Открыть расчёт · Мужчины · 32.69">32.69</a></td><td><a href="/?pool=lcm&amp;sex=f&amp;stroke=breast&amp;d=50&amp;mode=points&amp;p=500" aria-label="Открыть расчёт · Женщины · 36.73">36.73</a></td></tr>
+                    <tr><th scope="row">600</th><td><a href="/?pool=lcm&amp;sex=m&amp;stroke=breast&amp;d=50&amp;mode=points&amp;p=600" aria-label="Открыть расчёт · Мужчины · 30.76">30.76</a></td><td><a href="/?pool=lcm&amp;sex=f&amp;stroke=breast&amp;d=50&amp;mode=points&amp;p=600" aria-label="Открыть расчёт · Женщины · 34.57">34.57</a></td></tr>
+                    <tr><th scope="row">700</th><td><a href="/?pool=lcm&amp;sex=m&amp;stroke=breast&amp;d=50&amp;mode=points&amp;p=700" aria-label="Открыть расчёт · Мужчины · 29.22">29.22</a></td><td><a href="/?pool=lcm&amp;sex=f&amp;stroke=breast&amp;d=50&amp;mode=points&amp;p=700" aria-label="Открыть расчёт · Женщины · 32.84">32.84</a></td></tr>
+                    <tr><th scope="row">800</th><td><a href="/?pool=lcm&amp;sex=m&amp;stroke=breast&amp;d=50&amp;mode=points&amp;p=800" aria-label="Открыть расчёт · Мужчины · 27.95">27.95</a></td><td><a href="/?pool=lcm&amp;sex=f&amp;stroke=breast&amp;d=50&amp;mode=points&amp;p=800" aria-label="Открыть расчёт · Женщины · 31.41">31.41</a></td></tr>
+                    <tr><th scope="row">900</th><td><a href="/?pool=lcm&amp;sex=m&amp;stroke=breast&amp;d=50&amp;mode=points&amp;p=900" aria-label="Открыть расчёт · Мужчины · 26.87">26.87</a></td><td><a href="/?pool=lcm&amp;sex=f&amp;stroke=breast&amp;d=50&amp;mode=points&amp;p=900" aria-label="Открыть расчёт · Женщины · 30.20">30.20</a></td></tr>
+                    <tr><th scope="row">1000</th><td><a href="/?pool=lcm&amp;sex=m&amp;stroke=breast&amp;d=50&amp;mode=points&amp;p=1000" aria-label="Открыть расчёт · Мужчины · 25.95">25.95</a></td><td><a href="/?pool=lcm&amp;sex=f&amp;stroke=breast&amp;d=50&amp;mode=points&amp;p=1000" aria-label="Открыть расчёт · Женщины · 29.16">29.16</a></td></tr>
                 </tbody>
             </table>
         </div>
-
-        <p class="note">
-            Промежуточные значения считает <a href="/">калькулятор</a>: он работает в обе стороны и
-            подписывает разряд, который время закрывает. Сколько очков стоит каждый разряд, показывает
-            <a href="/ochki-i-razryady/">таблица очков и разрядов</a>.
-        </p>
-
-        <footer class="foot">
-            <span>Сделал <b>Nikita Borozdov</b>, мастер спорта по плаванию</span>
-            <a href="https://borozdov.ru/?utm_source=fina.borozdov.ru&amp;utm_medium=referral&amp;utm_campaign=pages" rel="author">borozdov.ru</a>
-        </footer>
-    </div>
+        <div class="links"><a href="/tablica-ochkov/scm/50-brass/">Бассейн 25 м</a><a href="/tablica-ochkov/">Все дистанции</a><a href="/ochki-i-razryady/">Очки и разряды</a></div>
+    </main>
+    <footer class="wrap footer">
+        <a id="author-exit" href="https://borozdov.ru/?utm_source=fina.borozdov.ru&amp;utm_medium=referral&amp;utm_campaign=pages" rel="author" aria-label="Сделал Никита Бороздов, мастер спорта по плаванию">
+            <span class="signature"></span>
+        </a>
+        <nav aria-label="Справочные материалы">
+            <a href="/bazovye-vremena/">Базовые времена</a>
+            <a href="/ochki-i-razryady/">Очки и разряды</a>
+            <a href="/excel/fina-points-calculator.xlsx" id="excel" download><svg aria-hidden="true"><use href="/assets/img/icons.svg#download"/></svg> Excel</a>
+        </nav>
+    </footer>
 </body>
-
 </html>

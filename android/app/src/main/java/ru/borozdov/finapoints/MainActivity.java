@@ -1,42 +1,47 @@
 package ru.borozdov.finapoints;
 
-import android.graphics.Color;
-import android.os.Build;
+import android.appwidget.AppWidgetManager;
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
-import android.view.Window;
-import android.view.WindowManager;
+import android.webkit.WebView;
 
-import androidx.core.view.WindowCompat;
-
+import androidx.activity.OnBackPressedCallback;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        registerPlugin(FinaChrome.class);
         super.onCreate(savedInstanceState);
-        configureEdgeToEdge();
+        if (bridge == null) return;
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                WebView web = bridge.getWebView();
+                web.evaluateJavascript("(() => { const d = document.querySelector('dialog[open]'); if (d) d.close(); return !!d })()", closed -> {
+                    if ("true".equals(closed)) return;
+                    if (web.canGoBack()) {
+                        web.goBack();
+                        return;
+                    }
+                    setEnabled(false);
+                    getOnBackPressedDispatcher().onBackPressed();
+                    setEnabled(true);
+                });
+            }
+        });
     }
 
     @Override
-    public void onResume() {
-        super.onResume();
-        configureEdgeToEdge();
-    }
-
-    private void configureEdgeToEdge() {
-        Window window = getWindow();
-        WindowCompat.setDecorFitsSystemWindows(window, false);
-        window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
-        window.setStatusBarColor(Color.TRANSPARENT);
-        window.setNavigationBarColor(Color.TRANSPARENT);
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            window.setNavigationBarDividerColor(Color.TRANSPARENT);
-        }
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            window.setStatusBarContrastEnforced(false);
-            window.setNavigationBarContrastEnforced(false);
-        }
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        // BridgeActivity вызывает onNewIntent и при холодном запуске.
+        if (bridge == null || intent == null || !Intent.ACTION_VIEW.equals(intent.getAction())) return;
+        int id = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID);
+        if (id == AppWidgetManager.INVALID_APPWIDGET_ID) return;
+        String query = FinaWidgetProvider.resultQuery(this, id);
+        Uri url = Uri.parse(bridge.getAppUrl()).buildUpon().encodedQuery(query).build();
+        bridge.getWebView().loadUrl(url.toString());
     }
 }

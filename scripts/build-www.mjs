@@ -15,6 +15,8 @@ const entries = [
     'assets/fonts',
     'css',
     'favicon.ico',
+    '404.html',
+    'excel',
     'index.html',
     'js',
     'manifest.json',

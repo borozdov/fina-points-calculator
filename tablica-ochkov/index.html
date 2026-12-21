@@ -1,137 +1,107 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="dark">
-
+<html lang="ru" data-theme="obsidian">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <base href="/">
-
-    <title>Таблицы очков FINA по дистанциям — какое время на 500, 700, 900 очков</title>
-    <meta name="description" content="Целевые времена по очкам FINA для всех 35 дистанций обоих бассейнов: сколько нужно проплыть на 400, 500, 600, 700, 800, 900 и 1000 очков.">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Таблицы очков FINA | FINA Points</title>
+    <meta name="description" content="Целевое время на 400–1000 очков FINA для мужчин и женщин, бассейны 25 и 50 м.">
     <link rel="canonical" href="https://fina.borozdov.ru/tablica-ochkov/">
-    <meta name="robots" content="index, follow">
-
     <meta property="og:type" content="article">
-    <meta property="og:title" content="Таблицы очков FINA по дистанциям — какое время на 500, 700, 900 очков">
-    <meta property="og:description" content="Целевые времена по очкам FINA для всех 35 дистанций обоих бассейнов: сколько нужно проплыть на 400, 500, 600, 700, 800, 900 и 1000 очков.">
+    <meta property="og:title" content="Таблицы очков FINA | FINA Points">
+    <meta property="og:description" content="Целевое время на 400–1000 очков FINA для мужчин и женщин, бассейны 25 и 50 м.">
     <meta property="og:url" content="https://fina.borozdov.ru/tablica-ochkov/">
+    <meta property="og:image" content="https://fina.borozdov.ru/assets/img/og-card.png">
     <meta property="og:locale" content="ru_RU">
-    <meta property="og:site_name" content="FINA Points Borozdov">
-
-    <link rel="icon" href="/favicon.ico" sizes="32x32">
-    <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
     <meta name="theme-color" id="meta-theme-color" content="#0d0d0d">
-    <meta name="color-scheme" content="dark light">
     <meta name="format-detection" content="telephone=no">
-
-    <script>
-        (function () {
-            try {
-                var stored = localStorage.getItem('fina_lik');
-                var theme = (stored === 'dark' || stored === 'light')
-                    ? stored
-                    : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-                document.documentElement.setAttribute('data-theme', theme);
-                var mt = document.getElementById('meta-theme-color');
-                if (mt) mt.content = theme === 'light' ? '#fafafa' : '#0d0d0d';
-            } catch (e) { }
-        })();
-    </script>
-    <link rel="stylesheet" href="css/pages.css">
-
-    <script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-        {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Калькулятор очков FINA",
-            "item": "https://fina.borozdov.ru/"
-        },
-        {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Таблицы очков"
-        }
-    ]
-}
-    </script>
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+    <script src="/js/theme.js"></script>
+    <link rel="preload" href="/assets/fonts/BorozdovDisplay-Medium.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/fonts.css">
+    <link rel="stylesheet" href="/css/tokens.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/pages.css">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Калькулятор","item":"https://fina.borozdov.ru/"},{"@type":"ListItem","position":2,"name":"Таблицы очков FINA","item":"https://fina.borozdov.ru/tablica-ochkov/"}]}</script>
+    <script type="module" src="/js/pages.js"></script>
 </head>
-
 <body>
-    <div class="wrap">
-        <header class="head">
-            <a class="logo" href="/">
-                <span class="logo-top">FINA POINTS</span>
-                <span class="logo-bottom">BY BOROZDOV</span>
-            </a>
-            <a class="calc-link" href="/">Калькулятор</a>
-        </header>
-
-        <nav class="crumbs" aria-label="Хлебные крошки">
-            <a href="/">Калькулятор очков FINA</a><span class="sep" aria-hidden="true">/</span>
-            <span aria-current="page">Таблицы очков</span>
+    <header class="top">
+        <div class="wrap bar">
+            <a class="product" href="/" aria-label="FINA Points, главная"><img width="36" height="36" src="/assets/img/icon.svg" alt="">FINA Points</a>
+            <nav aria-label="Приложение">
+                <a class="back" href="/"><svg aria-hidden="true"><use href="/assets/img/icons.svg#back"/></svg>Калькулятор</a>
+                <button class="icon-btn" type="button" id="theme-toggle" aria-label="Переключить тему"><svg class="when-dark" aria-hidden="true"><use href="/assets/img/icons.svg#sun"/></svg><svg class="when-light" aria-hidden="true"><use href="/assets/img/icons.svg#moon"/></svg></button>
+            </nav>
+        </div>
+    </header>
+    <main class="wrap article">
+        <nav class="crumbs" aria-label="Навигация">
+            <a href="/">Калькулятор</a> /
+            <span aria-current="page">Таблицы очков FINA</span>
         </nav>
-
-        <h1>Таблицы очков FINA по дистанциям</h1>
-
-        <p class="lead">
-            На каждой странице — какое время даёт круглое число очков на этой дистанции, от 400 до
-            1000, у мужчин и у женщин. Полные официальные таблицы это стостраничные PDF; здесь то же
-            самое, но по одной дистанции и с телефона.
-        </p>
-
-        <h2>Бассейн 25 м</h2>
-            <ul class="links">
-                <li><a href="/tablica-ochkov/scm/50-volnyy-stil/">вольный стиль 50 м</a></li>
-                <li><a href="/tablica-ochkov/scm/100-volnyy-stil/">вольный стиль 100 м</a></li>
-                <li><a href="/tablica-ochkov/scm/200-volnyy-stil/">вольный стиль 200 м</a></li>
-                <li><a href="/tablica-ochkov/scm/400-volnyy-stil/">вольный стиль 400 м</a></li>
-                <li><a href="/tablica-ochkov/scm/800-volnyy-stil/">вольный стиль 800 м</a></li>
-                <li><a href="/tablica-ochkov/scm/1500-volnyy-stil/">вольный стиль 1500 м</a></li>
-                <li><a href="/tablica-ochkov/scm/50-na-spine/">на спине 50 м</a></li>
-                <li><a href="/tablica-ochkov/scm/100-na-spine/">на спине 100 м</a></li>
-                <li><a href="/tablica-ochkov/scm/200-na-spine/">на спине 200 м</a></li>
-                <li><a href="/tablica-ochkov/scm/50-brass/">брасс 50 м</a></li>
-                <li><a href="/tablica-ochkov/scm/100-brass/">брасс 100 м</a></li>
-                <li><a href="/tablica-ochkov/scm/200-brass/">брасс 200 м</a></li>
-                <li><a href="/tablica-ochkov/scm/50-batterflyay/">баттерфляй 50 м</a></li>
-                <li><a href="/tablica-ochkov/scm/100-batterflyay/">баттерфляй 100 м</a></li>
-                <li><a href="/tablica-ochkov/scm/200-batterflyay/">баттерфляй 200 м</a></li>
-                <li><a href="/tablica-ochkov/scm/100-kompleks/">комплексное плавание 100 м</a></li>
-                <li><a href="/tablica-ochkov/scm/200-kompleks/">комплексное плавание 200 м</a></li>
-                <li><a href="/tablica-ochkov/scm/400-kompleks/">комплексное плавание 400 м</a></li>
+        <h1>Таблицы очков FINA</h1>
+        <p>Выбери дистанцию, чтобы посмотреть время на 400–1000 очков у мужчин и женщин.</p>
+        <div class="links"><a href="/bazovye-vremena/">Базовые времена</a><a href="/ochki-i-razryady/">Очки и разряды</a></div>
+        <input type="search" id="filter" aria-label="Найти дистанцию" placeholder="Стиль или дистанция, например 100 брасс" hidden>
+        <p id="no-match" role="status" hidden>Нет такой дистанции. Попробуй другой стиль или метраж.</p>
+        <div class="catalog"><section>
+            <h2>Бассейн 25 м</h2>
+            <ul class="event-links">
+                <li><a href="/tablica-ochkov/scm/50-volnyy-stil/">50 м · вольный стиль</a></li>
+                <li><a href="/tablica-ochkov/scm/100-volnyy-stil/">100 м · вольный стиль</a></li>
+                <li><a href="/tablica-ochkov/scm/200-volnyy-stil/">200 м · вольный стиль</a></li>
+                <li><a href="/tablica-ochkov/scm/400-volnyy-stil/">400 м · вольный стиль</a></li>
+                <li><a href="/tablica-ochkov/scm/800-volnyy-stil/">800 м · вольный стиль</a></li>
+                <li><a href="/tablica-ochkov/scm/1500-volnyy-stil/">1500 м · вольный стиль</a></li>
+                <li><a href="/tablica-ochkov/scm/50-na-spine/">50 м · на спине</a></li>
+                <li><a href="/tablica-ochkov/scm/100-na-spine/">100 м · на спине</a></li>
+                <li><a href="/tablica-ochkov/scm/200-na-spine/">200 м · на спине</a></li>
+                <li><a href="/tablica-ochkov/scm/50-brass/">50 м · брасс</a></li>
+                <li><a href="/tablica-ochkov/scm/100-brass/">100 м · брасс</a></li>
+                <li><a href="/tablica-ochkov/scm/200-brass/">200 м · брасс</a></li>
+                <li><a href="/tablica-ochkov/scm/50-batterflyay/">50 м · баттерфляй</a></li>
+                <li><a href="/tablica-ochkov/scm/100-batterflyay/">100 м · баттерфляй</a></li>
+                <li><a href="/tablica-ochkov/scm/200-batterflyay/">200 м · баттерфляй</a></li>
+                <li><a href="/tablica-ochkov/scm/100-kompleks/">100 м · комплекс</a></li>
+                <li><a href="/tablica-ochkov/scm/200-kompleks/">200 м · комплекс</a></li>
+                <li><a href="/tablica-ochkov/scm/400-kompleks/">400 м · комплекс</a></li>
             </ul>
-
-        <h2>Бассейн 50 м</h2>
-            <ul class="links">
-                <li><a href="/tablica-ochkov/lcm/50-volnyy-stil/">вольный стиль 50 м</a></li>
-                <li><a href="/tablica-ochkov/lcm/100-volnyy-stil/">вольный стиль 100 м</a></li>
-                <li><a href="/tablica-ochkov/lcm/200-volnyy-stil/">вольный стиль 200 м</a></li>
-                <li><a href="/tablica-ochkov/lcm/400-volnyy-stil/">вольный стиль 400 м</a></li>
-                <li><a href="/tablica-ochkov/lcm/800-volnyy-stil/">вольный стиль 800 м</a></li>
-                <li><a href="/tablica-ochkov/lcm/1500-volnyy-stil/">вольный стиль 1500 м</a></li>
-                <li><a href="/tablica-ochkov/lcm/50-na-spine/">на спине 50 м</a></li>
-                <li><a href="/tablica-ochkov/lcm/100-na-spine/">на спине 100 м</a></li>
-                <li><a href="/tablica-ochkov/lcm/200-na-spine/">на спине 200 м</a></li>
-                <li><a href="/tablica-ochkov/lcm/50-brass/">брасс 50 м</a></li>
-                <li><a href="/tablica-ochkov/lcm/100-brass/">брасс 100 м</a></li>
-                <li><a href="/tablica-ochkov/lcm/200-brass/">брасс 200 м</a></li>
-                <li><a href="/tablica-ochkov/lcm/50-batterflyay/">баттерфляй 50 м</a></li>
-                <li><a href="/tablica-ochkov/lcm/100-batterflyay/">баттерфляй 100 м</a></li>
-                <li><a href="/tablica-ochkov/lcm/200-batterflyay/">баттерфляй 200 м</a></li>
-                <li><a href="/tablica-ochkov/lcm/200-kompleks/">комплексное плавание 200 м</a></li>
-                <li><a href="/tablica-ochkov/lcm/400-kompleks/">комплексное плавание 400 м</a></li>
+        </section>
+<section>
+            <h2>Бассейн 50 м</h2>
+            <ul class="event-links">
+                <li><a href="/tablica-ochkov/lcm/50-volnyy-stil/">50 м · вольный стиль</a></li>
+                <li><a href="/tablica-ochkov/lcm/100-volnyy-stil/">100 м · вольный стиль</a></li>
+                <li><a href="/tablica-ochkov/lcm/200-volnyy-stil/">200 м · вольный стиль</a></li>
+                <li><a href="/tablica-ochkov/lcm/400-volnyy-stil/">400 м · вольный стиль</a></li>
+                <li><a href="/tablica-ochkov/lcm/800-volnyy-stil/">800 м · вольный стиль</a></li>
+                <li><a href="/tablica-ochkov/lcm/1500-volnyy-stil/">1500 м · вольный стиль</a></li>
+                <li><a href="/tablica-ochkov/lcm/50-na-spine/">50 м · на спине</a></li>
+                <li><a href="/tablica-ochkov/lcm/100-na-spine/">100 м · на спине</a></li>
+                <li><a href="/tablica-ochkov/lcm/200-na-spine/">200 м · на спине</a></li>
+                <li><a href="/tablica-ochkov/lcm/50-brass/">50 м · брасс</a></li>
+                <li><a href="/tablica-ochkov/lcm/100-brass/">100 м · брасс</a></li>
+                <li><a href="/tablica-ochkov/lcm/200-brass/">200 м · брасс</a></li>
+                <li><a href="/tablica-ochkov/lcm/50-batterflyay/">50 м · баттерфляй</a></li>
+                <li><a href="/tablica-ochkov/lcm/100-batterflyay/">100 м · баттерфляй</a></li>
+                <li><a href="/tablica-ochkov/lcm/200-batterflyay/">200 м · баттерфляй</a></li>
+                <li><a href="/tablica-ochkov/lcm/200-kompleks/">200 м · комплекс</a></li>
+                <li><a href="/tablica-ochkov/lcm/400-kompleks/">400 м · комплекс</a></li>
             </ul>
-
-        <footer class="foot">
-            <span>Сделал <b>Nikita Borozdov</b>, мастер спорта по плаванию</span>
-            <a href="https://borozdov.ru/?utm_source=fina.borozdov.ru&amp;utm_medium=referral&amp;utm_campaign=pages" rel="author">borozdov.ru</a>
-        </footer>
-    </div>
+        </section></div>
+    </main>
+    <footer class="wrap footer">
+        <a id="author-exit" href="https://borozdov.ru/?utm_source=fina.borozdov.ru&amp;utm_medium=referral&amp;utm_campaign=pages" rel="author" aria-label="Сделал Никита Бороздов, мастер спорта по плаванию">
+            <span class="signature"></span>
+        </a>
+        <nav aria-label="Справочные материалы">
+            <a href="/bazovye-vremena/">Базовые времена</a>
+            <a href="/ochki-i-razryady/">Очки и разряды</a>
+            <a href="/excel/fina-points-calculator.xlsx" id="excel" download><svg aria-hidden="true"><use href="/assets/img/icons.svg#download"/></svg> Excel</a>
+        </nav>
+    </footer>
 </body>
-
 </html>

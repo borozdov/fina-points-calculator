@@ -9,4 +9,22 @@
     <string name="widget_pin_unsupported">Откройте меню виджетов телефона и выберите FINA Points.</string>
     <string name="package_name">ru.borozdov.finapoints</string>
     <string name="custom_url_scheme">ru.borozdov.finapoints</string>
+    <string name="widget_title">FINA POINTS</string>
+    <string name="widget_author">BY BOROZDOV</string>
+    <string name="widget_from_time">Время → Очки</string>
+    <string name="widget_scm">25 м</string>
+    <string name="widget_men">М</string>
+    <string name="widget_previous_event">Предыдущая дистанция</string>
+    <string name="widget_previous">‹</string>
+    <string name="widget_event">50 в/с</string>
+    <string name="widget_next_event">Следующая дистанция</string>
+    <string name="widget_next">›</string>
+    <string name="widget_decrease">Уменьшить значение</string>
+    <string name="widget_minus">−</string>
+    <string name="widget_time_step">ВРЕМЯ · 1с</string>
+    <string name="widget_input">19.90</string>
+    <string name="widget_increase">Увеличить значение</string>
+    <string name="widget_plus">+</string>
+    <string name="widget_points">ОЧКИ FINA</string>
+    <string name="widget_output">1000</string>
 </resources>

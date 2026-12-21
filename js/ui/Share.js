@@ -1,229 +1,121 @@
-export class ShareManager {
-    static isNative() {
-        const cap = window.Capacitor;
-        return !!(cap && (
-            (typeof cap.isNativePlatform === 'function' && cap.isNativePlatform()) ||
-            (typeof cap.getPlatform === 'function' && cap.getPlatform() !== 'web')
-        ));
-    }
+import { nativeShare } from './NativeChrome.js';
+import { eventName, resultQuery } from '../helpers/utils.js';
+import { GENDERS, POOLS, RANKS, swimName } from '../core/Swim.js';
+import { trackGoal } from '../helpers/analytics.js';
+import { native, copyLink, toast } from './common.js';
 
-    static blobToBase64(blob) {
-        return new Promise((resolve, reject) => {
-            const reader = new FileReader();
-            reader.onload = () => {
-                const dataUrl = String(reader.result || '');
-                resolve(dataUrl.includes(',') ? dataUrl.split(',')[1] : dataUrl);
-            };
-            reader.onerror = () => reject(reader.error || new Error('FileReader failed'));
-            reader.readAsDataURL(blob);
-        });
-    }
+const $ = id => document.getElementById(id);
 
-    static async drawShareImage(timeStr, ptsStr, eventStr, rank, themeConfig) {
-        const canvas = document.createElement('canvas');
-        canvas.width = 1080;
-        canvas.height = 1080;
-        const ctx = canvas.getContext('2d');
+async function artwork(path) {
+    const img = new Image();
+    img.src = path;
+    await img.decode();
+    return img;
+}
 
-        const { pool, isLight, primary } = themeConfig;
+async function drawCard(result) {
+    const { raw, timeStr, ptsStr, rank, pace } = result;
+    const dark = document.documentElement.dataset.theme === 'obsidian';
+    const colors = getComputedStyle(document.documentElement);
+    const role = key => colors.getPropertyValue('--bz-' + key).trim();
+    const [wave, signature] = await Promise.all([
+        artwork('/assets/img/wave.svg'),
+        artwork('/assets/img/signature' + (dark ? '-white' : '') + '.svg'),
+        document.fonts.load('800 60px "BOROZDOV Display"', 'Вольный стиль'),
+        document.fonts.load('500 36px "BOROZDOV Display"', 'Время'),
+        document.fonts.load('700 140px "JetBrains Mono"', '0:00.00')
+    ]);
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 1080;
+    canvas.setAttribute('aria-label', swimName(raw) + ', ' + timeStr + ', ' + ptsStr + ' очк.');
+    canvas.setAttribute('role', 'img');
+    const ctx = canvas.getContext('2d');
+    const text = (str, x, y, font, color, align = 'left', max = 944) => {
+        ctx.fillStyle = role(color);
+        ctx.font = font;
+        ctx.textAlign = align;
+        ctx.fillText(str, x, y, max);
+    };
+    const line = y => {
+        ctx.fillStyle = role('line');
+        ctx.fillRect(68, y, 944, 2);
+    };
+    ctx.fillStyle = role('canvas');
+    ctx.fillRect(0, 0, 1080, 1080);
+    const label = '500 36px "BOROZDOV Display"';
+    const title = '800 60px "BOROZDOV Display"';
+    text('FINA Points', 68, 110, title, 'ink');
+    ctx.drawImage(signature, 714, 70, 298, 31);
+    line(164);
+    text(eventName(raw.eventKey), 68, 264, title, 'ink');
+    text(GENDERS[raw.gender] + ' · Бассейн ' + POOLS[raw.pool] + ' м', 68, 326, label, 'soft');
 
-        // Роли лика (§2.1 брендбука)
-        const C = isLight
-            ? { canvas: '#fafafa', inset: '#ececec', surface: '#ffffff', border: '#e4e4e4', slate: '#6b6b6b', soft: '#3d3d3d', text: '#0d0d0d' }
-            : { canvas: '#0d0d0d', inset: '#121212', surface: '#1a1a1a', border: '#2e2e2e', slate: '#8a8a8a', soft: '#d1d1d1', text: '#fafafa' };
+    ctx.globalAlpha = .3;
+    ctx.filter = dark ? 'invert(1)' : 'none';
+    ctx.drawImage(wave, 478, 334, 750, 340);
+    ctx.filter = 'none';
+    ctx.globalAlpha = 1;
+    const byTime = raw.mode === 'time';
+    const main = byTime ? ptsStr : timeStr;
+    text(byTime ? 'Очки FINA' : 'Время', 68, 446, label, 'soft');
+    const size = Math.min(184, Math.floor(1520 / main.length));
+    text(main, 58, 618, '700 ' + size + 'px "JetBrains Mono"', 'ink');
+    line(681);
+    const rows = [
+        [byTime ? 'Время' : 'Очки FINA', byTime ? timeStr : ptsStr],
+        ['Темп на 100 м', pace],
+        ['Разряд по времени', RANKS[rank] || 'Без разряда']
+    ];
+    rows.forEach(([name, value], i) => {
+        text(name, 68, 754 + i * 80, label, 'soft');
+        text(value, 1012, 754 + i * 80, i === 2 ? '800 42px "BOROZDOV Display"' :
+            '700 44px "JetBrains Mono"', 'ink', 'right', 500);
+    });
+    line(958);
+    text('fina.borozdov.ru', 68, 1030, label, 'soft');
+    return canvas;
+}
 
-        const uiFont = '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-        const monoFont = '"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace';
-
-        try { await document.fonts.load(`700 150px ${monoFont}`); await document.fonts.load(`600 60px ${uiFont}`); } catch (e) { }
-
-        // Канва
-        ctx.fillStyle = C.canvas;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        // Карта — surface с hairline-границей
-        const cardX = 70, cardY = 70, cardW = 940, cardH = 940, r = 16;
-        ctx.fillStyle = C.surface;
-        ctx.beginPath();
-        ctx.roundRect(cardX, cardY, cardW, cardH, r);
-        ctx.fill();
-        ctx.strokeStyle = C.border;
-        ctx.lineWidth = 2;
-        ctx.stroke();
-
-        // Шапка — inset
-        const headH = 110;
-        ctx.save();
-        ctx.beginPath();
-        ctx.roundRect(cardX, cardY, cardW, headH, [r, r, 0, 0]);
-        ctx.fillStyle = C.inset;
-        ctx.fill();
-        ctx.restore();
-        ctx.strokeStyle = C.border;
-        ctx.beginPath();
-        ctx.moveTo(cardX, cardY + headH);
-        ctx.lineTo(cardX + cardW, cardY + headH);
-        ctx.stroke();
-
-        ctx.textAlign = 'center';
-        ctx.fillStyle = C.slate;
-        ctx.font = `500 30px ${uiFont}`;
-        ctx.letterSpacing = '4px';
-        ctx.fillText('FINA POINTS — BY BOROZDOV', canvas.width / 2, cardY + headH / 2 + 11);
-
-        // Дистанция и бассейн
-        const poolStr = pool === 'SCM' ? 'БАССЕЙН 25М' : 'БАССЕЙН 50М';
-        ctx.fillStyle = C.text;
-        ctx.font = `600 66px ${uiFont}`;
-        ctx.letterSpacing = '-1px';
-        ctx.fillText(eventStr.toUpperCase(), canvas.width / 2, 320);
-
-        ctx.fillStyle = C.slate;
-        ctx.font = `500 28px ${uiFont}`;
-        ctx.letterSpacing = '4px';
-        ctx.fillText(poolStr, canvas.width / 2, 375);
-
-        // Два блока: вторичный — обычным текстом, главный — инверсией
-        const drawSecondary = (label, value, y) => {
-            ctx.fillStyle = C.slate;
-            ctx.font = `500 26px ${uiFont}`;
-            ctx.letterSpacing = '5px';
-            ctx.fillText(label, canvas.width / 2, y);
-            ctx.fillStyle = C.soft;
-            ctx.font = `600 96px ${monoFont}`;
-            ctx.letterSpacing = '0px';
-            ctx.fillText(value, canvas.width / 2, y + 106);
+export async function showSharing(result) {
+    const { raw, timeStr, ptsStr } = result;
+    trackGoal('share_result', {type: raw.mode === 'time' ? 'pts' : 'time'});
+    const url = 'https://fina.borozdov.ru/?' + resultQuery(raw);
+    const text = swimName(raw) + '\n' + timeStr + ' · ' + ptsStr + ' очк. FINA\n' + url;
+    const dialog = $('sharing');
+    const send = $('send');
+    $('copy').onclick = () => copyLink(url);
+    $('copy-field').hidden = true;
+    $('share-preview').textContent = 'Готовлю карточку…';
+    send.disabled = true;
+    send.hidden = false;
+    dialog.showModal();
+    try {
+        const canvas = await drawCard(result);
+        if (!dialog.open) return;
+        $('share-preview').replaceChildren(canvas);
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        if (!blob) throw Error('PNG');
+        const file = new File([blob], 'fina-result.png', { type: 'image/png' });
+        const canShareImage = navigator.share && navigator.canShare?.({files: [file]});
+        send.querySelector('span').textContent = native || canShareImage ? 'Поделиться' : 'Скачать карточку';
+        send.disabled = false;
+        send.onclick = async () => {
+            try {
+                if (native) await nativeShare(blob, text);
+                else if (canShareImage) await navigator.share({files: [file], title: 'FINA Points', text});
+                else {
+                    const link = document.createElement('a');
+                    link.href = URL.createObjectURL(blob);
+                    link.download = file.name;
+                    link.click();
+                    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+                }
+            } catch (error) {
+                if (error.name !== 'AbortError' && !/cancel/i.test(error.message)) toast('Не удалось отправить. Скопируй ссылку');
+            }
         };
-
-        // Главная цифра — инверсионная плашка
-        const drawPrimary = (label, value, y) => {
-            ctx.fillStyle = C.slate;
-            ctx.font = `500 26px ${uiFont}`;
-            ctx.letterSpacing = '5px';
-            ctx.fillText(label, canvas.width / 2, y);
-
-            ctx.font = `700 150px ${monoFont}`;
-            ctx.letterSpacing = '0px';
-            const tw = ctx.measureText(value).width;
-            const padX = 44, plateH = 190;
-            ctx.fillStyle = C.text;
-            ctx.beginPath();
-            ctx.roundRect(canvas.width / 2 - tw / 2 - padX, y + 32, tw + padX * 2, plateH, 8);
-            ctx.fill();
-            ctx.fillStyle = C.canvas;
-            ctx.fillText(value, canvas.width / 2, y + 32 + plateH / 2 + 52);
-        };
-
-        if (primary === 'time') {
-            drawSecondary('ОЧКИ FINA', ptsStr, 470);
-            drawPrimary('ВРЕМЯ', timeStr, 660);
-        } else {
-            drawSecondary('ВРЕМЯ', timeStr, 470);
-            drawPrimary('ОЧКИ FINA', ptsStr, 660);
-        }
-
-        // Разряд — инверсионный бейдж, радиус 2
-        if (rank) {
-            ctx.font = `600 34px ${uiFont}`;
-            ctx.letterSpacing = '2px';
-            const label = `РАЗРЯД ${rank.toUpperCase()}`;
-            const tw = ctx.measureText(label).width;
-            const padX = 26;
-            ctx.fillStyle = C.text;
-            ctx.fillRect(canvas.width / 2 - tw / 2 - padX, 922, tw + padX * 2, 58);
-            ctx.fillStyle = C.canvas;
-            ctx.fillText(label, canvas.width / 2, 962);
-        } else {
-            ctx.fillStyle = C.slate;
-            ctx.font = `500 26px ${uiFont}`;
-            ctx.letterSpacing = '3px';
-            ctx.fillText('FINA.BOROZDOV.RU', canvas.width / 2, 958);
-        }
-
-        return new Promise((resolve, reject) => {
-            canvas.toBlob(blob => {
-                if (blob) resolve(blob);
-                else reject(new Error('Не удалось создать изображение'));
-            }, 'image/png', 1.0);
-        });
-    }
-
-    static async nativeShare(blob, text) {
-        const plugins = window.Capacitor?.Plugins || {};
-        const Share = plugins.Share;
-        const Filesystem = plugins.Filesystem;
-
-        if (!Share?.share) throw new Error('Native Share plugin is not available');
-        if (!Filesystem?.writeFile) {
-            await Share.share({
-                title: 'Мой результат в FINA Points',
-                text,
-                dialogTitle: 'Поделиться результатом'
-            });
-            return;
-        }
-
-        const path = `share/fina-result-${Date.now()}.png`;
-        const data = await this.blobToBase64(blob);
-        const written = await Filesystem.writeFile({
-            path,
-            data,
-            directory: 'CACHE',
-            recursive: true
-        });
-        const uri = written?.uri || (await Filesystem.getUri({ path, directory: 'CACHE' })).uri;
-
-        await Share.share({
-            title: 'Мой результат в FINA Points',
-            text,
-            files: [uri],
-            dialogTitle: 'Поделиться результатом'
-        });
-    }
-
-    static async shareResult(data, onToast) {
-        const { timeStr, ptsStr, eventStr, rank, url, themeConfig } = data;
-
-        try {
-            const blob = await this.drawShareImage(timeStr, ptsStr, eventStr, rank, themeConfig);
-            const file = new File([blob], 'fina_result.png', { type: 'image/png' });
-            // Ссылка на сам результат, а не на домен: иначе получатель открывал пустой
-            // калькулятор и не видел того, чем с ним поделились.
-            const text = `Смотри мой результат: ${eventStr}. Рассчитано в FINA Points by Borozdov.\n\n${url || 'https://fina.borozdov.ru'}`;
-
-            if (this.isNative()) {
-                await this.nativeShare(blob, text);
-                return;
-            }
-
-            if (navigator.canShare && navigator.canShare({ files: [file] })) {
-                await navigator.share({
-                    files: [file],
-                    title: 'Мой результат в FINA Points',
-                    text
-                });
-            } else if (navigator.share) {
-                await navigator.share({
-                    title: 'Мой результат в FINA Points',
-                    text
-                });
-            } else {
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = `FINA_${eventStr.replace(/\s+/g, '_')}_Result.png`;
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-                onToast('Картинка скачана');
-            }
-        } catch (err) {
-            const message = String(err?.message || '');
-            if (err.name !== 'AbortError' && !message.toLowerCase().includes('cancel')) {
-                console.error('Ошибка генерации шеринга', err);
-                onToast('Ошибка при отправке');
-            }
-        }
+    } catch {
+        $('share-preview').textContent = 'Не удалось собрать карточку. Можно отправить ссылку на расчёт.';
+        send.hidden = true;
     }
 }

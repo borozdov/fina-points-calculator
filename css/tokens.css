@@ -1,0 +1,93 @@
+:root {
+  --bz-space-xs: 4px;
+  --bz-space-sm: 8px;
+  --bz-space-md: 12px;
+  --bz-space-lg: 16px;
+  --bz-space-xl: 24px;
+  --bz-space-xxl: 32px;
+  --bz-space-section: 56px;
+}
+:root {
+  --bz-radius-tag: 2px;
+  --bz-radius-control: 4px;
+  --bz-radius-menu: 6px;
+  --bz-radius-panel: 8px;
+}
+:root {
+  --bz-size-touch: 44px;
+  --bz-size-small: 36px;
+  --bz-size-icon: 18px;
+}
+:root {
+  --bz-motion-quick: 150ms;
+  --bz-motion-enter: 260ms;
+  --bz-motion-counter: 420ms;
+  --bz-motion-reveal: 620ms;
+}
+:root {
+  --bz-font-display: "BOROZDOV Display", Inter, "Inter Fallback", Arial, sans-serif;
+  --bz-font-sans: "BOROZDOV Display", Inter, "Inter Fallback", Arial, sans-serif;
+  --bz-font-mono: "JetBrains Mono", "JetBrains Mono Fallback", monospace;
+  --bz-font-compare: Inter, "Inter Fallback", Arial, sans-serif;
+}
+:root {
+  --bz-text-meta: 11px;
+  --bz-text-small: 13px;
+  --bz-text-body: 15px;
+  --bz-text-subtitle: 18px;
+  --bz-text-title: 32px;
+  --bz-text-metric: 48px;
+  --bz-text-display: 96px;
+  --bz-text-headline: 64px;
+  --bz-text-caption: 12px;
+}
+:root, [data-theme="obsidian"] {
+  color-scheme: dark;
+  --bz-canvas: #0d0d0d;
+  --bz-inset: #121212;
+  --bz-surface: #1a1a1a;
+  --bz-hover: #212121;
+  --bz-zebra: #161616;
+  --bz-line: #2e2e2e;
+  --bz-strong: #6b6b6b;
+  --bz-muted: #8a8a8a;
+  --bz-soft: #d1d1d1;
+  --bz-ink: #fafafa;
+  --bz-focus: #fafafa;
+  --bz-scrim: #000000b3;
+}
+[data-theme="titan"] {
+  color-scheme: light;
+  --bz-canvas: #fafafa;
+  --bz-inset: #ececec;
+  --bz-surface: #ffffff;
+  --bz-hover: #f2f2f2;
+  --bz-zebra: #f6f6f6;
+  --bz-line: #e4e4e4;
+  --bz-strong: #8a8a8a;
+  --bz-muted: #6b6b6b;
+  --bz-soft: #3d3d3d;
+  --bz-ink: #0d0d0d;
+  --bz-focus: #0d0d0d;
+  --bz-scrim: #0d0d0d73;
+}
+:root {
+  --bz-grid-unit: 4px;
+  --bz-grid-gutter: 24px;
+  --bz-grid-compact: 640px;
+  --bz-grid-medium: 960px;
+  --bz-grid-canvas: 1540px;
+}
+:root {
+  --bz-plot-point: 8px;
+  --bz-plot-line: 2px;
+  --bz-plot-height: 184px;
+}
+:root {
+  --bz-weight-body: 400;
+  --bz-weight-label: 500;
+  --bz-weight-action: 600;
+  --bz-weight-section: 700;
+  --bz-weight-title: 800;
+  --bz-weight-display: 900;
+}
