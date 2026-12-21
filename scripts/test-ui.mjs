@@ -11,7 +11,7 @@ const root = fileURLToPath(new URL('../www/', import.meta.url));
 const types = {
     '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json',
     '.css': 'text/css', '.woff2': 'font/woff2', '.png': 'image/png', '.svg': 'image/svg+xml',
-    '.ico': 'image/x-icon', '.xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+    '.csv': 'text/csv', '.ico': 'image/x-icon', '.xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
 };
 let update = false;
 const server = createServer(async (request, response) => {
@@ -170,9 +170,9 @@ async function scenarios() {
     await page.waitForSelector('tbody td a');
     await audit(page, 'Дистанция');
     await page.locator('tbody td a').first().click();
-    await page.waitForSelector('#metric:not(:empty)');
+    await page.waitForSelector('#result:not([hidden])');
     assert.equal(await text('metric'),'27.00');
-    for (const route of ['/qr/','/ochki-i-razryady/','/bazovye-vremena/','/404.html']) {
+    for (const route of ['/qr/','/ochki-i-razryady/','/bazovye-vremena/','/kak-rasschitat-ochki-fina/','/perevod-vremeni/','/excel/','/404.html']) {
         await page.goto(origin + route);
         if (route === '/qr/') await page.waitForSelector('#qr-container canvas');
         await audit(page, route);
@@ -396,7 +396,7 @@ async function nativeLinks() {
     await page.waitForURL('**/qr/index.html');
     await page.waitForSelector('#qr-container canvas');
     await page.locator('.back').click();
-    await page.waitForSelector('#metric:not(:empty)');
+    await page.waitForSelector('#result:not([hidden])');
     assert.equal(await page.textContent('#metric'),'399');
     assert.equal(await page.inputValue('#t-h'), '01');
     assert.ok(await page.isVisible('#parts'));
@@ -406,14 +406,14 @@ async function nativeLinks() {
     await page.click('#excel');
     await page.waitForFunction(() => window.sharedFiles?.[0]?.endsWith('.xlsx'));
     await page.locator('tbody a').first().click();
-    await page.waitForSelector('#metric:not(:empty)');
+    await page.waitForSelector('#result:not([hidden])');
     assert.equal(await page.textContent('#metric'), '27.00');
     await page.fill('#p-in','755');
     await page.locator('input[value="LCM"] + span').click();
     await page.click('#qr-btn');
     await page.waitForURL('**/qr/index.html');
     await page.goBack();
-    await page.waitForSelector('#metric:not(:empty)');
+    await page.waitForSelector('#result:not([hidden])');
     assert.equal(await page.inputValue('#p-in'), '755');
     assert.ok(await page.isChecked('input[value="LCM"]'));
     await page.click('#share');
@@ -422,6 +422,68 @@ async function nativeLinks() {
     await page.waitForFunction(() => window.sharedFiles?.[0]?.endsWith('.png'));
     await page.context().close();
     console.log('Переходы Capacitor и передача файлов с тестовыми адаптерами');
+}
+
+
+async function references() {
+    const page = await start({serviceWorkers: 'block', viewport:{width: 320, height: 568}});
+    const sitemap = await readFile(join(root, 'sitemap.xml'), 'utf8');
+    const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+    for (const url of urls) {
+        const path = new URL(url).pathname;
+        await page.goto(origin + path);
+        const meta = await page.evaluate(() => ({
+            canonical: document.querySelector('link[rel=canonical]')?.href,
+            records: [...document.querySelectorAll('script[type="application/ld+json"]')].map(s => JSON.parse(s.textContent)['@type']),
+            heading: document.querySelectorAll('h1').length
+        }));
+        assert.equal(meta.canonical, url);
+        assert.equal(meta.heading, 1);
+        assert.ok(meta.records.includes(path === '/' ? 'WebSite' : 'BreadcrumbList'));
+        if (path === '/') continue;
+        await fits(page, path);
+        const wide = await page.locator('.scroll').evaluateAll(nodes => nodes.filter(n => n.scrollWidth > n.clientWidth + 1).length);
+        assert.equal(wide, 0, path);
+    }
+    await page.goto(origin + '/ochki-i-razryady/');
+    for (const [group, label] of [['top', 'МСМК'], ['senior', 'I'], ['junior', 'I юн']]) {
+        await page.locator('input[value="' + group + '"] + span').click();
+        const names = await page.locator('table').first().locator('thead th:visible').allTextContents();
+        assert.equal(names.length, 4);
+        assert.equal(names[1], label);
+    }
+
+    const descriptions = await page.locator('tbody td a').evaluateAll(links => links.map(link =>
+        link.getAttribute('aria-describedby').split(' ').map(id => document.getElementById(id)?.textContent)));
+    assert.equal(descriptions.length, 630);
+    assert.ok(descriptions.every(row => row.length === 3 && row.every(Boolean)));
+    assert.deepEqual(descriptions[0], ['Мужчины · бассейн 25 м', '50 м · вольный стиль', 'МСМК']);
+    await page.goto(origin + '/perevod-vremeni/');
+    const time = page.locator('[name="swimTime"]');
+    await time.fill('1:61.00');
+    assert.equal(await page.isVisible('#compare-result'), false);
+    await time.fill('60,00');
+    assert.match(await page.textContent('#equivalent'), /50 м · 1:02.10 · 417/);
+    await page.click('#compare-result');
+    await page.waitForSelector('#p-in');
+    assert.equal(await page.inputValue('#p-in'), '417');
+    assert.equal(await page.textContent('#metric'), '1:02.10');
+    await page.click('#reset');
+    assert.equal(new URL(page.url()).hash, '');
+    await page.goto(origin + '/tablica-ochkov/');
+    for (const term of ['100 м кролем', '100м брассом', '200 спина', '50 в/с']) {
+        await page.fill('#filter', term);
+        assert.equal(await page.locator('.event-links li:visible').count(), 2, term);
+    }
+    await page.context().close();
+
+    const plain = await start({javaScriptEnabled: false, viewport: {width: 320, height: 568}});
+    await plain.goto(origin);
+    await plain.locator('noscript nav a[href="/tablica-ochkov/"]').click();
+    await plain.locator('.event-links a').first().click();
+    assert.equal(await plain.locator('tbody td a').first().textContent(), '27.00');
+    await plain.context().close();
+    console.log(`Проверен JSON-LD на всех страницах (${urls.length}), ширина 320 px, таблицы без JavaScript и сравнение бассейнов`);
 }
 
 async function offline() {
@@ -439,8 +501,14 @@ async function offline() {
     await page.context().setOffline(true);
     await page.goto(origin+'/tablica-ochkov/lcm/1500-volnyy-stil/');
     await page.locator('tbody td a').first().click();
-    await page.waitForSelector('#metric:not(:empty)');
+    await page.waitForSelector('#result:not([hidden])');
     assert.equal(await page.textContent('#metric'),'19:41.68');
+    await page.goto(origin+'/perevod-vremeni/');
+    await page.fill('[name="swimTime"]', '1:05.32');
+    await page.waitForFunction(() => document.querySelector('#compare-result').hash.includes('pool=lcm'));
+    await page.goto(origin+'/excel/');
+    const csv = await page.evaluate(async () => (await fetch('/excel/base-times.csv')).text());
+    assert.ok(csv.includes('Базовое время (с)'));
     await page.goto(origin+'/qr/');
     await page.waitForSelector('#qr-container canvas');
     await page.goto(origin+'/?mode=points');
@@ -469,6 +537,7 @@ try {
     await mobileScreen();
     await edgeCases();
     await nativeLinks();
+    await references();
     if (!safari) await offline();
 } finally {
     await browser?.close();

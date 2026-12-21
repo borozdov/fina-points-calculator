@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="obsidian">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Как рассчитать очки ФИНА — формула и примеры в плавании</title>
+    <meta name="description" content="Формула очков FINA по времени заплыва и обратный расчёт. Разбери пример на 50 м вольным стилем и узнай, почему одна сотая может изменить результат.">
+    <meta name="author" content="Никита Бороздов">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="canonical" href="https://fina.borozdov.ru/kak-rasschitat-ochki-fina/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Как рассчитать очки ФИНА — формула и примеры в плавании">
+    <meta property="og:description" content="Формула очков FINA по времени заплыва и обратный расчёт. Разбери пример на 50 м вольным стилем и узнай, почему одна сотая может изменить результат.">
+    <meta property="og:url" content="https://fina.borozdov.ru/kak-rasschitat-ochki-fina/">
+    <meta property="og:image" content="https://fina.borozdov.ru/assets/social/kak-rasschitat-ochki-fina.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Как рассчитать очки ФИНА в плавании">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:site_name" content="FINA Points">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Как рассчитать очки ФИНА — формула и примеры в плавании">
+    <meta name="twitter:description" content="Формула очков FINA по времени заплыва и обратный расчёт. Разбери пример на 50 м вольным стилем и узнай, почему одна сотая может изменить результат.">
+    <meta name="twitter:image" content="https://fina.borozdov.ru/assets/social/kak-rasschitat-ochki-fina.jpg">
+    <meta name="twitter:image:alt" content="Как рассчитать очки ФИНА в плавании">
+    <meta name="color-scheme" content="dark light">
+    <meta name="theme-color" id="meta-theme-color" content="#0d0d0d">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="/assets/img/icon-192.png" sizes="192x192" type="image/png">
+    <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+    <script src="/js/theme.js"></script>
+    <link rel="preload" href="/assets/fonts/BorozdovDisplay-Medium.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/fonts.css">
+    <link rel="stylesheet" href="/css/tokens.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/pages.css">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Калькулятор","item":"https://fina.borozdov.ru/"},{"@type":"ListItem","position":2,"name":"Формула и примеры"}]}</script>
+    <noscript><style>#theme-toggle, #course-compare, #filter { display: none }</style></noscript>
+    <script type="module" src="/js/pages.js"></script>
+</head>
+<body>
+    <header class="top">
+        <div class="wrap bar">
+            <a class="product" href="/" aria-label="FINA Points, главная"><img width="36" height="36" src="/assets/img/icon.svg" alt="">FINA Points</a>
+            <nav aria-label="Приложение">
+                <a class="back" href="/"><svg aria-hidden="true"><use href="/assets/img/icons.svg#back"/></svg>Калькулятор</a>
+                <button class="icon-btn" type="button" id="theme-toggle" aria-label="Переключить тему"><svg class="when-dark" aria-hidden="true"><use href="/assets/img/icons.svg#sun"/></svg><svg class="when-light" aria-hidden="true"><use href="/assets/img/icons.svg#moon"/></svg></button>
+            </nav>
+        </div>
+    </header>
+    <main class="wrap article">
+        <nav class="crumbs" aria-label="Хлебные крошки">
+            <a href="/">Калькулятор</a><span aria-hidden="true">/</span>
+            <span aria-current="page">Формула и примеры</span>
+        </nav>
+        <h1>Как рассчитать очки ФИНА в плавании</h1>
+        <p>Чтобы узнать очки FINA, раздели базовое время на время заплыва, возведи ответ в куб и умножь на 1000. Оставь целую часть результата.</p>
+        <p><code>P = 1000 × (B / T)³</code></p>
+        <p>Оба времени нужны в секундах. <b>B</b> — <a href="/bazovye-vremena/">базовое время</a> для пола, дистанции, стиля и длины бассейна. <b>T</b> — время из протокола. Например, 1:05.32 — это 65,32 секунды.</p>
+        <h2>Сколько очков даёт результат на 50 м</h2>
+        <p>Мужчина проплыл 50 м вольным стилем за <a href="/#swim?pool=scm&amp;sex=m&amp;stroke=free&amp;d=50&amp;mode=time&amp;t=27" aria-label="27,00 с · Мужчины · 50 м · вольный стиль, бассейн 25 м · открыть расчёт">27,00 с</a> в 25-метровом бассейне. База в этой дисциплине составляет 19,90 с.</p>
+        <p><code>1000 × (19,90 / 27,00)³</code></p>
+        <p>Получается примерно 400,376. В протокол пойдёт <b>400 очк.</b> За <a href="/#swim?pool=scm&amp;sex=m&amp;stroke=free&amp;d=50&amp;mode=time&amp;t=27.01" aria-label="27,01 с · Мужчины · 50 м · вольный стиль, бассейн 25 м · открыть расчёт">27,01 с</a> пловец получит уже 399 очк. Дробную часть отбрасывают даже тогда, когда она близка к единице.</p>
+        <div class="links"><a href="/tablica-ochkov/scm/50-volnyy-stil/">Таблица для 50 м вольным стилем</a><a href="/">Рассчитать свой заплыв</a></div>
+        <h2>Как найти время по очкам</h2>
+        <p>Раздели 1000 на цель, извлеки кубический корень и умножь на базовое время. Затем проверь ближайшие сотые прямым расчётом. Самое медленное время, которое даёт нужное число очков или больше, и есть твоя граница.</p>
+        <p>Например, на 700 очков в том же заплыве нужно проплыть за <a href="/#swim?pool=scm&amp;sex=m&amp;stroke=free&amp;d=50&amp;mode=time&amp;t=22.41" aria-label="22,41 с · Мужчины · 50 м · вольный стиль, бассейн 25 м · открыть расчёт">22,41 с</a> или быстрее. Иногда одна сотая меняет результат сразу на несколько баллов. Тогда калькулятор покажет фактические очки рядом со временем.</p>
+        <h2>Почему в протоколе может быть другая цифра</h2>
+        <p>Сверь пол, дистанцию, стиль, длину бассейна и период действия базы. На короткой и длинной воде разные таблицы. Для прошлогоднего старта проверь редакцию, действовавшую в день соревнований.</p>
+        <p>Очки World Aquatics помогают сравнить заплывы на разных дистанциях. Чтобы проверить разряд, сравни своё время с <a href="/ochki-i-razryady/">нормативом ЕВСК</a>.</p>
+        <p class="note"><a href="https://www.worldaquatics.com/swimming/points">Методика World Aquatics</a> · SCM (25 м) 2026 · 01.09.2026 — 31.08.2027</p>
+        <nav class="related" aria-label="Справочники и инструменты">
+            <a href="/tablica-ochkov/">Таблицы очков</a>
+            <a href="/bazovye-vremena/">Базовые времена</a>
+            <a href="/ochki-i-razryady/">Очки и разряды</a>
+            <a href="/perevod-vremeni/">Сравнить 25 и 50 м</a>
+            <a href="/excel/">Калькулятор в Excel</a>
+        </nav>
+    </main>
+    <footer class="wrap footer">
+        <a id="author-exit" href="https://borozdov.ru/?utm_source=fina.borozdov.ru&amp;utm_medium=referral&amp;utm_campaign=pages" rel="author" aria-label="Сделал Никита Бороздов, мастер спорта по плаванию">
+            <span class="signature"></span>
+        </a>
+        <nav aria-label="Справочные материалы">
+            <a href="/">Калькулятор</a>
+            <a href="https://www.worldaquatics.com/swimming/points">World Aquatics</a>
+            <a href="/excel/fina-points-calculator.xlsx" id="excel" download><svg aria-hidden="true"><use href="/assets/img/icons.svg#download"/></svg> Excel</a>
+        </nav>
+    </footer>
+    <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

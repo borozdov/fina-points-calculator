@@ -18,7 +18,7 @@ test('35 таблиц и 490 ссылок открывают свой заплы
         const rows = [...page(path).matchAll(/<th scope="row">(\d+)<\/th>(.*?)<\/tr>/g)];
         assert.deepEqual(rows.map(row => +row[1]), [400, 500, 600, 700, 800, 900, 1000], path);
         for (const [, target, cells] of rows) {
-            const links = [...cells.matchAll(/<a href="\/(\?[^"]+)"[^>]*>([^<]+)<\/a>/g)];
+            const links = [...cells.matchAll(/<a href="\/#swim(\?[^"]+)"[^>]*>([^<]+)<\/a>/g)];
             assert.equal(links.length, 2, path);
             for (const [i, [, query, time]] of links.entries()) {
                 const raw = resultFromQuery(query.replaceAll('&amp;', '&'));
@@ -31,7 +31,7 @@ test('35 таблиц и 490 ссылок открывают свой заплы
 });
 
 test('Справочники доступны из карты сайта, офлайн и по внутренним ссылкам', () => {
-    const paths = ['/tablica-ochkov/', '/bazovye-vremena/', '/ochki-i-razryady/', ...tables.map(t => t.path)];
+    const paths = ['/tablica-ochkov/', '/bazovye-vremena/', '/ochki-i-razryady/', '/kak-rasschitat-ochki-fina/', '/perevod-vremeni/', '/excel/', ...tables.map(t => t.path)];
     const workerPaths = read('js/table-paths.js').split('const TABLE_PATHS = ')[1].trim().slice(0, -1);
     assert.deepEqual(JSON.parse(workerPaths), paths);
     const urls = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]).pathname);

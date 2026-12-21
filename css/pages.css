@@ -1,13 +1,30 @@
 /* Таблицы, QR и страница 404 используют ту же шапку и роли, что и приложение. */
 .article { margin-block: 40px 64px; max-width: 960px }
-.article h1 { margin-bottom: 20px; max-width: 24ch }
+.article h1 { margin-bottom: 20px; max-width: 27ch; overflow-wrap: anywhere }
+.article h1 .course { display: block; font-size: clamp(17px, 2vw, 23px); font-weight: 500; color: var(--bz-soft); margin-top: 8px }
 .article h2 { font-size: 24px; margin: 36px 0 12px }
-.article p { max-width: 68ch; line-height: 1.55; margin-block: 12px; color: var(--bz-soft) }
+.article p, .article ol { max-width: 68ch; font-size: 17px; line-height: 1.55; margin-block: 12px; color: var(--bz-soft) }
+.article ol { padding-left: 22px }
+.article ol li + li { margin-top: 8px }
+.article :is(p, ol) a, .compare a { color: var(--bz-ink); text-decoration: underline; text-underline-offset: 3px }
 .article .note { color: var(--bz-muted); font-size: 14px; margin-bottom: 16px }
-code { background: var(--bz-inset); padding: 2px 6px; font: 500 .95em/1.45 var(--bz-font-mono); white-space: nowrap }
+code { max-width: 100%; display: inline-block; vertical-align: middle; background: var(--bz-inset); padding: 2px 6px; font: 500 min(4vw, 16px)/1.45 var(--bz-font-mono); white-space: normal }
 .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; font-size: 13px; color: var(--bz-muted); margin-bottom: 16px }
-.crumbs a { font-weight: 500 }
+.crumbs a { font-weight: 500; min-height: 36px }
 .crumbs span { color: var(--bz-soft) }
+.article .btn { padding-inline: 18px }
+.related { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 36px; border-top: 1px solid var(--bz-line); padding-top: 12px }
+.related a, .compare a { min-height: 44px; font-size: 15px; font-weight: 500 }
+.related a:hover { text-decoration: underline; text-underline-offset: 4px }
+.scroll small { display: inline-block; min-width: 9ch; color: var(--bz-soft); font-size: 13px }
+.compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: var(--bz-inset); border: 1px solid var(--bz-line);
+    border-radius: var(--bz-radius-panel); padding: clamp(12px, 3vw, 24px); gap: 16px; margin: 24px 0; max-width: 720px }
+.compare label { min-width: 0; font-size: 14px; color: var(--bz-soft); font-weight: 500 }
+.compare :is(select,input) { display: block; margin-top: 6px; min-height: 46px; width: 100%; font: inherit; font-size: 16px; padding: 6px 10px;
+    color: var(--bz-ink); background: var(--bz-surface); border: 1px solid var(--bz-strong); border-radius: var(--bz-radius-control) }
+.compare input { font-family: var(--bz-font-mono) }
+.compare output { grid-column: 1 / -1; font: 600 clamp(16px, 3vw, 21px)/1.4 var(--bz-font-mono); text-wrap: balance }
+.compare a { display: flex; align-items: center; grid-column: 1 / -1; margin-top: -12px; width: fit-content }
 .links { display: flex; flex-wrap: wrap; gap: 0 24px; margin-block: 16px; color: var(--bz-soft) }
 .links a { display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px }
 .scroll { max-width: 100%; overflow: auto; border: 1px solid var(--bz-line); border-radius: var(--bz-radius-menu) }
@@ -34,6 +51,16 @@ code { background: var(--bz-inset); padding: 2px 6px; font: 500 .95em/1.45 var(-
 #qr-container canvas { width: 100%; height: auto; display: block }
 .qr-address { font: 500 16px var(--bz-font-mono) }
 .not-found { margin-bottom: 12px; font: 700 clamp(72px, 15vw, 148px)/1 var(--bz-font-mono) }
+.rank-switch { display: none }
+@media (max-width: 920px) {
+    .rank-switch { display: block; position: sticky; top: 0; z-index: 2; background: var(--bz-canvas); padding-block: 8px }
+    .rank-switch .options { gap: 4px }
+    .rank-switch span { font-size: clamp(12px, 3.8vw, 15px); padding-inline: 2px }
+    .rank-switch:has([value=top]:checked) ~ .scroll tr > :nth-child(n+5),
+    .rank-switch:has([value=senior]:checked) ~ .scroll tr > :is(:nth-child(n+2):nth-child(-n+4), :nth-child(n+8)),
+    .rank-switch:has([value=junior]:checked) ~ .scroll tr > :nth-child(n+2):nth-child(-n+7) { display: none }
+    .rank-switch ~ .scroll th:first-child { width: 40% }
+}
 @media (hover:hover) {
     .scroll tr:hover :is(th,td) { background: var(--bz-hover) }
     .scroll a:hover, .event-links a:hover { text-decoration: underline; text-underline-offset: 4px }
@@ -41,7 +68,14 @@ code { background: var(--bz-inset); padding: 2px 6px; font: 500 .95em/1.45 var(-
 }
 @media (max-width:700px) {
     .article { margin-block: 16px 40px }
-    .article p { font-size: 15px }
+    .article p, .article ol { font-size: 16px }
+    .related { gap: 0 16px; margin-top: 24px }
+    .related a { font-size: 14px }
+    .compare { gap: 12px; margin: 16px 0 }
+    .compare label:nth-child(n+3) { grid-column: 1 / -1 }
+    .compare select { padding-inline: 4px }
+    .compare a { margin-top: -6px }
+    .scroll small { display: block; font-size: 12px; line-height: 1.2; margin-bottom: 4px }
     .article h1 { margin-bottom: 12px }
     .article h2 { margin: 24px 0 12px; font-size: 20px }
     .bar nav > a.back { width: auto; font-size: 14px; margin-right: 8px }
@@ -56,7 +90,15 @@ code { background: var(--bz-inset); padding: 2px 6px; font: 500 .95em/1.45 var(-
 @media (max-width:385px) {
     .scroll td, .scroll th { padding-inline: 6px; font-size: 13px }
     .scroll thead th { font-size: 12px }
-    .scroll th:first-child { min-width: 92px }
+    .scroll th:first-child { min-width: 76px }
+    .scroll th:first-child:has(a) { min-width: 102px }
+    .article { --edge: 12px }
+    .compare { gap: 8px; margin-block: 12px; padding: 10px }
+    .compare select { padding-inline: 2px }
+    .article .btn { padding-inline: 10px; font-size: 14px }
+    .compare output { font-size: 15px }
+    .article:has(.compare) .crumbs { margin-bottom: 4px }
+    .article:has(.compare) { margin-top: 8px }
     .bar nav > a.back svg { display: none }
     .crumbs { gap: 6px }
     #filter { padding-inline: 8px }

@@ -212,6 +212,7 @@ form:has(input[value="Freestyle"]:checked) #event-grid {
 .footer { padding-block: 20px; border-top: 1px solid var(--bz-line); color: var(--bz-muted) }
 .footer nav { font-size: 14px; gap: 28px }
 .footer nav a { font-weight: var(--bz-weight-label) }
+#guide-dialog p a { text-decoration: underline; text-underline-offset: 3px }
 .footer svg { width: 15px; height: 15px }
 .signature { display: block; width: 120px; height: 16px; background: url(/assets/img/signature.svg) left center/contain no-repeat }
 [data-theme=obsidian] .signature { background-image: url(/assets/img/signature-white.svg) }

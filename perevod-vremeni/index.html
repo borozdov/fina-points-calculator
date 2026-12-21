@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="obsidian">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Перевод времени в плавании из 25 м в 50 м и обратно по FINA</title>
+    <meta name="description" content="Сравни результаты в плавании на короткой и длинной воде. Введи время заплыва в бассейне 25 или 50 м и узнай ориентир для другого бассейна по очкам FINA.">
+    <meta name="author" content="Никита Бороздов">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="canonical" href="https://fina.borozdov.ru/perevod-vremeni/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Перевод времени в плавании из 25 м в 50 м и обратно по FINA">
+    <meta property="og:description" content="Сравни результаты в плавании на короткой и длинной воде. Введи время заплыва в бассейне 25 или 50 м и узнай ориентир для другого бассейна по очкам FINA.">
+    <meta property="og:url" content="https://fina.borozdov.ru/perevod-vremeni/">
+    <meta property="og:image" content="https://fina.borozdov.ru/assets/social/perevod-vremeni.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Перевод времени между бассейнами 25 и 50 м">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:site_name" content="FINA Points">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Перевод времени в плавании из 25 м в 50 м и обратно по FINA">
+    <meta name="twitter:description" content="Сравни результаты в плавании на короткой и длинной воде. Введи время заплыва в бассейне 25 или 50 м и узнай ориентир для другого бассейна по очкам FINA.">
+    <meta name="twitter:image" content="https://fina.borozdov.ru/assets/social/perevod-vremeni.jpg">
+    <meta name="twitter:image:alt" content="Перевод времени между бассейнами 25 и 50 м">
+    <meta name="color-scheme" content="dark light">
+    <meta name="theme-color" id="meta-theme-color" content="#0d0d0d">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="/assets/img/icon-192.png" sizes="192x192" type="image/png">
+    <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+    <script src="/js/theme.js"></script>
+    <link rel="preload" href="/assets/fonts/BorozdovDisplay-Medium.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/fonts.css">
+    <link rel="stylesheet" href="/css/tokens.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/pages.css">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Калькулятор","item":"https://fina.borozdov.ru/"},{"@type":"ListItem","position":2,"name":"Сравнение бассейнов"}]}</script>
+    <noscript><style>#theme-toggle, #course-compare, #filter { display: none }</style></noscript>
+    <script type="module" src="/js/pages.js"></script>
+</head>
+<body>
+    <header class="top">
+        <div class="wrap bar">
+            <a class="product" href="/" aria-label="FINA Points, главная"><img width="36" height="36" src="/assets/img/icon.svg" alt="">FINA Points</a>
+            <nav aria-label="Приложение">
+                <a class="back" href="/"><svg aria-hidden="true"><use href="/assets/img/icons.svg#back"/></svg>Калькулятор</a>
+                <button class="icon-btn" type="button" id="theme-toggle" aria-label="Переключить тему"><svg class="when-dark" aria-hidden="true"><use href="/assets/img/icons.svg#sun"/></svg><svg class="when-light" aria-hidden="true"><use href="/assets/img/icons.svg#moon"/></svg></button>
+            </nav>
+        </div>
+    </header>
+    <main class="wrap article">
+        <nav class="crumbs" aria-label="Хлебные крошки">
+            <a href="/">Калькулятор</a><span aria-hidden="true">/</span>
+            <span aria-current="page">Сравнение бассейнов</span>
+        </nav>
+        <h1>Перевод времени между бассейнами 25 и 50 м</h1>
+        <p>Сравни время по очкам FINA.</p>
+        <form id="course-compare" class="compare">
+            <label>Бассейн<select name="course"><option value="SCM">25 м</option><option value="LCM">50 м</option></select></label>
+            <label>Пол<select name="gender"><option value="Men">Мужчины</option><option value="Women">Женщины</option></select></label>
+            <label>Дистанция<select name="eventKey"><option value="50m Freestyle">50 м · вольный стиль</option><option value="100m Freestyle" selected>100 м · вольный стиль</option><option value="200m Freestyle">200 м · вольный стиль</option><option value="400m Freestyle">400 м · вольный стиль</option><option value="800m Freestyle">800 м · вольный стиль</option><option value="1500m Freestyle">1500 м · вольный стиль</option><option value="50m Backstroke">50 м · на спине</option><option value="100m Backstroke">100 м · на спине</option><option value="200m Backstroke">200 м · на спине</option><option value="50m Breaststroke">50 м · брасс</option><option value="100m Breaststroke">100 м · брасс</option><option value="200m Breaststroke">200 м · брасс</option><option value="50m Butterfly">50 м · баттерфляй</option><option value="100m Butterfly">100 м · баттерфляй</option><option value="200m Butterfly">200 м · баттерфляй</option><option value="200m Medley">200 м · комплекс</option><option value="400m Medley">400 м · комплекс</option></select></label>
+            <label>Время заплыва<input type="text" name="swimTime" inputmode="decimal" enterkeyhint="done" value="1:00.00" placeholder="1:00.00"></label>
+            <output id="equivalent" aria-live="polite">50 м · 1:02.10 · 417 очк.</output>
+            <a id="compare-result" href="/">Открыть в калькуляторе</a>
+        </form>
+        <h2>Пример на 100 м вольным стилем</h2>
+        <p>Мужчина проплыл 100 м за минуту в бассейне 25 м. При базе 44,84 с это 417 очк. FINA. В бассейне 50 м база составляет 46,40 с. Чтобы набрать не меньше 417 очк., нужно уложиться в 1:02.10.</p>
+        <p>Этот расчёт даёт ориентир по очкам. Реальное время зависит в том числе от поворотов и выхода после отталкивания. В таблицах ниже можно сравнить 17 дистанций на одной цели. Нажми на время для расчёта темпа и разряда.</p>
+        <h2>Мужчины · 700 очков FINA</h2>
+        <div class="scroll" role="region" aria-label="Мужчины · время на 700 очков" tabindex="0">
+            <table>
+                <caption class="sr-only">Мужчины · время на 700 очков</caption>
+                <thead><tr><th scope="col">Дистанция</th><th scope="col">Бассейн 25 м</th><th scope="col">Бассейн 50 м</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">50 м · вольный стиль</th><td><a href="/#swim?pool=scm&amp;sex=m&amp;stroke=free&amp;d=50&amp;mode=points&amp;p=700" aria-label="22.41 · Мужчины · 50 м · вольный стиль, бассейн 25 м · открыть расчёт">22.41</a></td><td><a href="/#swim?pool=lcm&amp;sex=m&amp;stroke=free&amp;d=50&amp;mode=points&amp;p=700" aria-label="23.54 · Мужчины · 50 м · вольный стиль, бассейн 50 м · открыть расчёт">23.54</a></td></tr>
+                    <tr><th scope="row">100 м · вольный стиль</th><td><a href="/#swim?pool=scm&amp;sex=m&amp;stroke=free&amp;d=100&amp;mode=points&amp;p=700" aria-label="50.50 · Мужчины · 100 м · вольный стиль, бассейн 25 м · открыть расчёт">50.50</a></td><td><a href="/#swim?pool=lcm&amp;sex=m&amp;stroke=free&amp;d=100&amp;mode=points&amp;p=700" aria-label="52.25 · Мужчины · 100 м · вольный стиль, бассейн 50 м · открыть расчёт">52.25</a></td></tr>
+                    <tr><th scope="row">200 м · вольный стиль</th><td><a href="/#swim?pool=scm&amp;sex=m&amp;stroke=free&amp;d=200&amp;mode=points&amp;p=700" aria-label="1:51.05 · Мужчины · 200 м · вольный стиль, бассейн 25 м · открыть расчёт">1:51.05</a></td><td><a href="/#swim?pool=lcm&amp;sex=m&amp;stroke=free&amp;d=200&amp;mode=points&amp;p=700" aria-label="1:54.87 · Мужчины · 200 м · вольный стиль, бассейн 50 м · открыть расчёт">1:54.87</a></td></tr>
+                    <tr><th scope="row">400 м · вольный стиль</th><td><a href="/#swim?pool=scm&amp;sex=m&amp;stroke=free&amp;d=400&amp;mode=points&amp;p=700" aria-label="3:59.04 · Мужчины · 400 м · вольный стиль, бассейн 25 м · открыть расчёт">3:59.04</a></td><td><a href="/#swim?pool=lcm&amp;sex=m&amp;stroke=free&amp;d=400&amp;mode=points&amp;p=700" aria-label="4:07.72 · Мужчины · 400 м · вольный стиль, бассейн 50 м · открыть расчёт">4:07.72</a></td></tr>
+                    <tr><th scope="row">800 м · вольный стиль</th><td><a href="/#swim?pool=scm&amp;sex=m&amp;stroke=free&amp;d=800&amp;mode=points&amp;p=700" aria-label="8:16.06 · Мужчины · 800 м · вольный стиль, бассейн 25 м · открыть расчёт">8:16.06</a></td><td><a href="/#swim?pool=lcm&amp;sex=m&amp;stroke=free&amp;d=800&amp;mode=points&amp;p=700" aria-label="8:29.19 · Мужчины · 800 м · вольный стиль, бассейн 50 м · открыть расчёт">8:29.19</a></td></tr>
+                    <tr><th scope="row">1500 м · вольный стиль</th><td><a href="/#swim?pool=scm&amp;sex=m&amp;stroke=free&amp;d=1500&amp;mode=points&amp;p=700" aria-label="15:53.79 · Мужчины · 1500 м · вольный стиль, бассейн 25 м · открыть расчёт">15:53.79</a></td><td><a href="/#swim?pool=lcm&amp;sex=m&amp;stroke=free&amp;d=1500&amp;mode=points&amp;p=700" aria-label="16:20.59 · Мужчины · 1500 м · вольный стиль, бассейн 50 м · открыть расчёт">16:20.59</a></td></tr>
+                    <tr><th scope="row">50 м · на спине</th><td><a href="/#swim?pool=scm&amp;sex=m&amp;stroke=back&amp;d=50&amp;mode=points&amp;p=700" aria-label="24.90 · Мужчины · 50 м · на спине, бассейн 25 м · открыть расчёт">24.90</a></td><td><a href="/#swim?pool=lcm&amp;sex=m&amp;stroke=back&amp;d=50&amp;mode=points&amp;p=700" aria-label="26.52 · Мужчины · 50 м · на спине, бассейн 50 м · открыть расчёт">26.52</a></td></tr>
+                    <tr><th scope="row">100 м · на спине</th><td><a href="/#swim?pool=scm&amp;sex=m&amp;stroke=back&amp;d=100&amp;mode=points&amp;p=700" aria-label="54.24 · Мужчины · 100 м · на спине, бассейн 25 м · открыть расчёт">54.24</a></td><td><a href="/#swim?pool=lcm&amp;sex=m&amp;stroke=back&amp;d=100&amp;mode=points&amp;p=700" aria-label="58.11 · Мужчины · 100 м · на спине, бассейн 50 м · открыть расчёт">58.11</a></td></tr>
+                    <tr><th scope="row">200 м · на спине</th><td><a href="/#swim?pool=scm&amp;sex=m&amp;stroke=back&amp;d=200&amp;mode=points&amp;p=700" aria-label="1:58.39 · Мужчины · 200 м · на спине, бассейн 25 м · открыть расчёт">1:58.39</a></td><td><a href="/#swim?pool=lcm&amp;sex=m&amp;stroke=back&amp;d=200&amp;mode=points&amp;p=700" aria-label="2:06.04 · Мужчины · 200 м · на спине, бассейн 50 м · открыть расчёт">2:06.04</a></td></tr>
+                    <tr><th scope="row">50 м · брасс</th><td><a href="/#swim?pool=scm&amp;sex=m&amp;stroke=breast&amp;d=50&amp;mode=points&amp;p=700" aria-label="28.09 · Мужчины · 50 м · брасс, бассейн 25 м · открыть расчёт">28.09</a></td><td><a href="/#swim?pool=lcm&amp;sex=m&amp;stroke=breast&amp;d=50&amp;mode=points&amp;p=700" aria-label="29.22 · Мужчины · 50 м · брасс, бассейн 50 м · открыть расчёт">29.22</a></td></tr>
+                    <tr><th scope="row">100 м · брасс</th><td><a href="/#swim?pool=scm&amp;sex=m&amp;stroke=breast&amp;d=100&amp;mode=points&amp;p=700" aria-label="1:02.25 · Мужчины · 100 м · брасс, бассейн 25 м · открыть расчёт">1:02.25</a></td><td><a href="/#swim?pool=lcm&amp;sex=m&amp;stroke=breast&amp;d=100&amp;mode=points&amp;p=700" aria-label="1:04.06 · Мужчины · 100 м · брасс, бассейн 50 м · открыть расчёт">1:04.06</a></td></tr>
+                    <tr><th scope="row">200 м · брасс</th><td><a href="/#swim?pool=scm&amp;sex=m&amp;stroke=breast&amp;d=200&amp;mode=points&amp;p=700" aria-label="2:14.60 · Мужчины · 200 м · брасс, бассейн 25 м · открыть расчёт">2:14.60</a></td><td><a href="/#swim?pool=lcm&amp;sex=m&amp;stroke=breast&amp;d=200&amp;mode=points&amp;p=700" aria-label="2:21.32 · Мужчины · 200 м · брасс, бассейн 50 м · открыть расчёт">2:21.32</a></td></tr>
+                    <tr><th scope="row">50 м · баттерфляй</th><td><a href="/#swim?pool=scm&amp;sex=m&amp;stroke=fly&amp;d=50&amp;mode=points&amp;p=700" aria-label="24.01 · Мужчины · 50 м · баттерфляй, бассейн 25 м · открыть расчёт">24.01</a></td><td><a href="/#swim?pool=lcm&amp;sex=m&amp;stroke=fly&amp;d=50&amp;mode=points&amp;p=700" aria-label="25.08 · Мужчины · 50 м · баттерфляй, бассейн 50 м · открыть расчёт">25.08</a></td></tr>
+                    <tr><th scope="row">100 м · баттерфляй</th><td><a href="/#swim?pool=scm&amp;sex=m&amp;stroke=fly&amp;d=100&amp;mode=points&amp;p=700" aria-label="53.69 · Мужчины · 100 м · баттерфляй, бассейн 25 м · открыть расчёт">53.69</a></td><td><a href="/#swim?pool=lcm&amp;sex=m&amp;stroke=fly&amp;d=100&amp;mode=points&amp;p=700" aria-label="55.69 · Мужчины · 100 м · баттерфляй, бассейн 50 м · открыть расчёт">55.69</a></td></tr>
+                    <tr><th scope="row">200 м · баттерфляй</th><td><a href="/#swim?pool=scm&amp;sex=m&amp;stroke=fly&amp;d=200&amp;mode=points&amp;p=700" aria-label="2:00.33 · Мужчины · 200 м · баттерфляй, бассейн 25 м · открыть расчёт">2:00.33</a></td><td><a href="/#swim?pool=lcm&amp;sex=m&amp;stroke=fly&amp;d=200&amp;mode=points&amp;p=700" aria-label="2:04.27 · Мужчины · 200 м · баттерфляй, бассейн 50 м · открыть расчёт">2:04.27</a></td></tr>
+                    <tr><th scope="row">200 м · комплекс</th><td><a href="/#swim?pool=scm&amp;sex=m&amp;stroke=medley&amp;d=200&amp;mode=points&amp;p=700" aria-label="2:02.62 · Мужчины · 200 м · комплекс, бассейн 25 м · открыть расчёт">2:02.62</a></td><td><a href="/#swim?pool=lcm&amp;sex=m&amp;stroke=medley&amp;d=200&amp;mode=points&amp;p=700" aria-label="2:06.91 · Мужчины · 200 м · комплекс, бассейн 50 м · открыть расчёт">2:06.91</a></td></tr>
+                    <tr><th scope="row">400 м · комплекс</th><td><a href="/#swim?pool=scm&amp;sex=m&amp;stroke=medley&amp;d=400&amp;mode=points&amp;p=700" aria-label="4:24.45 · Мужчины · 400 м · комплекс, бассейн 25 м · открыть расчёт">4:24.45</a></td><td><a href="/#swim?pool=lcm&amp;sex=m&amp;stroke=medley&amp;d=400&amp;mode=points&amp;p=700" aria-label="4:33.11 · Мужчины · 400 м · комплекс, бассейн 50 м · открыть расчёт">4:33.11</a></td></tr>
+                </tbody>
+            </table>
+        </div>
+<h2>Женщины · 700 очков FINA</h2>
+        <div class="scroll" role="region" aria-label="Женщины · время на 700 очков" tabindex="0">
+            <table>
+                <caption class="sr-only">Женщины · время на 700 очков</caption>
+                <thead><tr><th scope="col">Дистанция</th><th scope="col">Бассейн 25 м</th><th scope="col">Бассейн 50 м</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">50 м · вольный стиль</th><td><a href="/#swim?pool=scm&amp;sex=f&amp;stroke=free&amp;d=50&amp;mode=points&amp;p=700" aria-label="25.71 · Женщины · 50 м · вольный стиль, бассейн 25 м · открыть расчёт">25.71</a></td><td><a href="/#swim?pool=lcm&amp;sex=f&amp;stroke=free&amp;d=50&amp;mode=points&amp;p=700" aria-label="26.59 · Женщины · 50 м · вольный стиль, бассейн 50 м · открыть расчёт">26.59</a></td></tr>
+                    <tr><th scope="row">100 м · вольный стиль</th><td><a href="/#swim?pool=scm&amp;sex=f&amp;stroke=free&amp;d=100&amp;mode=points&amp;p=700" aria-label="56.23 · Женщины · 100 м · вольный стиль, бассейн 25 м · открыть расчёт">56.23</a></td><td><a href="/#swim?pool=lcm&amp;sex=f&amp;stroke=free&amp;d=100&amp;mode=points&amp;p=700" aria-label="58.23 · Женщины · 100 м · вольный стиль, бассейн 50 м · открыть расчёт">58.23</a></td></tr>
+                    <tr><th scope="row">200 м · вольный стиль</th><td><a href="/#swim?pool=scm&amp;sex=f&amp;stroke=free&amp;d=200&amp;mode=points&amp;p=700" aria-label="2:03.16 · Женщины · 200 м · вольный стиль, бассейн 25 м · открыть расчёт">2:03.16</a></td><td><a href="/#swim?pool=lcm&amp;sex=f&amp;stroke=free&amp;d=200&amp;mode=points&amp;p=700" aria-label="2:06.39 · Женщины · 200 м · вольный стиль, бассейн 50 м · открыть расчёт">2:06.39</a></td></tr>
+                    <tr><th scope="row">400 м · вольный стиль</th><td><a href="/#swim?pool=scm&amp;sex=f&amp;stroke=free&amp;d=400&amp;mode=points&amp;p=700" aria-label="4:19.31 · Женщины · 400 м · вольный стиль, бассейн 25 м · открыть расчёт">4:19.31</a></td><td><a href="/#swim?pool=lcm&amp;sex=f&amp;stroke=free&amp;d=400&amp;mode=points&amp;p=700" aria-label="4:23.74 · Женщины · 400 м · вольный стиль, бассейн 50 м · открыть расчёт">4:23.74</a></td></tr>
+                    <tr><th scope="row">800 м · вольный стиль</th><td><a href="/#swim?pool=scm&amp;sex=f&amp;stroke=free&amp;d=800&amp;mode=points&amp;p=700" aria-label="8:53.84 · Женщины · 800 м · вольный стиль, бассейн 25 м · открыть расчёт">8:53.84</a></td><td><a href="/#swim?pool=lcm&amp;sex=f&amp;stroke=free&amp;d=800&amp;mode=points&amp;p=700" aria-label="9:05.23 · Женщины · 800 м · вольный стиль, бассейн 50 м · открыть расчёт">9:05.23</a></td></tr>
+                    <tr><th scope="row">1500 м · вольный стиль</th><td><a href="/#swim?pool=scm&amp;sex=f&amp;stroke=free&amp;d=1500&amp;mode=points&amp;p=700" aria-label="17:02.90 · Женщины · 1500 м · вольный стиль, бассейн 25 м · открыть расчёт">17:02.90</a></td><td><a href="/#swim?pool=lcm&amp;sex=f&amp;stroke=free&amp;d=1500&amp;mode=points&amp;p=700" aria-label="17:16.68 · Женщины · 1500 м · вольный стиль, бассейн 50 м · открыть расчёт">17:16.68</a></td></tr>
+                    <tr><th scope="row">50 м · на спине</th><td><a href="/#swim?pool=scm&amp;sex=f&amp;stroke=back&amp;d=50&amp;mode=points&amp;p=700" aria-label="28.41 · Женщины · 50 м · на спине, бассейн 25 м · открыть расчёт">28.41</a></td><td><a href="/#swim?pool=lcm&amp;sex=f&amp;stroke=back&amp;d=50&amp;mode=points&amp;p=700" aria-label="30.25 · Женщины · 50 м · на спине, бассейн 50 м · открыть расчёт">30.25</a></td></tr>
+                    <tr><th scope="row">100 м · на спине</th><td><a href="/#swim?pool=scm&amp;sex=f&amp;stroke=back&amp;d=100&amp;mode=points&amp;p=700" aria-label="1:00.83 · Женщины · 100 м · на спине, бассейн 25 м · открыть расчёт">1:00.83</a></td><td><a href="/#swim?pool=lcm&amp;sex=f&amp;stroke=back&amp;d=100&amp;mode=points&amp;p=700" aria-label="1:04.34 · Женщины · 100 м · на спине, бассейн 50 м · открыть расчёт">1:04.34</a></td></tr>
+                    <tr><th scope="row">200 м · на спине</th><td><a href="/#swim?pool=scm&amp;sex=f&amp;stroke=back&amp;d=200&amp;mode=points&amp;p=700" aria-label="2:12.14 · Женщины · 200 м · на спине, бассейн 25 м · открыть расчёт">2:12.14</a></td><td><a href="/#swim?pool=lcm&amp;sex=f&amp;stroke=back&amp;d=200&amp;mode=points&amp;p=700" aria-label="2:18.68 · Женщины · 200 м · на спине, бассейн 50 м · открыть расчёт">2:18.68</a></td></tr>
+                    <tr><th scope="row">50 м · брасс</th><td><a href="/#swim?pool=scm&amp;sex=f&amp;stroke=breast&amp;d=50&amp;mode=points&amp;p=700" aria-label="31.95 · Женщины · 50 м · брасс, бассейн 25 м · открыть расчёт">31.95</a></td><td><a href="/#swim?pool=lcm&amp;sex=f&amp;stroke=breast&amp;d=50&amp;mode=points&amp;p=700" aria-label="32.84 · Женщины · 50 м · брасс, бассейн 50 м · открыть расчёт">32.84</a></td></tr>
+                    <tr><th scope="row">100 м · брасс</th><td><a href="/#swim?pool=scm&amp;sex=f&amp;stroke=breast&amp;d=100&amp;mode=points&amp;p=700" aria-label="1:10.23 · Женщины · 100 м · брасс, бассейн 25 м · открыть расчёт">1:10.23</a></td><td><a href="/#swim?pool=lcm&amp;sex=f&amp;stroke=breast&amp;d=100&amp;mode=points&amp;p=700" aria-label="1:12.22 · Женщины · 100 м · брасс, бассейн 50 м · открыть расчёт">1:12.22</a></td></tr>
+                    <tr><th scope="row">200 м · брасс</th><td><a href="/#swim?pool=scm&amp;sex=f&amp;stroke=breast&amp;d=200&amp;mode=points&amp;p=700" aria-label="2:29.22 · Женщины · 200 м · брасс, бассейн 25 м · открыть расчёт">2:29.22</a></td><td><a href="/#swim?pool=lcm&amp;sex=f&amp;stroke=breast&amp;d=200&amp;mode=points&amp;p=700" aria-label="2:34.91 · Женщины · 200 м · брасс, бассейн 50 м · открыть расчёт">2:34.91</a></td></tr>
+                    <tr><th scope="row">50 м · баттерфляй</th><td><a href="/#swim?pool=scm&amp;sex=f&amp;stroke=fly&amp;d=50&amp;mode=points&amp;p=700" aria-label="26.71 · Женщины · 50 м · баттерфляй, бассейн 25 м · открыть расчёт">26.71</a></td><td><a href="/#swim?pool=lcm&amp;sex=f&amp;stroke=fly&amp;d=50&amp;mode=points&amp;p=700" aria-label="27.51 · Женщины · 50 м · баттерфляй, бассейн 50 м · открыть расчёт">27.51</a></td></tr>
+                    <tr><th scope="row">100 м · баттерфляй</th><td><a href="/#swim?pool=scm&amp;sex=f&amp;stroke=fly&amp;d=100&amp;mode=points&amp;p=700" aria-label="59.36 · Женщины · 100 м · баттерфляй, бассейн 25 м · открыть расчёт">59.36</a></td><td><a href="/#swim?pool=lcm&amp;sex=f&amp;stroke=fly&amp;d=100&amp;mode=points&amp;p=700" aria-label="1:01.49 · Женщины · 100 м · баттерфляй, бассейн 50 м · открыть расчёт">1:01.49</a></td></tr>
+                    <tr><th scope="row">200 м · баттерфляй</th><td><a href="/#swim?pool=scm&amp;sex=f&amp;stroke=fly&amp;d=200&amp;mode=points&amp;p=700" aria-label="2:14.38 · Женщины · 200 м · баттерфляй, бассейн 25 м · открыть расчёт">2:14.38</a></td><td><a href="/#swim?pool=lcm&amp;sex=f&amp;stroke=fly&amp;d=200&amp;mode=points&amp;p=700" aria-label="2:17.18 · Женщины · 200 м · баттерфляй, бассейн 50 м · открыть расчёт">2:17.18</a></td></tr>
+                    <tr><th scope="row">200 м · комплекс</th><td><a href="/#swim?pool=scm&amp;sex=f&amp;stroke=medley&amp;d=200&amp;mode=points&amp;p=700" aria-label="2:16.98 · Женщины · 200 м · комплекс, бассейн 25 м · открыть расчёт">2:16.98</a></td><td><a href="/#swim?pool=lcm&amp;sex=f&amp;stroke=medley&amp;d=200&amp;mode=points&amp;p=700" aria-label="2:21.56 · Женщины · 200 м · комплекс, бассейн 50 м · открыть расчёт">2:21.56</a></td></tr>
+                    <tr><th scope="row">400 м · комплекс</th><td><a href="/#swim?pool=scm&amp;sex=f&amp;stroke=medley&amp;d=400&amp;mode=points&amp;p=700" aria-label="4:47.73 · Женщины · 400 м · комплекс, бассейн 25 м · открыть расчёт">4:47.73</a></td><td><a href="/#swim?pool=lcm&amp;sex=f&amp;stroke=medley&amp;d=400&amp;mode=points&amp;p=700" aria-label="4:56.93 · Женщины · 400 м · комплекс, бассейн 50 м · открыть расчёт">4:56.93</a></td></tr>
+                </tbody>
+            </table>
+        </div>
+        <h2>Почему нет 100 м комплексом</h2>
+        <p>Для 100 м комплексным плаванием есть только <a href="/tablica-ochkov/scm/100-kompleks/">таблица для бассейна 25 м</a>. Сравнение по очкам возможно, только если у дистанции есть обе базы.</p>
+        <p class="note"><a href="/bazovye-vremena/">Базовые времена World Aquatics</a><br>SCM (25 м) 2026 · 01.09.2026 — 31.08.2027<br>LCM (50 м) 2026 · 01.01.2026 — 31.12.2026</p>
+        <nav class="related" aria-label="Справочники и инструменты">
+            <a href="/tablica-ochkov/">Таблицы очков</a>
+            <a href="/bazovye-vremena/">Базовые времена</a>
+            <a href="/ochki-i-razryady/">Очки и разряды</a>
+            <a href="/kak-rasschitat-ochki-fina/">Формула и примеры</a>
+            <a href="/excel/">Калькулятор в Excel</a>
+        </nav>
+    </main>
+    <footer class="wrap footer">
+        <a id="author-exit" href="https://borozdov.ru/?utm_source=fina.borozdov.ru&amp;utm_medium=referral&amp;utm_campaign=pages" rel="author" aria-label="Сделал Никита Бороздов, мастер спорта по плаванию">
+            <span class="signature"></span>
+        </a>
+        <nav aria-label="Справочные материалы">
+            <a href="/">Калькулятор</a>
+            <a href="https://www.worldaquatics.com/swimming/points">World Aquatics</a>
+            <a href="/excel/fina-points-calculator.xlsx" id="excel" download><svg aria-hidden="true"><use href="/assets/img/icons.svg#download"/></svg> Excel</a>
+        </nav>
+    </footer>
+    <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

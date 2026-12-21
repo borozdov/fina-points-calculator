@@ -12,6 +12,7 @@
 | Направление | `switch_mode` с `mode` |
 | Первый успешный расчёт в каждом направлении за время жизни страницы | `calc_time_to_points`, `calc_points_to_time` |
 | Открытие по ссылке с валидными параметрами | `open_shared_result` |
+| Переход к расчёту из справочника по ссылке `#swim?…` | `open_table_result` |
 | Открытие карточки для отправки | `share_result` с `type`, возможны `pts` и `time` |
 | Избранное | `toggle_favorites`, `add_favorite`, `restore_favorite`, `delete_favorite`, `clear_favorites` |
 | Смена темы вручную | `theme_toggle` с `lik`, возможны `dark` и `light` |

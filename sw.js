@@ -1,9 +1,9 @@
 // Обновление вступает в силу по кнопке или когда закрыты все вкладки.
 importScripts('/js/table-paths.js');
-const CACHE_NAME = 'fina-calc-v36';
+const CACHE_NAME = 'fina-calc-v37';
 const ASSETS = [
     '/', '/qr/', '/404.html', '/favicon.ico', '/manifest.json',
-    '/excel/fina-points-calculator.xlsx',
+    '/excel/fina-points-calculator.xlsx', '/excel/base-times.csv', '/excel/fina-points.csv', '/excel/ranks.csv',
     '/assets/fonts/BorozdovDisplay-Black.woff2',
     '/assets/fonts/BorozdovDisplay-Bold.woff2',
     '/assets/fonts/BorozdovDisplay-ExtraBold.woff2',
@@ -39,6 +39,7 @@ const ASSETS = [
     '/js/helpers/utils.js',
     '/js/lib/qrcode.min.js',
     '/js/pages.js',
+    '/js/compare.js',
     '/js/qr.js',
     '/js/theme.js',
     '/js/ui/Favorites.js',

@@ -1,4 +1,4 @@
-import { BASE_TIMES, BT, STYLE_ORDER, STYLE_RU } from './data/constants.js';
+import { BASE_TIMES, BT, STYLE_RU } from './data/constants.js';
 import { Calculator } from './core/Calculator.js';
 import { calculate, GENDERS, POOLS, RANKS, splits, tablePath } from './core/Swim.js';
 import { fmt, parseT, parseEventInfo, parsePoints, resultFromQuery, validResult } from './helpers/utils.js';
@@ -31,8 +31,6 @@ function radio(name, value, label) {
     return wrapper;
 }
 
-$('style-grid').replaceChildren(...STYLE_ORDER.map(key => radio('style', key, STYLE_RU[key])));
-$('style-select').replaceChildren(...STYLE_ORDER.map(key => new Option(STYLE_RU[key], key)));
 $('style-select').onchange = () => choose('style', $('style-select').value);
 $('event-select').onchange = () => choose('eventKey', $('event-select').value);
 
@@ -270,7 +268,7 @@ $('reset').onclick = () => {
     clear([quick, target, ...fields]);
     parts = false;
     load(defaults);
-    if (location.search) history.replaceState(null, '', '/');
+    if (location.search || tableQuery) history.replaceState(null, '', '/');
     entryUrl = location.href;
     keepDraft();
 };
@@ -330,7 +328,7 @@ function getDraft() {
         const last = JSON.parse(sessionStorage.getItem('fina_return'));
         const from = document.referrer && new URL(document.referrer);
         const reloaded = performance.getEntriesByType('navigation')[0]?.type === 'reload';
-        const returning = !location.search && from?.origin === location.origin && from.pathname !== '/';
+        const returning = !location.search && !tableQuery && from?.origin === location.origin && from.pathname !== '/';
         if ((reloaded && last?.url === entryUrl) || (!draft && returning)) draft = last;
     } catch { /* Обычный прямой вход или хранилище недоступно. */ }
     if (!validResult({...draft?.state, value: 1}) || !Array.isArray(draft.values) ||
@@ -341,9 +339,11 @@ window.addEventListener('pagehide', () => {
     if (entryUrl === location.href) keepDraft();
 });
 
+// У ссылок из справочников состояние хранится после #. Старые ссылки с ? работают по-прежнему.
+const tableQuery = location.hash.startsWith('#swim?') ? location.hash.slice(6) : '';
 initFavorites(load);
 const draft = getDraft();
-const shared = resultFromQuery(location.search);
+const shared = resultFromQuery(tableQuery || location.search);
 const params = new URLSearchParams(location.search);
 if (draft) {
     parts = draft.parts === true;
@@ -351,7 +351,7 @@ if (draft) {
     load(draft.state);
 } else if (shared) {
     load(shared);
-    trackGoal('open_shared_result');
+    trackGoal(tableQuery ? 'open_table_result' : 'open_shared_result');
 } else {
     load({ ...defaults, mode: params.get('mode') === 'points' ? 'points' : 'time' });
     if (params.has('t') || params.has('p')) toast('Ссылка некорректна. Проверь дистанцию и результат');

@@ -222,6 +222,10 @@
     .mode .options span { gap: 4px; font-size: 14px }
 }
 
+/* В коротком меню эти ссылки остаются в разделе «Как считать». */
+@container phone (height < 640px) {
+    #mobile-menu nav a.more-help { display: none }
+}
 /* На коротком экране действия с карточкой и все ссылки помещаются рядом. */
 @container phone (height < 580px) {
     #mobile-menu, #sharing { padding: 10px 14px }

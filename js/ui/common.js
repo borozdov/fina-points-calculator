@@ -16,14 +16,14 @@ if (native) {
             if (anchor.pathname !== '/' && anchor.pathname.endsWith('/')) {
                 event.preventDefault();
                 location.assign(anchor.pathname + 'index.html' + anchor.search + anchor.hash);
-            } else if (anchor.pathname.endsWith('.xlsx')) {
+            } else if (/\.(xlsx|csv)$/.test(anchor.pathname)) {
                 event.preventDefault();
                 fetch(anchor.href).then(response => {
-                    if (!response.ok) throw Error('XLSX');
+                    if (!response.ok) throw Error('HTTP ' + response.status);
                     return response.blob();
-                }).then(blob => nativeShare(blob, 'Калькулятор очков FINA', 'fina-points-calculator.xlsx'))
+                }).then(blob => nativeShare(blob, 'FINA Points', anchor.pathname.split('/').pop()))
                     .catch(error => {
-                        if (!/cancel/i.test(error.message)) toast('Не удалось открыть файл Excel');
+                        if (!/cancel/i.test(error.message)) toast('Не удалось открыть файл');
                     });
             }
             return;

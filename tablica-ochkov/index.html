@@ -3,18 +3,31 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Таблицы очков FINA | FINA Points</title>
-    <meta name="description" content="Целевое время на 400–1000 очков FINA для мужчин и женщин, бассейны 25 и 50 м.">
+    <title>Таблица очков FINA по плаванию — бассейны 25 и 50 м</title>
+    <meta name="description" content="Узнай, за сколько проплыть дистанцию на 400–1000 очков ФИНА. Таблицы для мужчин и женщин, бассейнов 25 и 50 м. Время на разряд и сравнение результатов.">
+    <meta name="author" content="Никита Бороздов">
+    <meta name="robots" content="max-image-preview:large">
     <link rel="canonical" href="https://fina.borozdov.ru/tablica-ochkov/">
-    <meta property="og:type" content="article">
-    <meta property="og:title" content="Таблицы очков FINA | FINA Points">
-    <meta property="og:description" content="Целевое время на 400–1000 очков FINA для мужчин и женщин, бассейны 25 и 50 м.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Таблица очков FINA по плаванию — бассейны 25 и 50 м">
+    <meta property="og:description" content="Узнай, за сколько проплыть дистанцию на 400–1000 очков ФИНА. Таблицы для мужчин и женщин, бассейнов 25 и 50 м. Время на разряд и сравнение результатов.">
     <meta property="og:url" content="https://fina.borozdov.ru/tablica-ochkov/">
-    <meta property="og:image" content="https://fina.borozdov.ru/assets/img/og-card.png">
+    <meta property="og:image" content="https://fina.borozdov.ru/assets/social/tablica-ochkov.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Таблицы очков FINA по дистанциям">
     <meta property="og:locale" content="ru_RU">
+    <meta property="og:site_name" content="FINA Points">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Таблица очков FINA по плаванию — бассейны 25 и 50 м">
+    <meta name="twitter:description" content="Узнай, за сколько проплыть дистанцию на 400–1000 очков ФИНА. Таблицы для мужчин и женщин, бассейнов 25 и 50 м. Время на разряд и сравнение результатов.">
+    <meta name="twitter:image" content="https://fina.borozdov.ru/assets/social/tablica-ochkov.jpg">
+    <meta name="twitter:image:alt" content="Таблицы очков FINA по дистанциям">
+    <meta name="color-scheme" content="dark light">
     <meta name="theme-color" id="meta-theme-color" content="#0d0d0d">
     <meta name="format-detection" content="telephone=no">
-    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="/assets/img/icon-192.png" sizes="192x192" type="image/png">
     <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
     <script src="/js/theme.js"></script>
@@ -24,7 +37,9 @@
     <link rel="stylesheet" href="/css/tokens.css">
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/pages.css">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Калькулятор","item":"https://fina.borozdov.ru/"},{"@type":"ListItem","position":2,"name":"Таблицы очков FINA","item":"https://fina.borozdov.ru/tablica-ochkov/"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Калькулятор","item":"https://fina.borozdov.ru/"},{"@type":"ListItem","position":2,"name":"Таблицы очков"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","@id":"https://fina.borozdov.ru/tablica-ochkov/#dataset","url":"https://fina.borozdov.ru/tablica-ochkov/","name":"Таблицы очков FINA по дистанциям","description":"Сколько времени в секундах можно затратить на заплыв, чтобы набрать от 400 до 1000 очков FINA с шагом 100. Включены мужские и женские индивидуальные дистанции в бассейнах 25 и 50 м.","inLanguage":"ru","creator":{"@type":"Person","name":"Никита Бороздов","url":"https://borozdov.ru/"},"isAccessibleForFree":true,"isBasedOn":["https://www.worldaquatics.com/swimming/points","https://resources.fina.org/fina/document/2026/09/05/9b48fb98-233c-4ce9-b67b-bc6163319bbd/Points-Base-times-SCM-and-LCM-2026_09.2026.pdf"],"variableMeasured":["Цель (очки FINA)","Предельное время (с)"],"distribution":{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://fina.borozdov.ru/excel/fina-points.csv"}}</script>
+    <noscript><style>#theme-toggle, #course-compare, #filter { display: none }</style></noscript>
     <script type="module" src="/js/pages.js"></script>
 </head>
 <body>
@@ -38,70 +53,81 @@
         </div>
     </header>
     <main class="wrap article">
-        <nav class="crumbs" aria-label="Навигация">
-            <a href="/">Калькулятор</a> /
-            <span aria-current="page">Таблицы очков FINA</span>
+        <nav class="crumbs" aria-label="Хлебные крошки">
+            <a href="/">Калькулятор</a><span aria-hidden="true">/</span>
+            <span aria-current="page">Таблицы очков</span>
         </nav>
-        <h1>Таблицы очков FINA</h1>
-        <p>Выбери дистанцию, чтобы посмотреть время на 400–1000 очков у мужчин и женщин.</p>
-        <div class="links"><a href="/bazovye-vremena/">Базовые времена</a><a href="/ochki-i-razryady/">Очки и разряды</a></div>
-        <input type="search" id="filter" aria-label="Найти дистанцию" placeholder="Стиль или дистанция, например 100 брасс" hidden>
+        <h1>Таблицы очков FINA по дистанциям</h1>
+        <p>Выбери дистанцию в своём бассейне. В каждой таблице есть время на 400–1000 очков для мужчин и женщин и нормативы по плаванию.</p>
+        <input type="search" id="filter" aria-label="Найти дистанцию" placeholder="Например, 100 м брассом">
         <p id="no-match" role="status" hidden>Нет такой дистанции. Попробуй другой стиль или метраж.</p>
         <div class="catalog"><section>
             <h2>Бассейн 25 м</h2>
             <ul class="event-links">
-                <li><a href="/tablica-ochkov/scm/50-volnyy-stil/">50 м · вольный стиль</a></li>
-                <li><a href="/tablica-ochkov/scm/100-volnyy-stil/">100 м · вольный стиль</a></li>
-                <li><a href="/tablica-ochkov/scm/200-volnyy-stil/">200 м · вольный стиль</a></li>
-                <li><a href="/tablica-ochkov/scm/400-volnyy-stil/">400 м · вольный стиль</a></li>
-                <li><a href="/tablica-ochkov/scm/800-volnyy-stil/">800 м · вольный стиль</a></li>
-                <li><a href="/tablica-ochkov/scm/1500-volnyy-stil/">1500 м · вольный стиль</a></li>
-                <li><a href="/tablica-ochkov/scm/50-na-spine/">50 м · на спине</a></li>
-                <li><a href="/tablica-ochkov/scm/100-na-spine/">100 м · на спине</a></li>
-                <li><a href="/tablica-ochkov/scm/200-na-spine/">200 м · на спине</a></li>
-                <li><a href="/tablica-ochkov/scm/50-brass/">50 м · брасс</a></li>
-                <li><a href="/tablica-ochkov/scm/100-brass/">100 м · брасс</a></li>
-                <li><a href="/tablica-ochkov/scm/200-brass/">200 м · брасс</a></li>
-                <li><a href="/tablica-ochkov/scm/50-batterflyay/">50 м · баттерфляй</a></li>
-                <li><a href="/tablica-ochkov/scm/100-batterflyay/">100 м · баттерфляй</a></li>
-                <li><a href="/tablica-ochkov/scm/200-batterflyay/">200 м · баттерфляй</a></li>
-                <li><a href="/tablica-ochkov/scm/100-kompleks/">100 м · комплекс</a></li>
-                <li><a href="/tablica-ochkov/scm/200-kompleks/">200 м · комплекс</a></li>
-                <li><a href="/tablica-ochkov/scm/400-kompleks/">400 м · комплекс</a></li>
+                <li><a href="/tablica-ochkov/scm/50-volnyy-stil/" aria-label="50 м · вольный стиль, бассейн 25 м">50 м · вольный стиль</a></li>
+                <li><a href="/tablica-ochkov/scm/100-volnyy-stil/" aria-label="100 м · вольный стиль, бассейн 25 м">100 м · вольный стиль</a></li>
+                <li><a href="/tablica-ochkov/scm/200-volnyy-stil/" aria-label="200 м · вольный стиль, бассейн 25 м">200 м · вольный стиль</a></li>
+                <li><a href="/tablica-ochkov/scm/400-volnyy-stil/" aria-label="400 м · вольный стиль, бассейн 25 м">400 м · вольный стиль</a></li>
+                <li><a href="/tablica-ochkov/scm/800-volnyy-stil/" aria-label="800 м · вольный стиль, бассейн 25 м">800 м · вольный стиль</a></li>
+                <li><a href="/tablica-ochkov/scm/1500-volnyy-stil/" aria-label="1500 м · вольный стиль, бассейн 25 м">1500 м · вольный стиль</a></li>
+                <li><a href="/tablica-ochkov/scm/50-na-spine/" aria-label="50 м · на спине, бассейн 25 м">50 м · на спине</a></li>
+                <li><a href="/tablica-ochkov/scm/100-na-spine/" aria-label="100 м · на спине, бассейн 25 м">100 м · на спине</a></li>
+                <li><a href="/tablica-ochkov/scm/200-na-spine/" aria-label="200 м · на спине, бассейн 25 м">200 м · на спине</a></li>
+                <li><a href="/tablica-ochkov/scm/50-brass/" aria-label="50 м · брасс, бассейн 25 м">50 м · брасс</a></li>
+                <li><a href="/tablica-ochkov/scm/100-brass/" aria-label="100 м · брасс, бассейн 25 м">100 м · брасс</a></li>
+                <li><a href="/tablica-ochkov/scm/200-brass/" aria-label="200 м · брасс, бассейн 25 м">200 м · брасс</a></li>
+                <li><a href="/tablica-ochkov/scm/50-batterflyay/" aria-label="50 м · баттерфляй, бассейн 25 м">50 м · баттерфляй</a></li>
+                <li><a href="/tablica-ochkov/scm/100-batterflyay/" aria-label="100 м · баттерфляй, бассейн 25 м">100 м · баттерфляй</a></li>
+                <li><a href="/tablica-ochkov/scm/200-batterflyay/" aria-label="200 м · баттерфляй, бассейн 25 м">200 м · баттерфляй</a></li>
+                <li><a href="/tablica-ochkov/scm/100-kompleks/" aria-label="100 м · комплекс, бассейн 25 м">100 м · комплекс</a></li>
+                <li><a href="/tablica-ochkov/scm/200-kompleks/" aria-label="200 м · комплекс, бассейн 25 м">200 м · комплекс</a></li>
+                <li><a href="/tablica-ochkov/scm/400-kompleks/" aria-label="400 м · комплекс, бассейн 25 м">400 м · комплекс</a></li>
             </ul>
         </section>
 <section>
             <h2>Бассейн 50 м</h2>
             <ul class="event-links">
-                <li><a href="/tablica-ochkov/lcm/50-volnyy-stil/">50 м · вольный стиль</a></li>
-                <li><a href="/tablica-ochkov/lcm/100-volnyy-stil/">100 м · вольный стиль</a></li>
-                <li><a href="/tablica-ochkov/lcm/200-volnyy-stil/">200 м · вольный стиль</a></li>
-                <li><a href="/tablica-ochkov/lcm/400-volnyy-stil/">400 м · вольный стиль</a></li>
-                <li><a href="/tablica-ochkov/lcm/800-volnyy-stil/">800 м · вольный стиль</a></li>
-                <li><a href="/tablica-ochkov/lcm/1500-volnyy-stil/">1500 м · вольный стиль</a></li>
-                <li><a href="/tablica-ochkov/lcm/50-na-spine/">50 м · на спине</a></li>
-                <li><a href="/tablica-ochkov/lcm/100-na-spine/">100 м · на спине</a></li>
-                <li><a href="/tablica-ochkov/lcm/200-na-spine/">200 м · на спине</a></li>
-                <li><a href="/tablica-ochkov/lcm/50-brass/">50 м · брасс</a></li>
-                <li><a href="/tablica-ochkov/lcm/100-brass/">100 м · брасс</a></li>
-                <li><a href="/tablica-ochkov/lcm/200-brass/">200 м · брасс</a></li>
-                <li><a href="/tablica-ochkov/lcm/50-batterflyay/">50 м · баттерфляй</a></li>
-                <li><a href="/tablica-ochkov/lcm/100-batterflyay/">100 м · баттерфляй</a></li>
-                <li><a href="/tablica-ochkov/lcm/200-batterflyay/">200 м · баттерфляй</a></li>
-                <li><a href="/tablica-ochkov/lcm/200-kompleks/">200 м · комплекс</a></li>
-                <li><a href="/tablica-ochkov/lcm/400-kompleks/">400 м · комплекс</a></li>
+                <li><a href="/tablica-ochkov/lcm/50-volnyy-stil/" aria-label="50 м · вольный стиль, бассейн 50 м">50 м · вольный стиль</a></li>
+                <li><a href="/tablica-ochkov/lcm/100-volnyy-stil/" aria-label="100 м · вольный стиль, бассейн 50 м">100 м · вольный стиль</a></li>
+                <li><a href="/tablica-ochkov/lcm/200-volnyy-stil/" aria-label="200 м · вольный стиль, бассейн 50 м">200 м · вольный стиль</a></li>
+                <li><a href="/tablica-ochkov/lcm/400-volnyy-stil/" aria-label="400 м · вольный стиль, бассейн 50 м">400 м · вольный стиль</a></li>
+                <li><a href="/tablica-ochkov/lcm/800-volnyy-stil/" aria-label="800 м · вольный стиль, бассейн 50 м">800 м · вольный стиль</a></li>
+                <li><a href="/tablica-ochkov/lcm/1500-volnyy-stil/" aria-label="1500 м · вольный стиль, бассейн 50 м">1500 м · вольный стиль</a></li>
+                <li><a href="/tablica-ochkov/lcm/50-na-spine/" aria-label="50 м · на спине, бассейн 50 м">50 м · на спине</a></li>
+                <li><a href="/tablica-ochkov/lcm/100-na-spine/" aria-label="100 м · на спине, бассейн 50 м">100 м · на спине</a></li>
+                <li><a href="/tablica-ochkov/lcm/200-na-spine/" aria-label="200 м · на спине, бассейн 50 м">200 м · на спине</a></li>
+                <li><a href="/tablica-ochkov/lcm/50-brass/" aria-label="50 м · брасс, бассейн 50 м">50 м · брасс</a></li>
+                <li><a href="/tablica-ochkov/lcm/100-brass/" aria-label="100 м · брасс, бассейн 50 м">100 м · брасс</a></li>
+                <li><a href="/tablica-ochkov/lcm/200-brass/" aria-label="200 м · брасс, бассейн 50 м">200 м · брасс</a></li>
+                <li><a href="/tablica-ochkov/lcm/50-batterflyay/" aria-label="50 м · баттерфляй, бассейн 50 м">50 м · баттерфляй</a></li>
+                <li><a href="/tablica-ochkov/lcm/100-batterflyay/" aria-label="100 м · баттерфляй, бассейн 50 м">100 м · баттерфляй</a></li>
+                <li><a href="/tablica-ochkov/lcm/200-batterflyay/" aria-label="200 м · баттерфляй, бассейн 50 м">200 м · баттерфляй</a></li>
+                <li><a href="/tablica-ochkov/lcm/200-kompleks/" aria-label="200 м · комплекс, бассейн 50 м">200 м · комплекс</a></li>
+                <li><a href="/tablica-ochkov/lcm/400-kompleks/" aria-label="400 м · комплекс, бассейн 50 м">400 м · комплекс</a></li>
             </ul>
         </section></div>
+        <h2>Как пользоваться таблицей</h2>
+        <p>В строке с нужными очками указано самое медленное подходящее время. Если проплывёшь на сотую дольше, баллов уже не хватит. Нажми на время, чтобы посмотреть темп и разницу до следующего разряда.</p>
+        <p>Для промежуточной цели, например 650 очков, выбери в <a href="/">калькуляторе</a> режим «Очки → Время». В CSV время указано в секундах, шаг таблицы составляет 100 очков.</p>
+        <div class="links"><a href="/excel/fina-points.csv" download>Скачать CSV · 490 строк</a><a href="https://www.worldaquatics.com/swimming/points">Формула World Aquatics</a></div>
+        <nav class="related" aria-label="Справочники и инструменты">
+            <a href="/bazovye-vremena/">Базовые времена</a>
+            <a href="/ochki-i-razryady/">Очки и разряды</a>
+            <a href="/kak-rasschitat-ochki-fina/">Формула и примеры</a>
+            <a href="/perevod-vremeni/">Сравнить 25 и 50 м</a>
+            <a href="/excel/">Калькулятор в Excel</a>
+        </nav>
     </main>
     <footer class="wrap footer">
         <a id="author-exit" href="https://borozdov.ru/?utm_source=fina.borozdov.ru&amp;utm_medium=referral&amp;utm_campaign=pages" rel="author" aria-label="Сделал Никита Бороздов, мастер спорта по плаванию">
             <span class="signature"></span>
         </a>
         <nav aria-label="Справочные материалы">
-            <a href="/bazovye-vremena/">Базовые времена</a>
-            <a href="/ochki-i-razryady/">Очки и разряды</a>
+            <a href="/">Калькулятор</a>
+            <a href="https://www.worldaquatics.com/swimming/points">World Aquatics</a>
             <a href="/excel/fina-points-calculator.xlsx" id="excel" download><svg aria-hidden="true"><use href="/assets/img/icons.svg#download"/></svg> Excel</a>
         </nav>
     </footer>
+    <div class="toast" id="toast" role="status" hidden></div>
 </body>
 </html>
