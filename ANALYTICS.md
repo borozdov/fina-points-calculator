@@ -16,7 +16,7 @@
 | Открытие карточки для отправки | `share_result` с `type`, возможны `pts` и `time` |
 | Избранное | `toggle_favorites`, `add_favorite`, `restore_favorite`, `delete_favorite`, `clear_favorites` |
 | Смена темы вручную | `theme_toggle` с `lik`, возможны `dark` и `light` |
-| Переходы из шапки и подвала | `open_qr`, `to_site` |
+| Переходы из шапки и подвала | `open_qr`, `to_site` (сайт автора), `to_blog` (блог автора) |
 | Нажатие кнопки отправки на странице QR | `qr_share_click` |
 | Окно установки | `install_open`, `install_modal_action`, `install_modal_close` |
 | Согласие на установку и событие браузера об установке | `pwa_install_accepted`, `pwa_installed` |

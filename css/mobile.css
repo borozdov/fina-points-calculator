@@ -41,7 +41,9 @@
     #mobile-menu > :is(a,button) svg, #mobile-menu nav svg { display: block; color: var(--bz-muted); width: 18px; height: 18px }
     #mobile-menu .footer { display: flex; width: 100%; flex-direction: column-reverse; padding: 0; border: none }
     #mobile-menu nav { width: 100%; display: grid; grid-template-columns: 1fr; gap: 0 }
-    #mobile-menu .signature { width: 104px }
+    #mobile-menu .author-links { width: 100%; border-top: 1px solid var(--bz-line) }
+    #mobile-menu #author-exit { flex: 1 }
+    #mobile-menu .signature { width: 104px; margin-right: auto }
     #menu-edition { font-size: 13px; color: var(--bz-muted); margin-block: 6px; text-align: center }
     dialog { max-width: calc(100cqw - 20px); max-height: calc(100cqh - 20px); padding: 16px }
     .dialog-head { margin-bottom: 8px; gap: 8px }
@@ -237,7 +239,8 @@
     #mobile-menu .footer { display: grid; grid-template-columns: 1fr auto; gap: 0 }
     #mobile-menu nav { display: contents }
     #mobile-menu nav a:not(#excel) { grid-column: 1 / -1 }
-    #mobile-menu #author-exit { grid-area: 3 / 2; border-top: 1px solid var(--bz-line) }
+    #mobile-menu .author-links { grid-area: 3 / 2 }
+    #mobile-menu .signature { display: none }
 }
 @container phone (width >= 448px) and (height < 580px) {
     #mobile-menu[open], #sharing[open] {
@@ -252,6 +255,11 @@
     #sharing #send { grid-area: 4 / 2 }
     #share-preview { grid-area: 1 / 1 / span 4; max-width: 100%; width: min(100%, 100cqh - 40px) }
     #sharing .btn { font-size: clamp(13px, 2.85cqw, 15px); padding-inline: 4px }
+}
+@container phone (448px <= width < 685px) and (height < 580px) {
+    #mobile-menu .signature { display: none }
+    #mobile-menu #author-exit { flex: none }
+    #mobile-menu .author-links { justify-content: space-between }
 }
 @container phone (width >= 448px) and (height < 285px) {
     #mobile-menu .dialog-head, #menu-edition { grid-row: 1; margin-block: 0 }

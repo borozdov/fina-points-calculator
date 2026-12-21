@@ -266,6 +266,8 @@ async function mobileScreen() {
     await check('Компактный выбор');
     await page.tap('#open-menu');
     assert.ok(await page.isVisible('#mobile-menu #excel'));
+    assert.ok(await page.isVisible('#mobile-menu #author-exit'));
+    assert.ok(await page.isVisible('#mobile-menu #blog-exit'));
     assert.equal(await page.getAttribute('#mobile-menu .table-link', 'href'), '/tablica-ochkov/lcm/200-kompleks/');
     await audit(page, 'Мобильное меню');
     await page.tap('#mobile-menu [data-action=help]');
@@ -383,6 +385,7 @@ async function nativeLinks() {
         window.Capacitor = {
             isNativePlatform: () => true,
             Plugins: {
+                Browser: { open: async ({url}) => { window.openedUrl = url; } },
                 Filesystem: { writeFile: async ({path}) => ({uri:'file:///' + path}) },
                 Share: { share: async ({files}) => { window.sharedFiles = files; } }
             }
@@ -391,6 +394,12 @@ async function nativeLinks() {
     await page.goto(origin);
     assert.ok(!await page.isVisible('#install-btn'));
     await page.fill('#t-quick','27,01');
+    for (const id of ['author-exit', 'blog-exit']) {
+        const link = page.locator('#' + id);
+        await link.click();
+        assert.equal(await page.evaluate(() => window.openedUrl), await link.getAttribute('href'));
+        assert.equal(await page.textContent('#metric'), '399');
+    }
     await page.click('#change-input');
     await page.click('#qr-btn');
     await page.waitForURL('**/qr/index.html');

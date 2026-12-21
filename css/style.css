@@ -216,7 +216,10 @@ form:has(input[value="Freestyle"]:checked) #event-grid {
 .footer svg { width: 15px; height: 15px }
 .signature { display: block; width: 120px; height: 16px; background: url(/assets/img/signature.svg) left center/contain no-repeat }
 [data-theme=obsidian] .signature { background-image: url(/assets/img/signature-white.svg) }
-#author-exit { display: inline-flex; min-height: 44px; align-items: center }
+.author-links, .author-links a { display: flex; align-items: center }
+.author-links { gap: 18px; font-size: 14px; font-weight: var(--bz-weight-label); color: var(--bz-soft) }
+.author-links a { min-height: 44px; gap: 4px }
+.author-links .signature { margin-right: 14px }
 
 /* Диалоги и сообщения */
 dialog {
@@ -272,7 +275,7 @@ dialog > .btn { width: 100%; margin-top: 12px }
 @media (hover:hover) {
     .options input:not(:checked) + span:hover, .btn:not(.primary):hover, .icon-btn:hover { background-color: var(--bz-hover) }
     .options span:hover { border-color: var(--bz-strong) }
-    nav a:hover, .quiet:hover, .bar nav button:hover, .line .quiet:hover { color: var(--bz-ink) }
+    nav a:hover, .author-links a:hover, .quiet:hover, .bar nav button:hover, .line .quiet:hover { color: var(--bz-ink) }
     .primary:hover { opacity: .87 }
     #targets button:hover svg { color: var(--bz-ink); transform: translateX(2px) }
     .saved-row button:hover strong, #targets button:hover strong { text-decoration: underline; text-underline-offset: 4px }
@@ -295,6 +298,7 @@ dialog > .btn { width: 100%; margin-top: 12px }
 }
 @media (min-width:901px) and (max-width:1090px) {
     :root { --edge: 32px }
+    .footer nav { gap: 14px; font-size: 13px }
     .calculator { gap: 32px; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) }
     .pair { gap: 16px }
     .options { gap: 6px }
@@ -361,6 +365,9 @@ dialog > .btn { width: 100%; margin-top: 12px }
     .footer nav { width: 100%; justify-content: space-between; gap: 8px; font-size: 13px }
     .footer nav a { gap: 4px }
     .footer .signature { width: 108px }
+    .author-links { width: 100%; border-top: 1px solid var(--bz-line) }
+    #author-exit { flex: 1 }
+    .author-links .signature { margin-right: auto }
     .btn { padding-inline: 10px }
 }
 @media (max-width:500px) {
@@ -401,7 +408,7 @@ dialog > .btn { width: 100%; margin-top: 12px }
     .btn { font-size: 13px; gap: 5px; padding-inline: 6px }
     .btn svg { width: 16px }
     .footer nav { font-size: 12px }
-    .footer svg, #reset svg { display: none }
+    .footer nav svg, #reset svg { display: none }
     .quiet { font-size: 13px }
     .line > span, #pace-label { font-size: 13px }
     #splits-list td { font-size: 13px }

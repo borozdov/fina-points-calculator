@@ -96,6 +96,21 @@ test('Одна каноническая ссылка, уникальные на�
     }
 });
 
+test('Сайт и блог автора доступны из подвала всех страниц', () => {
+    const pages = [...routes.map(page), page('/qr/'), read('404.html')];
+    for (const html of pages) {
+        const footer = html.match(/<footer[\s\S]*?<\/footer>/)[0];
+        for (const [id, url] of [['author-exit', 'https://borozdov.ru/'], ['blog-exit', 'https://blog.borozdov.ru/']]) {
+            const links = [...footer.matchAll(/<a [^>]*>/g)].filter(([tag]) => tag.includes('id="' + id + '"'));
+            assert.equal(links.length, 1);
+            const tag = links[0][0];
+            assert.equal(tag.match(/href="([^"?]+)/)[1], url);
+            assert.match(tag, /target="_blank"/);
+            assert.match(tag, /rel="[^"]*\bnoopener\b/);
+        }
+    }
+});
+
 test('Все ссылки из справочников передают правильные время и очки', () => {
     let links = 0;
     for (const path of routes) {

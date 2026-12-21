@@ -96,7 +96,7 @@
         <style>
             body:has(#calculator) { height: auto; min-height: 100svh; container-type: normal }
             .title-row h1 .suffix { display: inline }
-            .bar nav, .title-row button, .calculator, .below, .footer { display: none }
+            .bar nav, .title-row button, .calculator, .below, .footer nav { display: none }
             .workspace { margin-block: 0; max-width: 680px }
             .workspace p { margin: 16px 0; line-height: 1.55 }
             .workspace nav a { display: flex; justify-content: start; text-decoration: underline }
@@ -255,9 +255,12 @@
         </div>
     </main>
     <footer class="wrap footer">
-        <a id="author-exit" href="https://borozdov.ru/?utm_source=fina.borozdov.ru&amp;utm_medium=referral&amp;utm_campaign=author_footer" rel="author" aria-label="Сделал Никита Бороздов, мастер спорта по плаванию">
-            <span class="signature"></span>
-        </a>
+        <div class="author-links">
+            <a id="author-exit" href="https://borozdov.ru/?utm_source=fina.borozdov.ru&amp;utm_medium=referral&amp;utm_campaign=author_footer" target="_blank" rel="author noopener" aria-label="Сайт Никиты Бороздова, мастера спорта по плаванию, в новой вкладке">
+                <span class="signature"></span>Сайт <svg aria-hidden="true"><use href="/assets/img/icons.svg#external"/></svg>
+            </a>
+            <a id="blog-exit" href="https://blog.borozdov.ru/?utm_source=fina.borozdov.ru&amp;utm_medium=referral&amp;utm_campaign=author_footer" target="_blank" rel="noopener" aria-label="Блог Никиты Бороздова в новой вкладке">Блог <svg aria-hidden="true"><use href="/assets/img/icons.svg#external"/></svg></a>
+        </div>
         <nav aria-label="Справочные материалы">
             <a class="more-help" href="/kak-rasschitat-ochki-fina/">Формула</a>
             <a class="more-help" href="/perevod-vremeni/">Бассейны 25 и 50 м</a>

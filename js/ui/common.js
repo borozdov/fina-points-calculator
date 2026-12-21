@@ -41,6 +41,7 @@ document.addEventListener('themechange', event => {
 });
 $('qr-btn')?.addEventListener('click', () => trackGoal('open_qr'));
 $('author-exit')?.addEventListener('click', () => trackGoal('to_site'));
+$('blog-exit')?.addEventListener('click', () => trackGoal('to_blog'));
 
 export function icon(name) {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
