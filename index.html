@@ -90,6 +90,7 @@
     <link rel="stylesheet" href="/css/fonts.css">
     <link rel="stylesheet" href="/css/tokens.css">
     <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/mobile.css">
     <link rel="modulepreload" href="/js/core/Calculator.js">
     <link rel="modulepreload" href="/js/data/constants.js">
     <link rel="modulepreload" href="/js/data/standards.js">
@@ -101,7 +102,8 @@
     <a href="/#calculator" class="skip">К расчёту</a>
     <header class="top">
         <div class="wrap bar">
-            <a class="product" href="/" aria-label="FINA Points, главная"><img width="36" height="36" src="/assets/img/icon.svg" alt="">FINA Points</a>
+            <a class="product" href="/" aria-label="FINA Points, главная"><img width="36" height="36" src="/assets/img/icon.svg" alt=""><span>FINA Points<span class="expiry" id="expired" hidden>База устарела</span></span></a>
+            <button type="button" id="mobile-update" aria-label="Обновить приложение"><svg aria-hidden="true"><use href="/assets/img/icons.svg#download"/></svg><span>Обновить</span></button>
             <nav aria-label="Приложение">
                 <a href="/tablica-ochkov/" aria-label="Таблицы" title="Таблицы"><svg aria-hidden="true"><use href="/assets/img/icons.svg#table"/></svg><span>Таблицы</span></a>
                 <button type="button" id="fav-toggle" aria-label="Избранное" title="Избранное" aria-haspopup="dialog"><svg aria-hidden="true"><use href="/assets/img/icons.svg#bookmark"/></svg><span>Избранное</span> <b id="fav-count" hidden></b></button>
@@ -109,12 +111,13 @@
                     <a class="icon-btn" href="/qr/" id="qr-btn" aria-label="QR-код приложения" title="QR-код"><svg aria-hidden="true"><use href="/assets/img/icons.svg#qr"/></svg></a>
                     <button class="icon-btn" id="install-btn" type="button" aria-label="Установить приложение" title="Установить приложение" hidden><svg aria-hidden="true"><use href="/assets/img/icons.svg#download"/></svg></button>
                     <button class="icon-btn" type="button" id="theme-toggle" aria-label="Переключить тему"><svg class="when-dark" aria-hidden="true"><use href="/assets/img/icons.svg#sun"/></svg><svg class="when-light" aria-hidden="true"><use href="/assets/img/icons.svg#moon"/></svg></button>
+                    <button class="icon-btn" type="button" id="open-menu" aria-label="Меню" aria-haspopup="dialog" aria-controls="mobile-menu"><svg aria-hidden="true"><use href="/assets/img/icons.svg#menu"/></svg></button>
                 </div>
             </nav>
         </div>
     </header>
 
-    <main class="wrap workspace" id="calculator">
+    <main class="wrap workspace" id="calculator" data-screen="app">
         <div class="title-row">
             <h1>Калькулятор очков<span class="suffix"> FINA</span></h1>
             <button class="quiet" id="help" aria-label="Как считать" aria-haspopup="dialog"><svg aria-hidden="true"><use href="/assets/img/icons.svg#help"/></svg><span>Как считать</span></button>
@@ -122,41 +125,56 @@
         <noscript>Для расчёта включи JavaScript или открой <a href="/tablica-ochkov/">таблицы очков</a>.</noscript>
         <div class="calculator">
             <form id="form" autocomplete="off" novalidate>
-                <fieldset class="mode">
-                    <legend class="sr-only">Направление расчёта</legend>
-                    <div class="options">
-                        <label><input type="radio" name="mode" value="time" checked><span>Время <svg aria-hidden="true"><use href="/assets/img/icons.svg#arrow"/></svg> Очки</span></label>
-                        <label><input type="radio" name="mode" value="points"><span>Очки <svg aria-hidden="true"><use href="/assets/img/icons.svg#arrow"/></svg> Время</span></label>
+                <div class="choices">
+                    <fieldset class="mode">
+                        <legend class="sr-only">Направление расчёта</legend>
+                        <div class="options">
+                            <label><input type="radio" name="mode" value="time" checked><span>Время <svg aria-hidden="true"><use href="/assets/img/icons.svg#arrow"/></svg> Очки</span></label>
+                            <label><input type="radio" name="mode" value="points"><span>Очки <svg aria-hidden="true"><use href="/assets/img/icons.svg#arrow"/></svg> Время</span></label>
+                        </div>
+                    </fieldset>
+                    <div class="pair">
+                        <fieldset>
+                            <legend>Бассейн</legend>
+                            <div class="options">
+                                <label><input type="radio" name="pool" value="SCM" checked><span>25 м</span></label>
+                                <label><input type="radio" name="pool" value="LCM"><span>50 м</span></label>
+                            </div>
+                        </fieldset>
+                        <fieldset>
+                            <legend>Пол</legend>
+                            <div class="options">
+                                <label><input type="radio" name="gender" value="Men" checked><span>Мужчины</span></label>
+                                <label><input type="radio" name="gender" value="Women"><span>Женщины</span></label>
+                            </div>
+                        </fieldset>
                     </div>
-                </fieldset>
-                <div class="pair">
                     <fieldset>
-                        <legend>Бассейн</legend>
-                        <div class="options">
-                            <label><input type="radio" name="pool" value="SCM" checked><span>25 м</span></label>
-                            <label><input type="radio" name="pool" value="LCM"><span>50 м</span></label>
-                        </div>
+                        <legend>Стиль плавания</legend>
+                        <div class="options" id="style-grid"></div>
                     </fieldset>
                     <fieldset>
-                        <legend>Пол</legend>
-                        <div class="options">
-                            <label><input type="radio" name="gender" value="Men" checked><span>Мужчины</span></label>
-                            <label><input type="radio" name="gender" value="Women"><span>Женщины</span></label>
-                        </div>
+                        <legend>Дистанция, м</legend>
+                        <div class="options" id="event-grid"></div>
                     </fieldset>
+                    <div class="pickers">
+                        <label>
+                            <span class="sr-only">Стиль плавания</span>
+                            <select id="style-select"></select>
+                            <svg aria-hidden="true"><use href="/assets/img/icons.svg#chevron"/></svg>
+                        </label>
+                        <label>
+                            <span class="sr-only">Дистанция</span>
+                            <select id="event-select"></select>
+                            <svg aria-hidden="true"><use href="/assets/img/icons.svg#chevron"/></svg>
+                        </label>
+                    </div>
                 </div>
-                <fieldset>
-                    <legend>Стиль плавания</legend>
-                    <div class="options" id="style-grid"></div>
-                </fieldset>
-                <fieldset>
-                    <legend>Дистанция, м</legend>
-                    <div class="options" id="event-grid"></div>
-                </fieldset>
                 <div class="entry">
+                    <div class="editing-summary"><span id="swim-summary"></span><button class="quiet" id="done" type="button">Готово</button></div>
                     <div id="f-time">
                         <div class="entry-label">
-                            <span id="time-label">Время заплыва</span>
+                            <span id="time-label">Время<span class="time-suffix"> заплыва</span><span id="time-readout" aria-hidden="true"></span></span>
                             <button type="button" id="change-input" class="quiet">По частям</button>
                         </div>
                         <div class="input-box" id="quick-field">
@@ -184,7 +202,7 @@
                     <div class="hint-row">
                         <p id="hint"></p>
                         <p id="error" role="alert"></p>
-                        <button type="button" id="reset" class="quiet" hidden><svg aria-hidden="true"><use href="/assets/img/icons.svg#reset"/></svg>Сбросить</button>
+                        <button type="button" id="reset" class="quiet" aria-label="Сбросить" title="Сбросить" hidden><svg aria-hidden="true"><use href="/assets/img/icons.svg#reset"/></svg>Сбросить</button>
                     </div>
                 </div>
             </form>
@@ -204,12 +222,12 @@
                     <div id="targets"></div>
                 </div>
                 <div id="result" hidden>
-                    <div class="line"><span>Разряд по времени</span><strong id="rank"></strong></div>
-                    <div class="line" id="next-row"><span id="next-label"></span><strong id="next-value"></strong></div>
+                    <div class="line"><span>Разряд<span class="rank-suffix"> по времени</span></span><strong id="rank"></strong></div>
+                    <div class="line" id="next-row"><span><span id="next-label"></span><span id="next-time"></span></span><strong id="next-value"></strong></div>
                     <div class="line" id="pace-row"><button id="pace-label" class="quiet" aria-haspopup="dialog">Темп на 100 м <svg aria-hidden="true"><use href="/assets/img/icons.svg#chevron"/></svg></button><strong id="pace"></strong></div>
                     <div class="result-actions">
                         <button type="button" class="btn primary" id="save" aria-pressed="false"><svg aria-hidden="true"><use href="/assets/img/icons.svg#bookmark"/></svg><span>Сохранить</span></button>
-                        <button type="button" class="btn" id="share" aria-haspopup="dialog"><svg aria-hidden="true"><use href="/assets/img/icons.svg#share"/></svg>Поделиться</button>
+                        <button type="button" class="btn" id="share" aria-haspopup="dialog"><svg aria-hidden="true"><use href="/assets/img/icons.svg#share"/></svg><span>Поделиться</span></button>
                     </div>
                 </div>
                 <span class="sr-only" id="announce" role="status"></span>
@@ -224,13 +242,24 @@
         <a id="author-exit" href="https://borozdov.ru/?utm_source=fina.borozdov.ru&amp;utm_medium=referral&amp;utm_campaign=author_footer" rel="author" aria-label="Сделал Никита Бороздов, мастер спорта по плаванию">
             <span class="signature"></span>
         </a>
-        <button id="mobile-install" hidden><svg aria-hidden="true"><use href="/assets/img/icons.svg#download"/></svg>Установить приложение</button>
         <nav aria-label="Справочные материалы">
             <a href="/bazovye-vremena/">Базовые времена</a>
             <a href="/ochki-i-razryady/">Очки и разряды</a>
             <a href="/excel/fina-points-calculator.xlsx" id="excel" download><svg aria-hidden="true"><use href="/assets/img/icons.svg#download"/></svg> Excel</a>
         </nav>
     </footer>
+
+    <dialog id="mobile-menu" aria-labelledby="menu-title">
+        <div class="dialog-head">
+            <h2 id="menu-title">Меню</h2>
+            <button type="button" class="icon-btn" data-close aria-label="Закрыть"><svg aria-hidden="true"><use href="/assets/img/icons.svg#close"/></svg></button>
+        </div>
+        <button type="button" data-action="help"><svg aria-hidden="true"><use href="/assets/img/icons.svg#help"/></svg>Как считать</button>
+        <a class="table-link" href="/tablica-ochkov/"><svg aria-hidden="true"><use href="/assets/img/icons.svg#table"/></svg>Таблица дистанции</a>
+        <button type="button" data-action="qr-btn"><svg aria-hidden="true"><use href="/assets/img/icons.svg#qr"/></svg>QR-код приложения</button>
+        <button type="button" data-action="install-btn" id="mobile-install" hidden><svg aria-hidden="true"><use href="/assets/img/icons.svg#download"/></svg>Установить приложение</button>
+        <p id="menu-edition"></p>
+    </dialog>
 
     <dialog id="history" aria-labelledby="history-title">
         <div class="dialog-head">
@@ -263,7 +292,7 @@
     </dialog>
     <dialog id="sharing" aria-labelledby="sharing-title">
         <div class="dialog-head">
-            <h2 id="sharing-title">Поделиться результатом</h2>
+            <h2 id="sharing-title">Поделиться<span> результатом</span></h2>
             <button type="button" class="icon-btn" data-close aria-label="Закрыть"><svg aria-hidden="true"><use href="/assets/img/icons.svg#close"/></svg></button>
         </div>
         <div id="share-preview"></div>

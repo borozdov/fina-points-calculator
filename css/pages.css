@@ -62,3 +62,29 @@ code { background: var(--bz-inset); padding: 2px 6px; font: 500 .95em/1.45 var(-
     #filter { padding-inline: 8px }
     #filter::placeholder { font-size: 13px }
 }
+
+/* QR-код и действия доступны на одном экране даже с системными панелями. */
+@media (max-width: 900px), (max-width: 1100px) and (max-height: 620px) {
+    body:has(#qr-container) { height: 100dvh; min-height: 0; container: qr / size }
+}
+@container qr (height < 800px) {
+    .bar { min-height: 50px }
+    .standalone { flex: 1; justify-content: center; gap: 10px; padding-block: 8px }
+    .standalone h1 { font-size: 20px }
+    .standalone .dialog-actions { margin: 0; justify-content: center; flex-wrap: wrap }
+    .standalone .btn { min-height: 44px; font-size: 14px; padding-inline: 6px }
+    #qr-container { margin: 0; width: min(100%, 300px, max(144px, 100cqh - 260px)) }
+    .footer { display: none }
+}
+@container qr (width >= 448px) and (height < 560px) {
+    .bar { min-height: 46px }
+    .standalone {
+        display: grid; grid-template-columns: 1fr 1.16fr; gap: 6px 16px;
+        align-content: center; justify-items: center; max-width: 680px;
+    }
+    #qr-container { grid-area: 1 / 1 / span 4; width: min(100%, 100cqh - 68px) }
+    .standalone .dialog-actions { width: min(100%, 260px); flex-direction: column }
+    .standalone h1 { font-size: clamp(17px, 4cqw, 21px) }
+    .standalone .btn { width: 100%; font-size: 13px }
+    .qr-address { font-size: 14px }
+}

@@ -8,7 +8,6 @@ export function initPWA(keepDraft) {
     const modal = document.getElementById('install-modal');
     const action = document.getElementById('install-action-btn');
     const mobile = document.getElementById('mobile-install');
-    mobile.onclick = () => install.click();
     const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
     const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
         (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -57,6 +56,7 @@ function registerWorker(keepDraft) {
     const sw = navigator.serviceWorker;
     const toast = document.getElementById('update-toast');
     const apply = document.getElementById('update-btn');
+    document.getElementById('mobile-update').onclick = () => apply.click();
     let requested = false;
     const offer = worker => {
         if (!sw.controller || !worker) return;

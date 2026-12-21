@@ -185,6 +185,121 @@ async function scenarios() {
     console.log('Ввод, режимы, темп, избранное, карточка, ссылки, обе темы и 19 размеров');
 }
 
+async function mobileScreen() {
+    const page = await start({serviceWorkers: 'block', isMobile: true, hasTouch: true});
+    const resize = (width, height) => page.setViewportSize({width, height});
+    const metric = () => page.textContent('#metric');
+    async function check(label) {
+        await fits(page, label);
+        const issues = await page.evaluate(() => {
+            const {paddingTop, paddingBottom} = getComputedStyle(document.body);
+            const top = visualViewport.offsetTop + parseFloat(paddingTop);
+            const bottom = visualViewport.offsetTop + visualViewport.height - parseFloat(paddingBottom);
+            const errors = [];
+            if (document.documentElement.scrollHeight > innerHeight || scrollY) errors.push('Прокрутка');
+            for (const el of document.querySelectorAll('.input-box, #score, #metric, #error, #save, #share, #reset, #open-menu, #pace-label, #done')) {
+                if (!el.offsetWidth) continue;
+                const r = el.getBoundingClientRect();
+                if (r.top < top - 1 || r.bottom > bottom + 1) errors.push(el.id);
+                if (el.matches('button') && !el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2))) {
+                    errors.push('Перекрыта кнопка ' + el.id);
+                }
+            }
+            return errors;
+        });
+        assert.deepEqual(issues, [], label);
+    }
+
+    await resize(320, 568);
+    await page.goto(origin);
+    await check('Маленький экран');
+    await page.fill('#t-quick', '1:61.09');
+    assert.ok(await page.isVisible('#error'));
+    await check('Сообщение об ошибке');
+    await page.fill('#t-quick', '2701');
+    assert.equal(await metric(), '399');
+    assert.equal(await page.textContent('#time-readout'), ' · 27.01');
+    await check('Быстрый ввод');
+    await audit(page, 'Телефон');
+    await resize(320, 324);
+    assert.ok(await page.isVisible('#done'));
+    assert.ok(await page.isVisible('#save'));
+    await check('Клавиатура');
+    await page.tap('#done');
+    await resize(320, 480);
+    await page.selectOption('#style-select', 'Medley');
+    await page.selectOption('#event-select', '100m Medley');
+    await page.tap('input[value=LCM] + span');
+    assert.equal(await page.inputValue('#event-select'), '200m Medley');
+    await check('Компактный выбор');
+    await page.tap('#open-menu');
+    assert.ok(await page.isVisible('#mobile-menu #excel'));
+    assert.equal(await page.getAttribute('#mobile-menu .table-link', 'href'), '/tablica-ochkov/lcm/200-kompleks/');
+    await audit(page, 'Мобильное меню');
+    await page.tap('#mobile-menu [data-action=help]');
+    assert.ok(await page.isVisible('#guide-dialog'));
+    await page.keyboard.press('Escape');
+    await page.waitForSelector('#guide-dialog', {state: 'hidden'});
+    await resize(390, 844);
+    assert.equal(await page.inputValue('#event-grid input:checked'), '200m Medley');
+    await page.evaluate(() => {
+        document.body.style.setProperty('--safe-top', '47px');
+        document.body.style.setProperty('--safe-area-inset-bottom', '34px');
+    });
+    await check('Вырез экрана и нижняя панель');
+    // Safari может сдвинуть видимую область, сохраняя прежний innerHeight.
+    await page.focus('#t-quick');
+    await page.evaluate(() => {
+        Object.defineProperties(visualViewport, {
+            height: {configurable: true, value: 410},
+            offsetTop: {configurable: true, value: 142}
+        });
+        visualViewport.dispatchEvent(new Event('resize'));
+    });
+    await check('Клавиатура поверх страницы');
+    await page.evaluate(() => {
+        delete visualViewport.height;
+        delete visualViewport.offsetTop;
+        visualViewport.dispatchEvent(new Event('resize'));
+    });
+    await page.click('#reset');
+    await page.click('input[value=points] + span');
+    await page.fill('#p-in', '999');
+    assert.ok(await page.isVisible('#metric-note'));
+    await check('Фактические очки');
+    await page.goto(origin + '/?pool=lcm&sex=f&stroke=free&d=1500&mode=points&p=1');
+    for (const [w, h] of [[280, 600], [320, 500], [375, 667], [448, 260], [490, 296], [568, 320], [844, 390], [932, 430]]) {
+        await resize(w, h);
+        assert.equal(await metric(), '153:24.80');
+        assert.ok(await page.isVisible('#share'));
+        await check('Длинное время ' + w + '×' + h);
+    }
+    await page.focus('#p-in');
+    await resize(480, 115);
+    await check('Клавиатура на маленьком экране');
+    await resize(818, 165);
+    await check('Клавиатура в альбомной ориентации');
+    await page.tap('#save');
+    assert.equal(await page.getAttribute('#save', 'aria-pressed'), 'true');
+    await resize(568, 320);
+    await page.click('#share');
+    await page.waitForSelector('#share-preview canvas');
+    await page.waitForSelector('#send:enabled');
+    const dialogFits = () => page.evaluate(() => {
+        const dialog = document.querySelector('dialog[open]');
+        return dialog.scrollWidth === dialog.clientWidth && dialog.scrollHeight === dialog.clientHeight;
+    });
+    assert.ok(await dialogFits(), 'Карточка в альбомной ориентации');
+    await page.click('#sharing [data-close]');
+    await page.click('#open-menu');
+    assert.ok(await dialogFits(), 'Меню в альбомной ориентации');
+    await page.click('#mobile-menu [data-action=qr-btn]');
+    await page.waitForSelector('#qr-container canvas');
+    assert.ok(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight));
+    await page.context().close();
+    console.log('Калькулятор на одном экране, поворот, клавиатура, меню и короткие списки');
+}
+
 async function edgeCases() {
     const page = await start({ serviceWorkers: 'block' });
     await page.addInitScript(() => {
@@ -305,7 +420,10 @@ async function offline() {
     await page.evaluate(async () => { await (await navigator.serviceWorker.ready).update(); });
     await page.waitForSelector('#update-btn');
     assert.equal(await page.inputValue('#p-in'),'400');
-    await Promise.all([page.waitForEvent('load'), page.click('#update-btn')]);
+    await page.setViewportSize({width: 320, height: 568});
+    assert.ok(await page.isVisible('#mobile-update'));
+    assert.ok(!await page.isVisible('#update-toast'));
+    await Promise.all([page.waitForEvent('load'), page.click('#mobile-update')]);
     await page.waitForSelector('#p-in:visible');
     assert.equal(await page.inputValue('#p-in'), '400');
     assert.ok((await page.evaluate(() => caches.keys())).includes('unrelated-data'));
@@ -316,6 +434,7 @@ async function offline() {
 try {
     browser = safari ? await webkit.launch() : await chromium.launch({executablePath});
     await scenarios();
+    await mobileScreen();
     await edgeCases();
     await nativeLinks();
     if (!safari) await offline();

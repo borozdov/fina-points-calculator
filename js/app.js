@@ -1,6 +1,6 @@
 import { BASE_TIMES, BT, STYLE_ORDER, STYLE_RU } from './data/constants.js';
 import { Calculator } from './core/Calculator.js';
-import { calculate, POOLS, RANKS, splits, tablePath } from './core/Swim.js';
+import { calculate, GENDERS, POOLS, RANKS, splits, tablePath } from './core/Swim.js';
 import { fmt, parseT, parseEventInfo, parsePoints, resultFromQuery, validResult } from './helpers/utils.js';
 import { trackGoal } from './helpers/analytics.js';
 import { initFavorites, syncFavorite } from './ui/Favorites.js';
@@ -32,6 +32,9 @@ function radio(name, value, label) {
 }
 
 $('style-grid').replaceChildren(...STYLE_ORDER.map(key => radio('style', key, STYLE_RU[key])));
+$('style-select').replaceChildren(...STYLE_ORDER.map(key => new Option(STYLE_RU[key], key)));
+$('style-select').onchange = () => choose('style', $('style-select').value);
+$('event-select').onchange = () => choose('eventKey', $('event-select').value);
 
 function selectEvent(style, dist) {
     const available = Object.keys(BT[state.pool][state.gender]).filter(key => parseEventInfo(key).style === style);
@@ -42,9 +45,14 @@ function selectEvent(style, dist) {
     if (grid.dataset.keys !== available.join()) {
         grid.dataset.keys = available.join();
         grid.replaceChildren(...available.map(key => radio('eventKey', key, parseEventInfo(key).dist)));
+        $('event-select').replaceChildren(...available.map(key => new Option(parseEventInfo(key).dist + ' м', key)));
     }
     form.elements.style.value = style;
     form.elements.eventKey.value = state.eventKey;
+    $('style-select').value = style;
+    $('event-select').value = state.eventKey;
+    $('swim-summary').textContent = parseEventInfo(state.eventKey).label + ' · ' + STYLE_RU[style] + ' · ' +
+        POOLS[state.pool] + ' м · ' + GENDERS[state.gender][0];
     const path = tablePath(state.pool, state.eventKey);
     document.querySelectorAll('.table-link').forEach(a => { a.href = path; });
     const edition = BASE_TIMES[state.pool];
@@ -54,6 +62,8 @@ function selectEvent(style, dist) {
         ? 'Внимание! ' + edition.edition + ' вне срока действия. Проверь новые базовые времена.'
         : 'World Aquatics · ' + edition.edition;
     $('edition').classList.toggle('outdated', outdated);
+    $('menu-edition').textContent = $('edition').textContent;
+    $('expired').hidden = !outdated;
 
     const base = Calculator.getBase(state.pool, state.gender, state.eventKey);
     $('targets').replaceChildren(...[500, 700, 900].map(points => {
@@ -108,8 +118,9 @@ function render(userAction = false) {
     const value = timeMode() ? fieldTime() : parsePoints(target.value);
     result = calculate({ ...state, value });
     const invalid = filled && !result;
+    $('time-readout').textContent = timeMode() && !parts && result && quick.value !== result.timeStr ? ' · ' + result.timeStr : '';
     $('error').textContent = !invalid ? '' : !timeMode() ? 'Введи целое число от 1 до 9999' :
-        parts ? 'Проверь время. Секунды от 0 до 59, сотые от 0 до 99' : 'Проверь время. Например, 27.35 или 1:02.15';
+        parts ? 'Секунды 0–59, сотые 0–99' : 'Введи время как 27.35 или 1:02.15';
     $('hint').hidden = invalid;
     for (const field of inputs) field.setAttribute('aria-invalid', String(invalid));
     document.querySelectorAll('.clear-input').forEach(button => { button.hidden = !filled; });
@@ -119,6 +130,7 @@ function render(userAction = false) {
     $('guide').hidden = !!result;
     $('event-table').hidden = !result;
     $('score').classList.toggle('has-result', !!result);
+    $('score').classList.toggle('show-actual', !!result && !timeMode() && result.points !== value);
     syncFavorite(result);
 
     if (!result) {
@@ -134,12 +146,13 @@ function render(userAction = false) {
     }
     const { timeStr, ptsStr, rank, next, time, pace } = result;
     metric(timeMode() ? 'Очки FINA' : 'Время для цели', timeMode() ? ptsStr : timeStr,
-        timeMode() ? 'Время ' + timeStr : 'Результат · ' + ptsStr + ' очк.');
+        timeMode() ? 'Время ' + timeStr : 'Итог · ' + ptsStr + ' очк.');
     $('rank').textContent = RANKS[rank] || 'Без разряда';
     $('next-row').hidden = !next;
     if (next) {
         const goal = RANKS[next.rank].replace('разряд', 'разряда').replace('юношеский', 'юн.');
-        $('next-label').textContent = 'До ' + goal + ' · ' + fmt(next.time);
+        $('next-label').textContent = 'До ' + goal;
+        $('next-time').textContent = ' · ' + fmt(next.time);
         $('next-value').textContent = '−' + fmt(time - next.time) + (time - next.time < 60 ? ' с' : '');
     }
     $('pace').textContent = pace;
@@ -169,17 +182,19 @@ function load(raw) {
 
 const goals = {pool: 'select_pool', gender: 'select_gender', mode: 'switch_mode', style: 'select_style', eventKey: 'select_event'};
 form.addEventListener('change', ({target: input}) => {
-    if (input.type !== 'radio') return;
-    const {name, value} = input;
+    if (input.type === 'radio') choose(input.name, input.value);
+});
+
+function choose(name, value) {
     trackGoal(goals[name], { [name === 'eventKey' ? 'event' : name]: value });
     if (name !== 'style') state[name] = value;
     if (name === 'mode') setMode();
-    else selectEvent(form.elements.style.value, parseEventInfo(state.eventKey).dist);
+    else selectEvent(name === 'style' ? value : form.elements.style.value, parseEventInfo(state.eventKey).dist);
     render(true);
-});
+}
 
 form.addEventListener('input', ({target: input}) => {
-    if (input.type === 'radio') return;
+    if (input.type !== 'text') return;
     const i = fields.indexOf(input);
     if ((i === 0 || i === 1) && /^\d\d$/.test(input.value)) {
         fields[i + 1].focus();
@@ -189,17 +204,23 @@ form.addEventListener('input', ({target: input}) => {
     if (i >= 0 && fields.every(f => !f.value)) quick.value = '';
     render(true);
 });
-form.addEventListener('focusin', event => {
-    if (event.target.type === 'text' && matchMedia('(max-width: 900px)').matches) {
-        // Сохраняем в поле зрения и ввод, и табло при открытой клавиатуре.
-        setTimeout(() => {
-            if (document.activeElement !== event.target) return;
-            const height = window.visualViewport?.height || innerHeight;
-            const top = event.target.getBoundingClientRect().top;
-            if (top > height - 244) window.scrollBy(0, top - Math.max(36, height - 244));
-        }, 280);
-    }
-});
+// iOS уменьшает видимую область клавиатурой без изменения размера страницы.
+const viewport = window.visualViewport;
+function fitKeyboard() {
+    const editing = form.contains(document.activeElement) && document.activeElement.type === 'text';
+    const reduced = editing && viewport?.scale === 1 && viewport.height < innerHeight - 60;
+    const height = reduced ? Math.floor(viewport.height) : 0;
+    const offset = reduced ? Math.max(0, Math.min(innerHeight - height, viewport.offsetTop)) : 0;
+    document.body.style.setProperty('--visible-height', reduced ? height + 'px' : '');
+    document.body.style.setProperty('--visible-offset', offset ? Math.floor(offset) + 'px' : '');
+    document.body.toggleAttribute('data-editing', editing);
+}
+viewport?.addEventListener('resize', fitKeyboard);
+viewport?.addEventListener('scroll', fitKeyboard);
+form.addEventListener('focusin', fitKeyboard);
+form.addEventListener('focusout', () => requestAnimationFrame(fitKeyboard));
+$('done').onclick = () => document.activeElement.blur();
+
 form.addEventListener('keydown', event => {
     if (event.key === 'Enter' && event.target === activeInputs().at(-1)) {
         event.preventDefault();
@@ -254,6 +275,19 @@ $('reset').onclick = () => {
     keepDraft();
 };
 $('help').onclick = () => $('guide-dialog').showModal();
+const menu = $('mobile-menu');
+const footer = document.querySelector('.footer');
+$('open-menu').onclick = () => {
+    menu.append(footer);
+    menu.showModal();
+};
+menu.addEventListener('close', () => menu.before(footer));
+menu.addEventListener('click', event => {
+    const action = event.target.closest('[data-action]');
+    if (!action) return;
+    menu.close();
+    $(action.dataset.action).click();
+});
 $('share').onclick = () => { if (result) showSharing(result); };
 
 $('pace-label').onclick = () => {
