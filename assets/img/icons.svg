@@ -18,5 +18,4 @@
   <symbol id="timer" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 0v4m0 8 3-3m3-3 2-2"/></symbol>
   <symbol id="waves" viewBox="0 0 24 24"><path d="M2 6q2.5-3 5 0t5 0 5 0 5 0M2 12q2.5-3 5 0t5 0 5 0 5 0M2 18q2.5-3 5 0t5 0 5 0 5 0"/></symbol>
   <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
-  <symbol id="fina" viewBox="0 0 100 100"><path d="M27.005 20.051H72.995V30.824H41.156V46.101H69.095V56.673H41.156V79.949H27.005Z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></symbol>
 </svg>

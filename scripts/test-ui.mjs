@@ -196,6 +196,12 @@ async function mobileScreen() {
             const top = visualViewport.offsetTop + parseFloat(paddingTop);
             const bottom = visualViewport.offsetTop + visualViewport.height - parseFloat(paddingBottom);
             const errors = [];
+            const authors = [...document.querySelectorAll('.byline')].filter(el => el.offsetWidth);
+            if (authors.length !== 1) errors.push('Не видна подпись');
+            for (const link of authors) {
+                const r = link.getBoundingClientRect();
+                if (!link.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2))) errors.push('Подпись перекрыта');
+            }
             if (document.documentElement.scrollHeight > innerHeight || scrollY) errors.push('Прокрутка');
             for (const el of document.querySelectorAll('.input-box, #score, #metric, #error, #save, #share, #reset, #open-menu, #pace-label, #done')) {
                 if (!el.offsetWidth) continue;
@@ -394,8 +400,8 @@ async function nativeLinks() {
     await page.goto(origin);
     assert.ok(!await page.isVisible('#install-btn'));
     await page.fill('#t-quick','27,01');
-    for (const id of ['author-exit', 'blog-exit']) {
-        const link = page.locator('#' + id);
+    for (const selector of ['.identity .byline', '#author-exit', '#blog-exit']) {
+        const link = page.locator(selector);
         await link.click();
         assert.equal(await page.evaluate(() => window.openedUrl), await link.getAttribute('href'));
         assert.equal(await page.textContent('#metric'), '399');

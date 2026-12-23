@@ -52,12 +52,6 @@ async function faviconICO(svg) {
     await writeFile('favicon.ico', Buffer.concat(chunks));
 }
 
-// В шапке только буква, в цвет названия. Подложка остаётся у иконок приложения.
-const spriteFile = `${img}/icons.svg`;
-const sprite = await readFile(spriteFile, 'utf8');
-const symbol = `  <symbol id="fina" viewBox="0 0 100 100"><path d="${markPath}" fill="currentColor" stroke="currentColor" stroke-width="${markStroke}" stroke-linejoin="round"/></symbol>`;
-await writeFile(spriteFile, sprite.replace(/  <symbol id="fina".*<\/symbol>\n/, '').replace('</svg>', symbol + '\n</svg>'));
-
 const favicon = icon(16);
 await writeFile(`${img}/icon.svg`, favicon);
 await faviconICO(favicon);

@@ -19,7 +19,9 @@
         --space: clamp(6px, 2.6cqh - 10px, 18px);
         --bar: clamp(46px, 7cqh, 68px);
     }
-    .top { flex: none }
+    .top { flex: none; position: static }
+    .identity:has(.expiry:not([hidden])) .product { font-size: 13px }
+    .identity:has(.expiry:not([hidden])) .byline { padding-top: 2px }
     .bar { min-height: var(--bar); max-width: 840px }
     .bar nav { gap: 0 }
     .bar nav > :is(button, a) { width: 44px; position: relative }
@@ -28,7 +30,7 @@
     #open-menu { display: inline-flex }
     /* Уведомление об обновлении не закрывает кнопки под результатом. */
     #update-toast, body:has(#update-toast:not([hidden])) .product { display: none }
-    body:has(#update-toast:not([hidden])) #mobile-update { display: inline-flex; font-size: 14px; gap: 4px }
+    body:has(#update-toast:not([hidden])) #mobile-update { display: inline-flex; min-height: 24px; font-size: 14px; gap: 4px }
     #fav-count { font-size: 10px; position: absolute; top: 2px; right: 0; background: var(--bz-ink); color: var(--bz-canvas); padding: 2px 4px; border-radius: 2px }
     .title-row { position: absolute; margin: 0; width: 1px; height: 1px; min-height: 0; overflow: hidden; clip-path: inset(50%) }
     #help { display: none }
@@ -85,7 +87,7 @@
     #hint { display: none }
     #error:not(:empty) { padding-top: 4px }
     .below { display: none }
-    .product .expiry { display: block; font-size: 11px; margin-top: 2px; font-weight: 500 }
+    .product .expiry { display: block; font-size: 11px; font-weight: 500 }
 
     .score { --pad: clamp(12px, 4vw, 24px); position: relative; overflow: visible; min-height: min-content }
     .has-result:not(.show-actual) .context { display: none }
@@ -220,7 +222,7 @@
 
 @container phone (width < 318px) {
     .top, .workspace { --edge: 8px }
-    .product svg, #mobile-update svg { display: none }
+    #mobile-update svg { display: none }
     .mode .options span { gap: 4px; font-size: 14px }
 }
 
@@ -321,7 +323,6 @@
     .input-box { font-size: 19px; padding-left: 6px }
     .metric-label, .context { font-size: 11px }
     #targets button { font-size: 10px }
-    .bar .product svg { width: 24px; height: 24px }
 }
 @container phone (min-width: 448px) and (min-height: 425px) and (max-height: 660px) {
     .choices legend:not(.sr-only) { position: static; width: auto; height: auto; clip-path: none; margin-bottom: 4px }
@@ -337,10 +338,14 @@
 
 /* Когда панели браузера занимают часть экрана, шапка помещается над левой колонкой. */
 @container phone (width >= 448px) and (height < 300px) {
-    .top { margin-bottom: -46px; border: 0; z-index: 1; align-self: center; width: min(100% - var(--edge) * 2, 920px); pointer-events: none }
+    .top { margin-bottom: -48px; border: 0; background: transparent; z-index: 1; align-self: center; width: min(100% - var(--edge) * 2, 920px); pointer-events: none }
     .bar { width: calc((100% - 20px) * .51); margin: 0; pointer-events: auto }
-    .product span, #mobile-update span { display: none }
-    .choices { padding-top: 46px }
+    .identity { width: clamp(76px, 49cqw - 190px, 112px) }
+    .identity .product { font-size: clamp(12px, 2.4cqw, 17px) }
+    .identity .byline { font-size: 10px; letter-spacing: 0 }
+    #mobile-update svg { display: none }
+    .bar nav > :is(button, a), .bar .tools .icon-btn { width: clamp(32px, 8cqw - 4px, 44px) }
+    .choices { padding-top: 48px }
 }
 
 /* С открытой клавиатурой оставляем в поле зрения ввод и результат. */
@@ -348,6 +353,11 @@
     /* Android WebView 133 иногда не перерисовывает верхние строки при открытии клавиатуры. */
     [data-editing] :is(.editing-summary, .entry-label, .input-box, .hero, .line) { transform: translateZ(0) }
     [data-editing] .top, [data-editing] .choices { display: none }
+    [data-editing] .entry-label { gap: 6px }
+    [data-editing] .entry-label .quiet { flex: none }
+    [data-editing] .entry-label .byline { display: inline-flex; align-items: center; min-height: 26px; font-size: 10px; letter-spacing: .04em }
+    [data-editing] #time-label { line-height: 14px; min-width: 0 }
+    [data-editing] .time-suffix, [data-editing] .points-suffix { display: none }
     [data-editing] .workspace { grid-template-rows: 1fr; padding-block: 4px }
     [data-editing] .calculator { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(min-content, 1fr) }
     [data-editing] form { display: block }
@@ -371,6 +381,14 @@
 @container phone ((width < 448px) and (height < 242px)) or (height < 165px) {
     [data-editing] #result .line, [data-editing] #guide { display: none }
     [data-editing] .hero { border-bottom: 0; border-radius: 7px }
+}
+/* Рядом с кнопкой остаются подпись и отформатированное время. */
+@container phone ((width < 370px) and (height < 460px)) or ((448px <= width < 680px) and (height < 292px)) {
+    [data-editing] .entry-label, [data-editing] .entry-label .quiet { font-size: 12px }
+}
+@container phone (448px <= width < 680px) and (height < 292px) {
+    [data-editing] .entry-label .byline { margin-right: auto; letter-spacing: 0 }
+    [data-editing] .entry-label #time-label, [data-editing] .entry-label label { position: absolute; clip-path: inset(50%) }
 }
 @container phone (height < 162px) {
     [data-editing] .editing-summary { display: none }

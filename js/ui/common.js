@@ -40,7 +40,9 @@ document.addEventListener('themechange', event => {
     if (event.detail?.manual) trackGoal('theme_toggle', {lik: nativeTheme()});
 });
 $('qr-btn')?.addEventListener('click', () => trackGoal('open_qr'));
-$('author-exit')?.addEventListener('click', () => trackGoal('to_site'));
+document.querySelectorAll('#author-exit, .byline').forEach(link => {
+    link.addEventListener('click', () => trackGoal('to_site'));
+});
 $('blog-exit')?.addEventListener('click', () => trackGoal('to_blog'));
 
 export function icon(name) {

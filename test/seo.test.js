@@ -96,11 +96,16 @@ test('Одна каноническая ссылка, уникальные на�
     }
 });
 
-test('В шапке каждой страницы стоит отдельная F, во вкладке остаётся иконка приложения', () => {
+test('В шапке название и подпись автора ведут по разным ссылкам, иконка остаётся во вкладке', () => {
     for (const html of [...routes.map(page), page('/qr/'), read('404.html')]) {
-        const product = html.match(/<a class="product"[^>]*>([\s\S]*?)<\/a>/)[1];
-        assert.ok(product.includes('href="/assets/img/icons.svg#fina"'));
-        assert.ok(!product.includes('/assets/img/icon.svg'));
+        const header = html.match(/<header[\s\S]*?<\/header>/)[0];
+        const product = header.match(/<a class="product" href="\/"[^>]*>(.*?)<\/a>/)[1];
+        assert.match(product, /FINA Points/);
+        assert.doesNotMatch(product, /<svg|<img/);
+        const link = header.match(/<a class="byline" (.*?)>BY BOROZDOV<\/a>/)[1];
+        assert.equal(new URL(link.match(/href="([^"]+)"/)[1]).origin, 'https://borozdov.ru');
+        assert.match(link, /target="_blank"/);
+        assert.match(link, /rel="author noopener"/);
         assert.ok(html.includes('rel="icon" href="/assets/img/icon.svg"'));
     }
 });

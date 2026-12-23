@@ -205,7 +205,7 @@ form.addEventListener('input', ({target: input}) => {
 // iOS уменьшает видимую область клавиатурой без изменения размера страницы.
 const viewport = window.visualViewport;
 function fitKeyboard() {
-    const editing = form.contains(document.activeElement) && document.activeElement.type === 'text';
+    const editing = form.contains(document.activeElement) && document.activeElement.matches('input[type=text], .byline');
     const reduced = editing && viewport?.scale === 1 && viewport.height < innerHeight - 60;
     const height = reduced ? Math.floor(viewport.height) : 0;
     const offset = reduced ? Math.max(0, Math.min(innerHeight - height, viewport.offsetTop)) : 0;

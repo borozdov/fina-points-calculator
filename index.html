@@ -108,8 +108,11 @@
     <a href="/#calculator" class="skip">К расчёту</a>
     <header class="top">
         <div class="wrap bar">
-            <a class="product" href="/" aria-label="FINA Points, главная"><svg aria-hidden="true"><use href="/assets/img/icons.svg#fina"/></svg><span>FINA Points<span class="expiry" id="expired" hidden>База устарела</span></span></a>
-            <button type="button" id="mobile-update" aria-label="Обновить приложение"><svg aria-hidden="true"><use href="/assets/img/icons.svg#download"/></svg><span>Обновить</span></button>
+            <div class="identity">
+                <a class="product" href="/" aria-label="FINA Points, главная"><span>FINA Points<span class="expiry" id="expired" hidden>База устарела</span></span></a>
+                <button type="button" id="mobile-update" aria-label="Обновить приложение"><svg aria-hidden="true"><use href="/assets/img/icons.svg#download"/></svg><span>Обновить</span></button>
+                <a class="byline" href="https://borozdov.ru/?utm_source=fina.borozdov.ru&amp;utm_medium=referral&amp;utm_campaign=author_header" target="_blank" rel="author noopener" aria-label="BY BOROZDOV — сайт Никиты Бороздова, откроется в новой вкладке" title="borozdov.ru">BY BOROZDOV</a>
+            </div>
             <nav aria-label="Приложение">
                 <a href="/tablica-ochkov/" aria-label="Таблицы очков FINA" title="Таблицы очков FINA"><svg aria-hidden="true"><use href="/assets/img/icons.svg#table"/></svg><span>Таблицы</span></a>
                 <button type="button" id="fav-toggle" aria-label="Избранное" title="Избранное" aria-haspopup="dialog"><svg aria-hidden="true"><use href="/assets/img/icons.svg#bookmark"/></svg><span>Избранное</span> <b id="fav-count" hidden></b></button>
@@ -191,6 +194,7 @@
                     <div id="f-time">
                         <div class="entry-label">
                             <span id="time-label">Время<span class="time-suffix"> заплыва</span><span id="time-readout" aria-hidden="true"></span></span>
+                            <a class="byline" href="https://borozdov.ru/?utm_source=fina.borozdov.ru&amp;utm_medium=referral&amp;utm_campaign=author_header" target="_blank" rel="author noopener" aria-label="BY BOROZDOV — сайт Никиты Бороздова, откроется в новой вкладке" title="borozdov.ru">BY BOROZDOV</a>
                             <button type="button" id="change-input" class="quiet">По частям</button>
                         </div>
                         <div class="input-box" id="quick-field">
@@ -208,7 +212,7 @@
                         </div>
                     </div>
                     <div id="f-pts" hidden>
-                        <div class="entry-label"><label for="p-in">Цель в очках FINA</label></div>
+                        <div class="entry-label"><label for="p-in">Цель<span class="points-suffix"> в очках FINA</span></label><a class="byline" href="https://borozdov.ru/?utm_source=fina.borozdov.ru&amp;utm_medium=referral&amp;utm_campaign=author_header" target="_blank" rel="author noopener" aria-label="BY BOROZDOV — сайт Никиты Бороздова, откроется в новой вкладке" title="borozdov.ru">BY BOROZDOV</a></div>
                         <div class="input-box">
                             <svg aria-hidden="true"><use href="/assets/img/icons.svg#waves"/></svg>
                             <input id="p-in" type="text" inputmode="numeric" placeholder="0" aria-describedby="hint error" enterkeyhint="done">

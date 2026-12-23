@@ -53,7 +53,7 @@ code { max-width: 100%; display: inline-block; vertical-align: middle; backgroun
 .not-found { margin-bottom: 12px; font: 700 clamp(72px, 15vw, 148px)/1 var(--bz-font-mono) }
 .rank-switch { display: none }
 @media (max-width: 920px) {
-    .rank-switch { display: block; position: sticky; top: 0; z-index: 2; background: var(--bz-canvas); padding-block: 8px }
+    .rank-switch { display: block; position: sticky; top: calc(var(--safe-top) + var(--header-height) + 1px); z-index: 2; background: var(--bz-canvas); padding-block: 8px }
     .rank-switch .options { gap: 4px }
     .rank-switch span { font-size: clamp(12px, 3.8vw, 15px); padding-inline: 2px }
     .rank-switch:has([value=top]:checked) ~ .scroll tr > :nth-child(n+5),

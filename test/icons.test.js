@@ -18,10 +18,6 @@ test('Веб-иконки имеют заявленный размер и неп
     assert.ok(icon.includes(`d="${markPath}"`) && icon.includes(`stroke-width="${markStroke}"`));
     assert.doesNotMatch(icon, /<text|prefers-color-scheme/);
     assert.ok(icon.includes('fill="#ffffff"') && icon.includes('fill="#0d0d0d"'));
-    const symbol = read('assets/img/icons.svg').match(/<symbol id="fina".*?<\/symbol>/)[0];
-    assert.ok(symbol.includes(`d="${markPath}"`) && symbol.includes(`stroke-width="${markStroke}"`));
-    assert.ok(symbol.includes('fill="currentColor"') && symbol.includes('stroke="currentColor"'));
-    assert.doesNotMatch(symbol, /<rect/);
     checkPNG(readFileSync('assets/img/favicon.png'), 120, true);
     checkPNG(readFileSync('assets/img/apple-touch-icon.png'), 180, false);
     const manifest = JSON.parse(read('manifest.json'));
