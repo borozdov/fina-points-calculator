@@ -1,76 +1,55 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="dark">
+<html lang="ru" data-theme="obsidian">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport"
         content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
 
-    <!-- Without this, any URL that isn't "/" (e.g. an unknown path the server
-         falls back to index.html for) resolves every relative asset path
-         against that URL instead of the site root, breaking module scripts. -->
     <base href="/">
 
-    <!-- SEO -->
-    <title>Калькулятор очков FINA — очки FINA онлайн, расчёт баллов по плаванию | Borozdov</title>
-    <meta name="description"
-        content="Калькулятор очков ФИНА — быстрый расчёт очков FINA по времени и времени по очкам. Очки FINA для бассейнов 25м и 50м, все стили плавания, нормативы и мировые рекорды. Работает оффлайн.">
-    <meta name="keywords"
-        content="калькулятор очков фина, очки FINA, калькулятор FINA, FINA points, очки фина калькулятор, расчёт очков FINA, плавание, swimming, баллы, нормативы, разряды, мировые рекорды, 25м, 50м, вольный стиль, брасс, баттерфляй, спина, комплекс">
-    <meta name="author" content="Borozdov">
+    <title>Калькулятор очков FINA по плаванию — время и разряды</title>
+    <meta name="description" content="Рассчитай очки ФИНА по времени заплыва или узнай время на нужный балл. Бассейны 25 и 50 м, все стили, разряды ЕВСК и темп на 100 м по данным World Aquatics.">
+    <meta name="author" content="Никита Бороздов">
     <link rel="canonical" href="https://fina.borozdov.ru/">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="max-image-preview:large">
 
-    <!-- Verification -->
     <meta name="yandex-verification" content="da5519c8c03a5dce">
     <meta name="google-site-verification" content="qOwWmdq24kGcVTyxc1GL2W8TxQk63Z5lBH3NSv4hH4s" />
 
-    <!-- Open Graph (Facebook, Telegram, VK) -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Калькулятор очков FINA — очки FINA онлайн | Borozdov">
-    <meta property="og:description"
-        content="Калькулятор очков ФИНА — расчёт очков FINA по времени и времени по очкам. Бассейны 25м и 50м, нормативы и мировые рекорды.">
+    <meta property="og:title" content="Калькулятор очков FINA по плаванию — время и разряды">
+    <meta property="og:description" content="Рассчитай очки ФИНА по времени заплыва или узнай время на нужный балл. Бассейны 25 и 50 м, все стили, разряды ЕВСК и темп на 100 м по данным World Aquatics.">
     <meta property="og:url" content="https://fina.borozdov.ru/">
     <meta property="og:image" content="https://fina.borozdov.ru/assets/img/og-card.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Калькулятор очков FINA">
+    <meta property="og:image:alt" content="Калькулятор очков FINA от Никиты Бороздова">
     <meta property="og:locale" content="ru_RU">
-    <meta property="og:site_name" content="FINA Points Borozdov">
+    <meta property="og:site_name" content="FINA Points">
 
-    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Калькулятор очков FINA — очки FINA онлайн | Borozdov">
-    <meta name="twitter:description"
-        content="Калькулятор очков ФИНА — расчёт очков FINA по времени и времени по очкам.">
+    <meta name="twitter:title" content="Калькулятор очков FINA по плаванию — время и разряды">
+    <meta name="twitter:description" content="Рассчитай очки ФИНА по времени заплыва или узнай время на нужный балл. Бассейны 25 и 50 м, все стили, разряды ЕВСК и темп на 100 м по данным World Aquatics.">
     <meta name="twitter:image" content="https://fina.borozdov.ru/assets/img/og-card.png">
-    <meta name="twitter:image:alt" content="Калькулятор очков FINA">
+    <meta name="twitter:image:alt" content="Калькулятор очков FINA от Никиты Бороздова">
 
-    <!-- PWA & Icons -->
-    <!-- Файл действительно 16 и 32; 48 там нет, и заявлять его нечестно.
-         .ico идёт первым и с размерами: Google векторных иконок не читает вовсе, а
-         Chrome без явного sizes предпочитает .ico даже там, где нарисовал бы вектор. -->
-    <link rel="icon" href="/favicon.ico" sizes="32x32">
-    <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="/assets/img/favicon.png" sizes="120x120" type="image/png">
+    <link rel="icon" href="/assets/img/icon.svg" sizes="any" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" id="meta-theme-color" content="#0d0d0d">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="FINA Calc">
-    <meta name="application-name" content="FINA Calc">
-    <!-- Без этого системные виджеты (скроллбары, автозаполнение) рисуются
-         светлыми поверх обсидиана -->
+    <meta name="apple-mobile-web-app-title" content="FINA Points">
+    <meta name="application-name" content="FINA Points">
     <meta name="color-scheme" content="dark light">
-    <!-- Результат и время — цифры; iOS принимал их за телефонные номера -->
     <meta name="format-detection" content="telephone=no">
     <meta name="msapplication-TileColor" content="#0d0d0d">
     <meta name="msapplication-TileImage" content="assets/img/icon-192.png">
 
-    <!-- Стартовые экраны iOS: без них standalone-запуск показывал белый экран.
-         Файлы читает система при запуске с домашнего экрана, поэтому в предкэш
-         service worker они не добавлены. -->
     <link rel="apple-touch-startup-image" href="assets/splash/splash-1290x2796.png"
         media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
     <link rel="apple-touch-startup-image" href="assets/splash/splash-1179x2556.png"
@@ -82,501 +61,294 @@
     <link rel="apple-touch-startup-image" href="assets/splash/splash-750x1334.png"
         media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 
-    <!-- Структурированные данные.
-
-         WebApplication убран намеренно: Google показывает по нему что-либо только при
-         aggregateRating или review из настоящих отзывов, выдумывать их нельзя, а без них
-         разметка не давала ничего. Яндекс её и вовсе не читает — из JSON-LD он документирует
-         только хлебные крошки и Q&A, и на ранжирование разметка у него не влияет.
-
-         Остаётся WebSite: он называет сайт для поисковика, и это единственное, что здесь
-         может быть показано. Хлебные крошки размечены на страницах, где они есть. -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "WebSite",
         "name": "FINA Points",
-        "alternateName": ["Калькулятор очков FINA", "Очки FINA", "World Aquatics Points"],
+        "alternateName": "Калькулятор очков FINA",
         "url": "https://fina.borozdov.ru/",
         "inLanguage": "ru",
         "author": {
             "@type": "Person",
-            "name": "Nikita Borozdov",
-            "url": "https://borozdov.ru"
+            "name": "Никита Бороздов",
+            "url": "https://borozdov.ru/"
         }
     }
     </script>
 
-    <!-- Security -->
-    <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="referrer" content="strict-origin-when-cross-origin">
 
-    <!-- Preload JS modules to avoid waterfall -->
-    <link rel="modulepreload" href="js/app.js">
-    <link rel="modulepreload" href="js/data/constants.js">
-    <link rel="modulepreload" href="js/data/standards.js">
-    <link rel="modulepreload" href="js/helpers/utils.js">
-    <link rel="modulepreload" href="js/core/Calculator.js">
-    <link rel="modulepreload" href="js/core/Storage.js">
-    <link rel="modulepreload" href="js/ui/Share.js">
-    <link rel="modulepreload" href="js/ui/PWAInstall.js">
-    <link rel="modulepreload" href="js/ui/Onboarding.js">
-    <link rel="modulepreload" href="js/ui/NativeChrome.js">
-
-    <!-- Preconnect for analytics -->
-    <link rel="preconnect" href="https://mc.yandex.ru">
-
-    <!-- Fonts: свои .woff2, @font-face в css/style.css. Предзагружаем латиницу и
-         кириллицу — их требует первый экран, остальное подтянется по мере надобности. -->
-    <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-
-    <!-- Theme init (prevent flash) -->
-    <script>
-        (function () {
-            try {
-                // Автопереключение убрано: системная тема — только стартовое
-                // значение при первом визите, дальше решает исключительно
-                // ручной выбор из localStorage.
-                var stored = localStorage.getItem('fina_lik');
-                var theme = (stored === 'dark' || stored === 'light')
-                    ? stored
-                    : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-                document.documentElement.setAttribute('data-theme', theme);
-                // Красим системную плашку сразу, а не после загрузки модуля:
-                // иначе у светлого пользователя первый кадр всегда обсидиановый
-                var mt = document.getElementById('meta-theme-color');
-                if (mt) mt.content = theme === 'light' ? '#fafafa' : '#0d0d0d';
-            } catch (e) { }
-        })();
-    </script>
-    <link rel="stylesheet" href="css/style.css">
-    <style>
-        /* Splash Screen */
-        #splash-screen {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: #0d0d0d;
-            z-index: 99999;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-direction: column;
-            transition: opacity 0.3s ease, visibility 0.3s;
-        }
-        html[data-theme="light"] #splash-screen {
-            background: #fafafa;
-        }
-        #splash-screen.hidden {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-        }
-        .splash-content {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 40px;
-            animation: splashFadeIn 0.3s ease forwards;
-        }
-        .splash-logo {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            line-height: 1.1;
-        }
-        .splash-logo-top {
-            font-family: 'Inter', system-ui, sans-serif;
-            font-size: 2.4rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: -0.02em;
-            color: #fafafa;
-            text-align: center;
-        }
-        html[data-theme="light"] .splash-logo-top {
-            color: #0d0d0d;
-        }
-        .splash-logo-bottom {
-            font-family: 'Inter', system-ui, sans-serif;
-            font-size: 0.75rem;
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 0.12em;
-            color: #8a8a8a;
-            margin-top: 12px;
-            margin-right: -0.12em;
-        }
-        html[data-theme="light"] .splash-logo-bottom {
-            color: #6b6b6b;
-        }
-        .splash-loader {
-            width: 36px;
-            height: 36px;
-            border: 2px solid #2e2e2e;
-            border-top-color: #fafafa;
-            border-radius: 50%;
-            animation: splashSpin 0.8s linear infinite;
-        }
-        html[data-theme="light"] .splash-loader {
-            border-color: #e4e4e4;
-            border-top-color: #0d0d0d;
-        }
-        @keyframes splashSpin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        @keyframes splashFadeIn {
-            0% { opacity: 0; transform: translateY(8px); }
-            100% { opacity: 1; transform: translateY(0); }
-        }
-    </style>
+    <link rel="preload" href="/assets/img/wave.svg" as="image" type="image/svg+xml" fetchpriority="high">
+    <script src="/js/theme.js"></script>
+    <link rel="preload" href="/assets/fonts/BorozdovDisplay-Medium.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/fonts.css">
+    <link rel="stylesheet" href="/css/tokens.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/mobile.css">
+    <link rel="modulepreload" href="/js/core/Calculator.js">
+    <link rel="modulepreload" href="/js/data/constants.js">
+    <link rel="modulepreload" href="/js/data/standards.js">
+    <link rel="modulepreload" href="/js/helpers/utils.js">
+    <script type="module" src="/js/app.js"></script>
+    <noscript>
+        <style>
+            body:has(#calculator) { height: auto; min-height: 100svh; container-type: normal }
+            .title-row h1 .suffix { display: inline }
+            .bar nav, .title-row button, .calculator, .below, .footer nav { display: none }
+            .workspace { margin-block: 0; max-width: 680px }
+            .workspace p { margin: 16px 0; line-height: 1.55 }
+            .workspace nav a { display: flex; justify-content: start; text-decoration: underline }
+        </style>
+    </noscript>
 </head>
 
 <body>
-
-    <!-- Splash Screen -->
-    <div id="splash-screen">
-        <div class="splash-content">
-            <div class="splash-logo">
-                <span class="splash-logo-top">FINA POINTS</span>
-                <span class="splash-logo-bottom">BY BOROZDOV</span>
+    <a href="/#calculator" class="skip">К расчёту</a>
+    <header class="top">
+        <div class="wrap bar">
+            <div class="identity">
+                <a class="product" href="/" aria-label="FINA Points, главная"><span>FINA Points<span class="expiry" id="expired" hidden>База устарела</span></span></a>
+                <button type="button" id="mobile-update" aria-label="Обновить приложение"><svg aria-hidden="true"><use href="/assets/img/icons.svg#download"/></svg><span>Обновить</span></button>
+                <a class="byline" href="https://borozdov.ru/?utm_source=fina.borozdov.ru&amp;utm_medium=referral&amp;utm_campaign=author_header" target="_blank" rel="author noopener" aria-label="BY BOROZDOV — сайт Никиты Бороздова, откроется в новой вкладке" title="borozdov.ru">BY BOROZDOV</a>
             </div>
-            <div class="splash-loader"></div>
-        </div>
-    </div>
-
-    <noscript>
-        <div style="text-align:center;padding:40px 20px;font-family:system-ui,sans-serif;">
-            <p style="font-weight:600;letter-spacing:.08em;">FINA POINTS</p>
-            <p style="margin-top:12px;color:#8a8a8a;">Для работы калькулятора необходимо включить JavaScript в настройках
-                браузера.</p>
-        </div>
-    </noscript>
-
-    <main class="app">
-        <!-- Header -->
-        <div class="header-row">
-            <div>
-                <button type="button" class="logo" id="logo-reload" aria-label="FINA Points by Borozdov, обновить">
-                    <span class="logo-top">FINA POINTS</span>
-                    <span class="logo-bottom">BY BOROZDOV</span>
-                </button>
-            </div>
-            <div class="header-actions">
-                <a href="/qr/" class="icon-btn" id="qr-btn" aria-label="QR-код — поделиться приложением"
-                    title="QR-код">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <rect x="2" y="2" width="8" height="8" rx="1"></rect>
-                        <rect x="14" y="2" width="8" height="8" rx="1"></rect>
-                        <rect x="2" y="14" width="8" height="8" rx="1"></rect>
-                        <rect x="14" y="14" width="4" height="4" rx="0.5"></rect>
-                        <rect x="20" y="14" width="2" height="2" rx="0.3"></rect>
-                        <rect x="14" y="20" width="2" height="2" rx="0.3"></rect>
-                        <rect x="20" y="20" width="2" height="2" rx="0.3"></rect>
-                        <rect x="5" y="5" width="2" height="2" rx="0.3" fill="currentColor"></rect>
-                        <rect x="17" y="5" width="2" height="2" rx="0.3" fill="currentColor"></rect>
-                        <rect x="5" y="17" width="2" height="2" rx="0.3" fill="currentColor"></rect>
-                    </svg>
-                </a>
-                <button type="button" class="icon-btn" id="install-btn" aria-label="Установить приложение"
-                    title="Установить приложение" style="display: none;">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M4 16v1a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-1"></path>
-                        <polyline points="16 12 12 16 8 12"></polyline>
-                        <line x1="12" y1="16" x2="12" y2="4"></line>
-                    </svg>
-                </button>
-                <button type="button" class="icon-btn" id="theme-toggle" aria-label="Переключить тему" title="Тема">
-                    <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        aria-hidden="true">
-                        <circle cx="12" cy="12" r="4"></circle>
-                        <path d="M12 2v2"></path>
-                        <path d="M12 20v2"></path>
-                        <path d="m4.93 4.93 1.41 1.41"></path>
-                        <path d="m17.66 17.66 1.41 1.41"></path>
-                        <path d="M2 12h2"></path>
-                        <path d="M20 12h2"></path>
-                        <path d="m6.34 17.66-1.41 1.41"></path>
-                        <path d="m19.07 4.93-1.41 1.41"></path>
-                    </svg>
-                    <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        aria-hidden="true">
-                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-                    </svg>
-                </button>
-            </div>
-        </div>
-
-        <h1 class="page-title">Калькулятор очков FINA</h1>
-
-        <!-- Pool + Gender -->
-        <div class="row">
-            <div class="group">
-                <span class="label" id="pool-label">Бассейн</span>
-                <div class="seg" role="radiogroup" aria-labelledby="pool-label">
-                    <button type="button" class="seg-btn active" data-pool="SCM" role="radio"
-                        aria-checked="true">25м</button>
-                    <button type="button" class="seg-btn" data-pool="LCM" role="radio" aria-checked="false">50м</button>
+            <nav aria-label="Приложение">
+                <a href="/tablica-ochkov/" aria-label="Таблицы очков FINA" title="Таблицы очков FINA"><svg aria-hidden="true"><use href="/assets/img/icons.svg#table"/></svg><span>Таблицы</span></a>
+                <button type="button" id="fav-toggle" aria-label="Избранное" title="Избранное" aria-haspopup="dialog"><svg aria-hidden="true"><use href="/assets/img/icons.svg#bookmark"/></svg><span>Избранное</span> <b id="fav-count" hidden></b></button>
+                <div class="tools">
+                    <a class="icon-btn" href="/qr/" id="qr-btn" aria-label="QR-код приложения" title="QR-код"><svg aria-hidden="true"><use href="/assets/img/icons.svg#qr"/></svg></a>
+                    <button class="icon-btn" id="install-btn" type="button" aria-label="Установить приложение" title="Установить приложение" hidden><svg aria-hidden="true"><use href="/assets/img/icons.svg#download"/></svg></button>
+                    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Переключить тему"><svg class="when-dark" aria-hidden="true"><use href="/assets/img/icons.svg#sun"/></svg><svg class="when-light" aria-hidden="true"><use href="/assets/img/icons.svg#moon"/></svg></button>
+                    <button class="icon-btn" type="button" id="open-menu" aria-label="Меню" aria-haspopup="dialog" aria-controls="mobile-menu"><svg aria-hidden="true"><use href="/assets/img/icons.svg#menu"/></svg></button>
                 </div>
-            </div>
-            <div class="group">
-                <span class="label" id="gender-label">Пол</span>
-                <div class="seg" role="radiogroup" aria-labelledby="gender-label">
-                    <button type="button" class="seg-btn active" data-gender="Men" role="radio"
-                        aria-checked="true">М</button>
-                    <button type="button" class="seg-btn" data-gender="Women" role="radio"
-                        aria-checked="false">Ж</button>
-                </div>
-            </div>
+            </nav>
         </div>
+    </header>
 
-        <!-- Events -->
-        <div class="events-row">
-            <div class="events-section">
-                <span class="label">Стиль</span>
-                <div class="events" id="style-grid" role="radiogroup" aria-label="Стиль"></div>
-            </div>
-
-            <div class="events-section">
-                <span class="label">Дистанция</span>
-                <div class="events" id="event-grid" role="radiogroup" aria-label="Дистанция"></div>
-            </div>
+    <main class="wrap workspace" id="calculator" data-screen="app">
+        <div class="title-row">
+            <h1>Калькулятор очков<span class="suffix"> FINA</span></h1>
+            <button class="quiet" id="help" aria-label="Как считать" aria-haspopup="dialog"><svg aria-hidden="true"><use href="/assets/img/icons.svg#help"/></svg><span>Как считать</span></button>
         </div>
-
-        <!-- Calculator -->
-        <div class="calc">
-            <div class="seg mode-seg" role="radiogroup" aria-label="Режим">
-                <button type="button" class="seg-btn active" data-mode="time" role="radio" aria-checked="true">Время →
-                    Очки</button>
-                <button type="button" class="seg-btn" data-mode="points" role="radio" aria-checked="false">Очки →
-                    Время</button>
-            </div>
-
-            <form id="f-time" class="form" autocomplete="off">
-                <div class="time-row">
-                    <div class="tf"><label for="t-m">м</label><input type="text" id="t-m" maxlength="2" placeholder="0"
-                            inputmode="numeric" enterkeyhint="done"></div>
-                    <span class="sep">:</span>
-                    <div class="tf"><label for="t-s">с</label><input type="text" id="t-s" maxlength="2" placeholder="00"
-                            inputmode="numeric" enterkeyhint="done"></div>
-                    <span class="sep">.</span>
-                    <div class="tf"><label for="t-h">сот</label><input type="text" id="t-h" maxlength="2"
-                            placeholder="00" inputmode="numeric" enterkeyhint="done"></div>
-                </div>
-                <input type="text" id="t-quick" class="quick" aria-label="Время одной строкой"
-                    placeholder="или: 1:05.32 / 65.32 / 10532"
-                    inputmode="decimal" pattern="[0-9:.,]*" enterkeyhint="done">
-                <div class="result" id="r-pts" aria-live="polite">
-                    <span class="rank-badge" id="r-pts-rank"></span>
-                    <div class="result-actions">
-                        <button type="button" class="action-btn share-btn" id="share-pts" aria-label="Поделиться"
-                            title="Поделиться результатом">
-                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
-                                <polyline points="16 6 12 2 8 6"></polyline>
-                                <line x1="12" y1="2" x2="12" y2="15"></line>
-                            </svg>
-                        </button>
-                        <button type="button" class="action-btn fav-btn" id="fav-pts" aria-label="В избранное"
-                            title="Добавить в избранное">
-                            <svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <polygon
-                                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
-                                </polygon>
-                            </svg>
-                        </button>
+        <noscript>
+            <p>Для расчёта по своему времени включи JavaScript. Готовые таблицы для бассейнов 25 и 50 м и файл Excel доступны сразу.</p>
+            <nav aria-label="Справочники по плаванию">
+                <a href="/tablica-ochkov/">Таблицы очков FINA по дистанциям</a>
+                <a href="/bazovye-vremena/">Базовые времена World Aquatics</a>
+                <a href="/ochki-i-razryady/">Очки и разряды по плаванию</a>
+                <a href="/kak-rasschitat-ochki-fina/">Как рассчитать очки ФИНА</a>
+                <a href="/perevod-vremeni/">Сравнение бассейнов 25 и 50 м</a>
+                <a href="/excel/">Калькулятор и протокол в Excel</a>
+            </nav>
+        </noscript>
+        <div class="calculator">
+            <form id="form" autocomplete="off" novalidate>
+                <div class="choices">
+                    <fieldset class="mode">
+                        <legend class="sr-only">Направление расчёта</legend>
+                        <div class="options">
+                            <label><input type="radio" name="mode" value="time" checked><span>Время <svg aria-hidden="true"><use href="/assets/img/icons.svg#arrow"/></svg> Очки</span></label>
+                            <label><input type="radio" name="mode" value="points"><span>Очки <svg aria-hidden="true"><use href="/assets/img/icons.svg#arrow"/></svg> Время</span></label>
+                        </div>
+                    </fieldset>
+                    <div class="pair">
+                        <fieldset>
+                            <legend>Бассейн</legend>
+                            <div class="options">
+                                <label><input type="radio" name="pool" value="SCM" checked><span>25 м</span></label>
+                                <label><input type="radio" name="pool" value="LCM"><span>50 м</span></label>
+                            </div>
+                        </fieldset>
+                        <fieldset>
+                            <legend>Пол</legend>
+                            <div class="options">
+                                <label><input type="radio" name="gender" value="Men" checked><span>Мужчины</span></label>
+                                <label><input type="radio" name="gender" value="Women"><span>Женщины</span></label>
+                            </div>
+                        </fieldset>
                     </div>
-                    <span class="result-label">Очки FINA</span>
-                    <span class="result-val" id="r-pts-v">—</span>
-                    <div class="result-wr" id="r-pts-wr"></div>
+                    <fieldset>
+                        <legend>Стиль плавания</legend>
+                        <div class="options" id="style-grid"><label><input type="radio" name="style" value="Freestyle" checked><span>Вольный</span></label><label><input type="radio" name="style" value="Backstroke"><span>Спина</span></label><label><input type="radio" name="style" value="Breaststroke"><span>Брасс</span></label><label><input type="radio" name="style" value="Butterfly"><span>Баттерфляй</span></label><label><input type="radio" name="style" value="Medley"><span>Комплекс</span></label></div>
+                    </fieldset>
+                    <fieldset>
+                        <legend>Дистанция, м</legend>
+                        <div class="options" id="event-grid"><label><input type="radio" name="eventKey" value="50m Freestyle" checked><span>50</span></label><label><input type="radio" name="eventKey" value="100m Freestyle"><span>100</span></label><label><input type="radio" name="eventKey" value="200m Freestyle"><span>200</span></label><label><input type="radio" name="eventKey" value="400m Freestyle"><span>400</span></label><label><input type="radio" name="eventKey" value="800m Freestyle"><span>800</span></label><label><input type="radio" name="eventKey" value="1500m Freestyle"><span>1500</span></label></div>
+                    </fieldset>
+                    <div class="pickers">
+                        <label>
+                            <span class="sr-only">Стиль плавания</span>
+                            <select id="style-select"><option value="Freestyle">Вольный</option><option value="Backstroke">Спина</option><option value="Breaststroke">Брасс</option><option value="Butterfly">Баттерфляй</option><option value="Medley">Комплекс</option></select>
+                            <svg aria-hidden="true"><use href="/assets/img/icons.svg#chevron"/></svg>
+                        </label>
+                        <label>
+                            <span class="sr-only">Дистанция</span>
+                            <select id="event-select"><option value="50m Freestyle">50 м</option><option value="100m Freestyle">100 м</option><option value="200m Freestyle">200 м</option><option value="400m Freestyle">400 м</option><option value="800m Freestyle">800 м</option><option value="1500m Freestyle">1500 м</option></select>
+                            <svg aria-hidden="true"><use href="/assets/img/icons.svg#chevron"/></svg>
+                        </label>
+                    </div>
+                </div>
+                <div class="entry">
+                    <div class="editing-summary"><span id="swim-summary"></span><button class="quiet" id="done" type="button">Готово</button></div>
+                    <div id="f-time">
+                        <div class="entry-label">
+                            <span id="time-label">Время<span class="time-suffix"> заплыва</span><span id="time-readout" aria-hidden="true"></span></span>
+                            <a class="byline" href="https://borozdov.ru/?utm_source=fina.borozdov.ru&amp;utm_medium=referral&amp;utm_campaign=author_header" target="_blank" rel="author noopener" aria-label="BY BOROZDOV — сайт Никиты Бороздова, откроется в новой вкладке" title="borozdov.ru">BY BOROZDOV</a>
+                            <button type="button" id="change-input" class="quiet">По частям</button>
+                        </div>
+                        <div class="input-box" id="quick-field">
+                            <svg aria-hidden="true"><use href="/assets/img/icons.svg#timer"/></svg>
+                            <input id="t-quick" type="text" inputmode="decimal" aria-labelledby="time-label" aria-describedby="hint error" placeholder="0:00.00" enterkeyhint="done">
+                            <button type="button" class="icon-btn clear-input" aria-label="Очистить время" hidden><svg aria-hidden="true"><use href="/assets/img/icons.svg#close"/></svg></button>
+                        </div>
+                        <div class="input-box parts" id="parts" role="group" aria-labelledby="time-label" hidden>
+                            <input id="t-m" type="text" inputmode="numeric" enterkeyhint="next" aria-label="Минуты" placeholder="0" aria-describedby="hint error">
+                            <span>:</span>
+                            <input id="t-s" type="text" inputmode="numeric" enterkeyhint="next" aria-label="Секунды" placeholder="00" aria-describedby="hint error">
+                            <span>.</span>
+                            <input id="t-h" type="text" inputmode="numeric" enterkeyhint="done" aria-label="Сотые" placeholder="00" aria-describedby="hint error">
+                            <button type="button" class="icon-btn clear-input" aria-label="Очистить время" hidden><svg aria-hidden="true"><use href="/assets/img/icons.svg#close"/></svg></button>
+                        </div>
+                    </div>
+                    <div id="f-pts" hidden>
+                        <div class="entry-label"><label for="p-in">Цель<span class="points-suffix"> в очках FINA</span></label><a class="byline" href="https://borozdov.ru/?utm_source=fina.borozdov.ru&amp;utm_medium=referral&amp;utm_campaign=author_header" target="_blank" rel="author noopener" aria-label="BY BOROZDOV — сайт Никиты Бороздова, откроется в новой вкладке" title="borozdov.ru">BY BOROZDOV</a></div>
+                        <div class="input-box">
+                            <svg aria-hidden="true"><use href="/assets/img/icons.svg#waves"/></svg>
+                            <input id="p-in" type="text" inputmode="numeric" placeholder="0" aria-describedby="hint error" enterkeyhint="done">
+                            <button type="button" class="icon-btn clear-input" aria-label="Очистить очки" hidden><svg aria-hidden="true"><use href="/assets/img/icons.svg#close"/></svg></button>
+                        </div>
+                    </div>
+                    <div class="hint-row">
+                        <p id="hint"></p>
+                        <p id="error" role="alert"></p>
+                        <button type="button" id="reset" class="quiet" aria-label="Сбросить" title="Сбросить" hidden><svg aria-hidden="true"><use href="/assets/img/icons.svg#reset"/></svg>Сбросить</button>
+                    </div>
                 </div>
             </form>
 
-            <form id="f-pts" class="form hidden" autocomplete="off">
-                <input type="text" id="p-in" class="pts-input" maxlength="4" placeholder="Очки FINA"
-                    inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" aria-label="Очки FINA">
-                <div class="result" id="r-time" aria-live="polite">
-                    <span class="rank-badge" id="r-time-rank"></span>
-                    <div class="result-actions">
-                        <button type="button" class="action-btn share-btn" id="share-time" aria-label="Поделиться"
-                            title="Поделиться результатом">
-                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
-                                <polyline points="16 6 12 2 8 6"></polyline>
-                                <line x1="12" y1="2" x2="12" y2="15"></line>
-                            </svg>
-                        </button>
-                        <button type="button" class="action-btn fav-btn" id="fav-time" aria-label="В избранное"
-                            title="Добавить в избранное">
-                            <svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <polygon
-                                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
-                                </polygon>
-                            </svg>
-                        </button>
-                    </div>
-                    <span class="result-label">Время</span>
-                    <span class="result-val" id="r-time-v">—</span>
-                    <div class="result-wr" id="r-time-wr"></div>
+            <section class="score" aria-label="Результат расчёта" id="score" tabindex="-1">
+                <div class="hero">
+                    <div class="wave" aria-hidden="true"></div>
+                    <div class="metric-label" id="metric-label">Базовое время</div>
+                    <div class="metric" id="metric" data-size="short">19.90</div>
+                    <div class="context" id="metric-note">1 000 очков FINA</div>
                 </div>
-            </form>
+                <div id="guide">
+                    <div class="line">
+                        <h2>Ориентиры</h2>
+                        <a class="quiet table-link" href="/tablica-ochkov/scm/50-volnyy-stil/">Вся таблица <svg aria-hidden="true"><use href="/assets/img/icons.svg#arrow"/></svg></a>
+                    </div>
+                    <div id="targets"><button type="button"><span>500 очков</span><strong>25.07</strong><svg aria-hidden="true"><use href="/assets/img/icons.svg#chevron"/></svg></button><button type="button"><span>700 очков</span><strong>22.41</strong><svg aria-hidden="true"><use href="/assets/img/icons.svg#chevron"/></svg></button><button type="button"><span>900 очков</span><strong>20.61</strong><svg aria-hidden="true"><use href="/assets/img/icons.svg#chevron"/></svg></button></div>
+                </div>
+                <div id="result" hidden>
+                    <div class="line"><span>Разряд<span class="rank-suffix"> по времени</span></span><strong id="rank"></strong></div>
+                    <div class="line" id="next-row"><span><span id="next-label"></span><span id="next-time"></span></span><strong id="next-value"></strong></div>
+                    <div class="line" id="pace-row"><button id="pace-label" class="quiet" aria-haspopup="dialog">Темп на 100 м <svg aria-hidden="true"><use href="/assets/img/icons.svg#chevron"/></svg></button><strong id="pace"></strong></div>
+                    <div class="result-actions">
+                        <button type="button" class="btn primary" id="save" aria-pressed="false"><svg aria-hidden="true"><use href="/assets/img/icons.svg#bookmark"/></svg><span>Сохранить</span></button>
+                        <button type="button" class="btn" id="share" aria-haspopup="dialog"><svg aria-hidden="true"><use href="/assets/img/icons.svg#share"/></svg><span>Поделиться</span></button>
+                    </div>
+                </div>
+                <span class="sr-only" id="announce" role="status"></span>
+            </section>
         </div>
-
-        <!-- Favorites -->
-        <div class="history-section" id="history-section">
-            <div class="history-header">
-                <span class="label" id="fav-toggle" tabindex="0" role="button" aria-expanded="true"
-                    aria-controls="history-list" title="Свернуть/Развернуть">Избранное</span>
-                <button type="button" class="clear-btn" id="clear-history" aria-label="Очистить всё">Очистить</button>
-            </div>
-            <div class="history-collapse">
-                <div class="history-list" id="history-list"></div>
-            </div>
+        <div class="below">
+            <span id="edition">World Aquatics · SCM (25 м) 2026</span>
+            <a class="quiet table-link" id="event-table" href="/tablica-ochkov/" hidden><svg aria-hidden="true"><use href="/assets/img/icons.svg#table"/></svg>Таблица дистанции</a>
         </div>
-
-        <!-- Footer -->
-        <footer class="footer">
-            <span class="author">СДЕЛАЛ <b>NIKITA BOROZDOV</b><br>МАСТЕР СПОРТА</span>
-            <a class="author-link" id="author-exit" href="https://borozdov.ru/?utm_source=fina.borozdov.ru&amp;utm_medium=referral&amp;utm_campaign=author_footer" rel="author">
-                BOROZDOV.RU <span class="arrow" aria-hidden="true">→</span>
-            </a>
-        </footer>
     </main>
-
-    <!-- Modal PWA Install Guide -->
-    <div id="install-modal" class="modal-overlay">
-        <div class="modal-content">
-            <button type="button" id="close-modal" class="modal-close" aria-label="Закрыть">&times;</button>
-            <h3 class="modal-title">Установить приложение</h3>
-            <p class="modal-text" id="install-text">Добавьте калькулятор на главный экран для быстрого доступа и
-                оффлайн-работы без интернета.</p>
-            <div id="ios-instruction" class="modal-instruction" style="display: none;">
-                Нажмите значок <svg viewBox="0 0 24 24" fill="none" class="inline-icon" stroke="currentColor"
-                    stroke-width="2">
-                    <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
-                    <polyline points="16 6 12 2 8 6" />
-                    <line x1="12" y1="2" x2="12" y2="15" />
-                </svg> <strong>Поделиться</strong> в браузере, затем выберите <br><strong>«На экран Домой»</strong>
-            </div>
-            <button type="button" id="install-action-btn" class="modal-btn" style="display: none;">Установить</button>
+    <footer class="wrap footer">
+        <div class="author-links">
+            <a id="author-exit" href="https://borozdov.ru/?utm_source=fina.borozdov.ru&amp;utm_medium=referral&amp;utm_campaign=author_footer" target="_blank" rel="author noopener" aria-label="Сайт Никиты Бороздова, мастера спорта по плаванию, в новой вкладке">
+                <span class="signature"></span>Сайт <svg aria-hidden="true"><use href="/assets/img/icons.svg#external"/></svg>
+            </a>
+            <a id="blog-exit" href="https://blog.borozdov.ru/?utm_source=fina.borozdov.ru&amp;utm_medium=referral&amp;utm_campaign=author_footer" target="_blank" rel="noopener" aria-label="Блог Никиты Бороздова в новой вкладке">Блог <svg aria-hidden="true"><use href="/assets/img/icons.svg#external"/></svg></a>
         </div>
-    </div>
+        <nav aria-label="Справочные материалы">
+            <a class="more-help" href="/kak-rasschitat-ochki-fina/">Формула</a>
+            <a class="more-help" href="/perevod-vremeni/">Бассейны 25 и 50 м</a>
+            <a href="/bazovye-vremena/">Базовые времена</a>
+            <a href="/ochki-i-razryady/">Очки и разряды</a>
+            <a href="/excel/fina-points-calculator.xlsx" id="excel" download><svg aria-hidden="true"><use href="/assets/img/icons.svg#download"/></svg> Excel</a>
+        </nav>
+    </footer>
 
-    <!-- Install Banner -->
-    <div id="install-banner" class="install-banner" role="alert" aria-live="polite">
-        <div class="install-banner-content">
-            <div class="install-banner-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
-                    <path d="M12 18h.01"></path>
-                </svg>
-            </div>
-            <div class="install-banner-text">
-                <strong>Установите приложение</strong>
-                <span>Добавьте на рабочий стол для быстрого доступа</span>
-            </div>
-            <button type="button" class="install-banner-close" id="install-banner-close"
-                aria-label="Закрыть">&times;</button>
+    <dialog id="mobile-menu" aria-labelledby="menu-title">
+        <div class="dialog-head">
+            <h2 id="menu-title">Меню</h2>
+            <button type="button" class="icon-btn" data-close aria-label="Закрыть"><svg aria-hidden="true"><use href="/assets/img/icons.svg#close"/></svg></button>
         </div>
-        <div class="install-banner-actions">
-            <button type="button" class="install-banner-action" id="install-banner-action">Установить</button>
-            <button type="button" class="install-banner-never" id="install-banner-never">Больше не показывать</button>
+        <button type="button" data-action="help"><svg aria-hidden="true"><use href="/assets/img/icons.svg#help"/></svg>Как считать</button>
+        <a class="table-link" href="/tablica-ochkov/"><svg aria-hidden="true"><use href="/assets/img/icons.svg#table"/></svg>Таблица дистанции</a>
+        <button type="button" data-action="qr-btn"><svg aria-hidden="true"><use href="/assets/img/icons.svg#qr"/></svg>QR-код приложения</button>
+        <button type="button" data-action="install-btn" id="mobile-install" hidden><svg aria-hidden="true"><use href="/assets/img/icons.svg#download"/></svg>Установить приложение</button>
+        <p id="menu-edition"></p>
+    </dialog>
+
+    <dialog id="history" aria-labelledby="history-title">
+        <div class="dialog-head">
+            <h2 id="history-title">Избранное</h2>
+            <button type="button" class="icon-btn" data-close aria-label="Закрыть"><svg aria-hidden="true"><use href="/assets/img/icons.svg#close"/></svg></button>
         </div>
-    </div>
-
-    <!-- Toast Notification -->
-    <div id="toast" class="toast">Скопировано!</div>
-    <div id="update-toast" class="toast" style="display: flex; align-items: center;">
-        Новая версия
-        <button type="button" id="update-btn" class="toast-action">Обновить</button>
-    </div>
-
-    <script type="module" src="js/app.js"></script>
-
-    <script>
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                let refreshing = false;
-                navigator.serviceWorker.addEventListener('controllerchange', () => {
-                    if (!refreshing) {
-                        refreshing = true;
-                        window.location.reload();
-                    }
-                });
-
-                navigator.serviceWorker.register('sw.js').then(reg => {
-                    if (reg.waiting) {
-                        showUpdateToast(reg.waiting);
-                    }
-                    reg.addEventListener('updatefound', () => {
-                        const newWorker = reg.installing;
-                        newWorker.addEventListener('statechange', () => {
-                            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-                                showUpdateToast(newWorker);
-                            }
-                        });
-                    });
-                }).catch(err => console.log('SW fail: ', err));
-            });
-
-            function showUpdateToast(worker) {
-                const toast = document.getElementById('update-toast');
-                toast.classList.add('show');
-                document.getElementById('update-btn').onclick = () => {
-                    toast.classList.remove('show');
-                    worker.postMessage({ type: 'SKIP_WAITING' });
-                };
-            }
-        }
-    </script>
-    <!-- Yandex.Metrika counter -->
-    <script type="text/javascript">
-        (function () {
-            var isNative = false;
-            try {
-                isNative = !!(window.Capacitor && (
-                    (typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform()) ||
-                    (typeof window.Capacitor.getPlatform === 'function' && window.Capacitor.getPlatform() !== 'web')
-                ));
-            } catch (e) { }
-            if (isNative) return;
-
-            (function (m, e, t, r, i, k, a) {
-                m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments) };
-                m[i].l = 1 * new Date();
-                for (var j = 0; j < document.scripts.length; j++) { if (document.scripts[j].src === r) { return; } }
-                k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a)
-            })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=107084687', 'ym');
-
-            ym(107084687, 'init', { ssr: true, webvisor: true, clickmap: true, ecommerce: "dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true });
-        })();
-    </script>
-    <noscript>
-        <div><img src="https://mc.yandex.ru/watch/107084687" style="position:absolute; left:-9999px;" alt="" /></div>
-    </noscript>
-    <!-- /Yandex.Metrika counter -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const splash = document.getElementById('splash-screen');
-            if (splash) {
-                splash.classList.add('hidden');
-                setTimeout(() => { splash.remove(); }, 350);
-            }
-        });
-    </script>
+        <div id="history-list"></div>
+        <p id="no-favs">Введи время или очки и нажми «Сохранить». Избранные заплывы останутся на этом устройстве.</p>
+        <button type="button" id="clear-history" class="quiet" hidden>Очистить избранное</button>
+    </dialog>
+    <dialog id="confirm-clear" aria-labelledby="confirm-clear-title">
+        <div class="dialog-head">
+            <h2 id="confirm-clear-title">Очистить избранное?</h2>
+            <button type="button" class="icon-btn" data-close aria-label="Закрыть"><svg aria-hidden="true"><use href="/assets/img/icons.svg#close"/></svg></button>
+        </div>
+        <p>Все сохранённые заплывы исчезнут с этого устройства.</p>
+        <div class="dialog-actions"><button type="button" class="btn" id="cancel-clear">Отмена</button><button class="btn primary" id="accept-clear">Очистить</button></div>
+    </dialog>
+    <dialog id="splits-dialog" aria-labelledby="splits-dialog-title">
+        <div class="dialog-head">
+            <h2 id="splits-dialog-title">Раскладка по дистанции</h2>
+            <button type="button" class="icon-btn" data-close aria-label="Закрыть"><svg aria-hidden="true"><use href="/assets/img/icons.svg#close"/></svg></button>
+        </div>
+        <p id="splits-summary"></p>
+        <div class="options" id="steps" role="group" aria-label="Длина отрезка"></div>
+        <table>
+            <thead><tr><th scope="col">Метры</th><th scope="col">Отрезок</th><th scope="col">С начала</th></tr></thead>
+            <tbody id="splits-list"></tbody>
+        </table>
+    </dialog>
+    <dialog id="sharing" aria-labelledby="sharing-title">
+        <div class="dialog-head">
+            <h2 id="sharing-title">Поделиться<span> результатом</span></h2>
+            <button type="button" class="icon-btn" data-close aria-label="Закрыть"><svg aria-hidden="true"><use href="/assets/img/icons.svg#close"/></svg></button>
+        </div>
+        <div id="share-preview"></div>
+        <button class="btn" id="copy"><svg aria-hidden="true"><use href="/assets/img/icons.svg#link"/></svg>Скопировать ссылку</button>
+        <input id="copy-field" readonly aria-label="Ссылка на результат" hidden>
+        <button class="btn primary" id="send"><svg aria-hidden="true"><use href="/assets/img/icons.svg#share"/></svg><span>Поделиться</span></button>
+    </dialog>
+    <dialog id="guide-dialog" aria-labelledby="guide-dialog-title">
+        <div class="dialog-head">
+            <h2 id="guide-dialog-title">Как считать</h2>
+            <button type="button" class="icon-btn" data-close aria-label="Закрыть"><svg aria-hidden="true"><use href="/assets/img/icons.svg#close"/></svg></button>
+        </div>
+        <p>Выбери бассейн, пол, стиль и дистанцию. Результат меняется сразу при вводе.</p>
+        <h3>Время → Очки</h3>
+        <p>Введи <b>1:05.32</b>, <b>65,32</b> или <b>10532</b>. Это одно и то же время. Для ввода по отдельным полям нажми «По частям».</p>
+        <h3>Очки → Время</h3>
+        <p>Введи цель от 1 до 9999. Калькулятор покажет самое медленное время, которое даёт хотя бы столько очков. Иногда за одну сотую результат меняется на несколько очков.</p>
+        <h3>Откуда берутся цифры</h3>
+        <p>Очки равны <b>1000 × (Б / В)³</b>, где Б — базовое время, В — время заплыва. Дробная часть отбрасывается. Уровень по времени дан по <a href="https://russwimming.ru/documents/players/evsk/">ЕВСК 2026–2029</a>. Для присвоения разряда важны также возраст и условия соревнований.</p>
+        <p><a href="/kak-rasschitat-ochki-fina/">Примеры расчёта очков</a> · <a href="/perevod-vremeni/">Сравнить бассейны 25 и 50 м</a> · <a href="/excel/">Калькулятор в Excel</a></p>
+        <a class="quiet" href="/bazovye-vremena/">Базовые времена World Aquatics <svg aria-hidden="true"><use href="/assets/img/icons.svg#arrow"/></svg></a>
+    </dialog>
+    <dialog id="install-modal" aria-labelledby="install-modal-title">
+        <div class="dialog-head">
+            <h2 id="install-modal-title">Установить приложение</h2>
+            <button type="button" class="icon-btn" data-close aria-label="Закрыть"><svg aria-hidden="true"><use href="/assets/img/icons.svg#close"/></svg></button>
+        </div>
+        <p id="install-text">Добавь калькулятор на главный экран, чтобы открывать его без интернета.</p>
+        <button class="btn primary" type="button" id="install-action-btn">Установить</button>
+    </dialog>
+    <div class="toast" id="toast" role="status" hidden></div>
+    <div class="toast" id="update-toast" role="status" hidden>Доступно обновление <button id="update-btn">Обновить</button></div>
 </body>
-
 </html>

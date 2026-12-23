@@ -3,12 +3,12 @@
     <color name="colorPrimary">#0d0d0d</color>
     <color name="colorPrimaryDark">#0d0d0d</color>
     <color name="colorAccent">#fafafa</color>
-    <color name="status_bar_dark">#0d0d0d</color>
-    <color name="navigation_bar_dark">#0d0d0d</color>
-    <color name="widget_background">#0d0d0d</color>
-    <color name="widget_surface">#1a1a1a</color>
-    <color name="widget_surface_2">#121212</color>
-    <color name="widget_text">#fafafa</color>
-    <color name="widget_dim">#8a8a8a</color>
-    <color name="widget_accent">#fafafa</color>
+    <color name="widget_background">#fafafa</color>
+    <color name="widget_surface">#ffffff</color>
+    <color name="widget_surface_2">#ececec</color>
+    <color name="widget_text">#0d0d0d</color>
+    <color name="widget_dim">#6b6b6b</color>
+    <color name="widget_accent">#0d0d0d</color>
+    <color name="widget_line">#e4e4e4</color>
+    <color name="widget_pressed">#28888888</color>
 </resources>

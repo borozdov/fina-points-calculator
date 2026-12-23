@@ -1,7 +1,7 @@
 {
     "id": "/",
     "name": "FINA Points Borozdov",
-    "short_name": "FINA Calc",
+    "short_name": "FINA Points",
     "description": "Калькулятор очков FINA с поддержкой нормативов по плаванию",
     "start_url": "/",
     "scope": "/",
@@ -10,8 +10,7 @@
         "standalone",
         "minimal-ui"
     ],
-    "orientation": "portrait",
-    "background_color": "#ffffff",
+    "background_color": "#0d0d0d",
     "theme_color": "#0d0d0d",
     "lang": "ru",
     "dir": "ltr",

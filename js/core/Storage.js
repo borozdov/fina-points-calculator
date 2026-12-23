@@ -1,21 +1,28 @@
+import { validResult } from '../helpers/utils.js';
+
+const KEY = 'fina_favs';
+
 export class StorageManager {
     static getFavs() {
-        return JSON.parse(localStorage.getItem('fina_favs') || '[]');
+        try {
+            const entries = JSON.parse(localStorage.getItem(KEY) || '[]');
+            if (!Array.isArray(entries)) return [];
+            // Старые записи без raw по-прежнему можно прочитать и удалить.
+            return entries.filter(item => item && (validResult(item.raw) ||
+                [item.event, item.input, item.result].every(text => typeof text === 'string')));
+        } catch {
+            return [];
+        }
     }
 
-    static saveFavs(favs) {
-        localStorage.setItem('fina_favs', JSON.stringify(favs));
-    }
-
-    static clearFavs() {
-        localStorage.removeItem('fina_favs');
-    }
-
-    static getTheme() {
-        return localStorage.getItem('fina_lik');
-    }
-
-    static saveTheme(t) {
-        localStorage.setItem('fina_lik', t);
+    static saveFavs(entries) {
+        try {
+            if (entries.length) localStorage.setItem(KEY, JSON.stringify(entries));
+            else localStorage.removeItem(KEY);
+            return true;
+        } catch {
+            // Изменения в памяти страницы остаются доступны в приватном режиме.
+            return false;
+        }
     }
 }

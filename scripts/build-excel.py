@@ -5,7 +5,7 @@ Excel-версия калькулятора: excel/fina-points-calculator.xlsx.
 достаточно перезапустить скрипт: python3 scripts/build-excel.py
 Формулы Excel пересчитает сам при открытии файла.
 """
-import re, sys
+import json, re, sys
 from pathlib import Path
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
@@ -19,19 +19,14 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else ROOT / 'excel/fina-points-calculator
 text = open(SRC, encoding='utf8').read()
 src_url = re.search(r"source:\s*'([^']+)'", text).group(1)
 editions = {p: re.search(p + r":\s*\{\s*edition:\s*'([^']+)',\s*from:\s*'([\d-]+)',\s*to:\s*'([\d-]+)'", text).groups() for p in ('SCM', 'LCM')}
-bt_block = text[text.index('export const BT'):text.index('export const RU')]
+def read_object(source, name):
+    data = source.split('export const ' + name + ' = ', 1)[1].lstrip()
+    return json.JSONDecoder().raw_decode(data)[0]
 
-def parse_gender(pool, gender):
-    pool_part = bt_block[bt_block.index(f'"{pool}"'):]
-    seg = pool_part[pool_part.index(f'"{gender}"'):]
-    seg = seg[seg.index('{') + 1:seg.index('}')]
-    return dict((k, float(v)) for k, v in re.findall(r'"([^"]+)":\s*([\d.]+)', seg))
+BT = read_object(text, 'BT')
+STYLE = read_object(text, 'STD_MAP')
+ORDER = list(BT['SCM']['Men'])
 
-STYLE = {'Freestyle': 'вольный стиль', 'Backstroke': 'на спине', 'Breaststroke': 'брасс',
-         'Butterfly': 'баттерфляй', 'Medley': 'комплекс'}
-ORDER = ['50m Freestyle', '100m Freestyle', '200m Freestyle', '400m Freestyle', '800m Freestyle', '1500m Freestyle',
-         '50m Backstroke', '100m Backstroke', '200m Backstroke', '50m Breaststroke', '100m Breaststroke', '200m Breaststroke',
-         '50m Butterfly', '100m Butterfly', '200m Butterfly', '100m Medley', '200m Medley', '400m Medley']
 def ru(ev):
     d, s = ev.split('m ')
     return f'{d} м {STYLE[s]}'
@@ -44,10 +39,10 @@ font = Font(name=F, size=10)
 bold = Font(name=F, size=10, bold=True)
 title_font = Font(name=F, size=14, bold=True)
 head_font = Font(name=F, size=10, bold=True, color='FFFFFF')
-head_fill = PatternFill('solid', fgColor='000000')
-input_fill = PatternFill('solid', fgColor='F2F2F2')
+head_fill = PatternFill('solid', fgColor='0D0D0D')
+input_fill = PatternFill('solid', fgColor='ECECEC')
 muted = Font(name=F, size=9, color='666666')
-hair = Side(style='thin', color='BFBFBF')
+hair = Side(style='thin', color='E4E4E4')
 box = Border(left=hair, right=hair, top=hair, bottom=hair)
 center = Alignment(horizontal='center', vertical='center')
 
@@ -61,7 +56,7 @@ base.append(headers)
 rows = 0
 for p, pru in POOLS:
     for g, gru in GENDERS:
-        data = parse_gender(p, g)
+        data = BT[p][g]
         for ev in ORDER:
             if ev in data:
                 rows += 1
@@ -95,20 +90,26 @@ EV_R = f"'Базовые времена'!$C$2:$C${rows + 1}"
 def base_lookup(pool, gender, ev):
     return f'SUMIFS({BASE_RANGE},{POOL_R},{pool},{G_R},{gender},{EV_R},{ev})'
 
+def points(base, time):
+    """Вычисляем очки по целым сотым, включая точные границы 343, 512 и 729."""
+    return f'INT(1000*ROUND({base}*100,0)^3/ROUND({time}*100,0)^3)'
+
 def parse_time(c):
-    """Время из ячейки: число секунд, время Excel (доля суток) или текст «1:02.35» / «28,45»."""
+    """В протоколе принимаем секунды, время Excel и минуты с секундами."""
     s = f'SUBSTITUTE(TRIM({c}),",",".")'
-    return (f'IF(ISNUMBER({c}),IF({c}<1,{c}*86400,{c}),'
-            f'IFERROR(IF(ISNUMBER(FIND(":",{s})),'
-            f'VALUE(LEFT({s},FIND(":",{s})-1))*60+_xlfn.NUMBERVALUE(MID({s},FIND(":",{s})+1,99),"."),'
-            f'_xlfn.NUMBERVALUE({s},".")),0))')
+    colon = f'FIND(":",{s})'
+    minutes = f'VALUE(LEFT({s},{colon}-1))'
+    seconds = f'_xlfn.NUMBERVALUE(MID({s},{colon}+1,99),".")'
+    parsed = (f'IF(ISNUMBER({c}),IF({c}<1,{c}*86400,{c}),'
+              f'IF(ISNUMBER({colon}),IF(AND({minutes}>=0,INT({minutes})={minutes},'
+              f'{seconds}>=0,{seconds}<60),{minutes}*60+{seconds},0),'
+              f'_xlfn.NUMBERVALUE({s},".")))')
+    return f'IFERROR(ROUND({parsed},2),0)'
 
 # --- Нормативы ЕВСК: тот же js/data/standards.js, что подписывает разряд на сайте ---
-import json
 std_text = (ROOT / 'js/data/standards.js').read_text(encoding='utf8')
-std_json = std_text[std_text.index('{', std_text.index('export const STANDARDS')):]
-STANDARDS = json.loads(std_json[:std_json.rindex('}') + 1])
-RANKS = ['МСМК', 'МС', 'КМС', 'I', 'II', 'III', 'I юн', 'II юн', 'III юн']
+STANDARDS = read_object(std_text, 'STANDARDS')
+RANKS = read_object(text, 'RANKS')
 RANK_NAME = {'МСМК': 'МСМК', 'МС': 'МС', 'КМС': 'КМС', 'I': 'I разряд', 'II': 'II разряд', 'III': 'III разряд',
              'I юн': 'I юношеский', 'II юн': 'II юношеский', 'III юн': 'III юношеский'}
 def seconds(v):
@@ -120,7 +121,7 @@ std.append(['Бассейн', 'Пол', 'Дистанция'] + [RANK_NAME[r] fo
 std_rows = 0
 for p, pru in POOLS:
     for g, gru in GENDERS:
-        events = STANDARDS[gru == 'Мужчины' and 'men' or 'women'][p == 'SCM' and '25m' or '50m']
+        events = STANDARDS[g.lower()]['25m' if p == 'SCM' else '50m']
         for ev in ORDER:
             d, st = ev.split('m ')
             times = events.get(f'{d}, {STYLE[st]}')
@@ -134,8 +135,8 @@ for p, pru in POOLS:
             std.cell(r, 13).font = muted
 assert std_rows == 70, std_rows
 std_note = std_rows + 3
-std[f'A{std_note}'] = 'Разрядные нормативы ЕВСК по плаванию: приказ Минспорта России от 06.11.2024 № 1092, действует с 26.11.2024. Время в секундах.'
-std[f'A{std_note + 1}'] = 'http://publication.pravo.gov.ru/document/0001202411150002'
+std[f'A{std_note}'] = 'ЕВСК 2026–2029 по плаванию. Приложение № 19 к приказу Минспорта России от 10.03.2026 № 201. Время в секундах.'
+std[f'A{std_note + 1}'] = 'https://russwimming.ru/documents/players/evsk/'
 for c in (std_note, std_note + 1): std[f'A{c}'].font = muted
 
 STD = f"'Нормативы'!$D$2:$L${std_rows + 1}"
@@ -167,7 +168,7 @@ lists['D1'] = 'Минуты'; lists['E1'] = 'Секунды'; lists['F1'] = 'С�
 for i, (_, pru) in enumerate(POOLS): lists.cell(i + 2, 1, pru)
 for i, (_, gru) in enumerate(GENDERS): lists.cell(i + 2, 2, gru)
 for i, ev in enumerate(ORDER): lists.cell(i + 2, 3, ru(ev))
-MINUTES, SECONDS, HUNDREDTHS = range(0, 31), range(0, 60), range(0, 100)
+MINUTES, SECONDS, HUNDREDTHS = range(0, 160), range(0, 60), range(0, 100)
 POINTS = range(1000, 99, -10)
 for col, values in ((4, MINUTES), (5, SECONDS), (6, HUNDREDTHS), (7, POINTS)):
     for i, v in enumerate(values): lists.cell(i + 2, col, v)
@@ -202,9 +203,12 @@ field(calc, 9, 'Сотые', 12, dv_hun, '00')
 
 calc['A11'] = 'Время'; calc['B11'] = '=IF(B13="","",' + fmt_time('B13') + ')'
 calc['A12'] = 'Базовое время, с'; calc['B12'] = '=' + base_lookup('$B$4', '$B$5', '$B$6')
-calc['A13'] = 'Время, с'; calc['B13'] = '=IF(N(B7)*60+N(B8)+N(B9)/100<=0,"",N(B7)*60+N(B8)+N(B9)/100)'
+calc['A13'] = 'Время, с'; calc['B13'] = ('=IFERROR(IF(AND(COUNT(B7:B9)=COUNTA(B7:B9),MIN(B7:B9)>=0,B7<1000,B8<60,B9<100,'
+               'INT(B7)=B7,INT(B8)=B8,INT(B9)=B9,SUM(B7:B9)>0),ROUND(B7*60+B8+B9/100,2),""),"")')
+calc['C13'] = '=IF(AND(B13="",COUNTA(B7:B9)>0),"Проверь время и диапазон секунд 0–59","")'
+calc['C13'].font = muted
 calc['A14'] = 'Очки FINA'; calc['A14'].font = bold
-calc['B14'] = '=IF(OR(B12=0,B13=""),"",ROUNDDOWN(1000*(B12/B13)^3,0))'
+calc['B14'] = '=IF(OR(B12=0,B13=""),"",' + points('B12', 'B13') + ')'
 calc['B14'].font = Font(name=F, size=16, bold=True)
 calc['C12'] = '=IF(B12=0,"Такой дистанции нет в этом бассейне","")'
 calc['C12'].font = muted
@@ -229,13 +233,17 @@ for r in (15, 16, 17): calc[f'B{r}'].alignment = Alignment(horizontal='right')
 calc['A19'] = 'Обратный расчёт'; calc['A19'].font = bold
 field(calc, 20, 'Нужные очки', 700, dv_pts)
 calc['A21'] = 'Нужное время'; calc['A21'].font = bold
-calc['C21'] = '=IF(OR(B12=0,N(B20)<=0),"",' + slowest_time('B12', 'B20') + ')'
+calc['C21'] = '=IF(OR(B12=0,N(B20)<1,N(B20)>9999,INT(N(B20))<>B20),"",' + slowest_time('B12', 'B20') + ')'
+calc['C20'] = '=IF(AND(B12>0,B20<>"",C21=""),"Введи целое число от 1 до 9999","")'
+calc['C20'].font = muted
+calc['A22'] = 'Фактические очки'
+calc['B22'] = '=IF(C21="","",' + points('B12', 'C21') + ')'
 calc['B21'] = '=IF(C21="","",' + fmt_time('C21') + ')'
 calc['B21'].font = Font(name=F, size=16, bold=True); calc['B21'].alignment = Alignment(horizontal='right')
 calc['C21'].font = muted; calc['C21'].number_format = '0.00'
 
-calc['A23'] = 'Формула: очки = 1000 × (базовое время / время)³, дробная часть отбрасывается.'
-calc['A24'] = 'Разряд — по нормативам ЕВСК (лист «Нормативы»). Сайт: https://fina.borozdov.ru — тот же расчёт.'
+calc['A23'] = 'Очки = 1000 × (базовое время / время)³, дробная часть отбрасывается.'
+calc['A24'] = 'Нормативы ЕВСК приведены на листе «Нормативы». Калькулятор на fina.borozdov.ru'
 for c in ('A23', 'A24'): calc[c].font = muted
 
 # --- Протокол ---
@@ -256,7 +264,7 @@ for r in range(2, N + 2):
     prot[f'E{r}'].number_format = '@'
     prot[f'J{r}'] = f'=IF(D{r}="","",' + base_lookup(f'B{r}', f'C{r}', f'D{r}') + ')'
     prot[f'K{r}'] = f'=IF(E{r}="","",' + parse_time(f'E{r}') + ')'
-    prot[f'F{r}'] = f'=IF(OR(J{r}="",K{r}="",N(J{r})=0,N(K{r})<=0),"",ROUNDDOWN(1000*(J{r}/K{r})^3,0))'
+    prot[f'F{r}'] = f'=IF(OR(J{r}="",K{r}="",N(J{r})=0,N(K{r})<=0),"",' + points(f'J{r}', f'K{r}') + ')'
     prot[f'L{r}'] = f'=IF(OR(D{r}="",N(K{r})<=0),"",IFERROR(' + std_row(f'B{r}', f'C{r}', f'D{r}') + ',""))'
     prot[f'M{r}'] = f'=IF(L{r}="","",' + unmet(f'L{r}', f'K{r}') + ')'
     prot[f'G{r}'] = f'=IF(M{r}="","",' + rank_name(f'L{r}', f'M{r}') + ')'
@@ -286,9 +294,33 @@ for ws in (calc, base, prot, std):
                 c.font = font
             elif c.font.name != F:
                 c.font = Font(name=F, size=c.font.size, bold=c.font.bold, color=c.font.color)
-for ws, widths in ((calc, [20, 22, 40]), (base, [10, 12, 24, 18, 16]), (prot, [28, 10, 12, 24, 12, 12, 16, 18, 14, 18, 12]), (std, [10, 12, 24] + [13] * 9 + [10])):
+for ws, widths in ((calc, [24, 28, 50]), (base, [12, 14, 30, 18, 16]), (prot, [28, 12, 14, 30, 14, 14, 21, 23, 18, 20, 14]), (std, [12, 14, 30] + [18] * 9 + [10])):
     for i, w in enumerate(widths):
         ws.column_dimensions[chr(65 + i)].width = w
+
+# Монохромный лист, доступный и без установки фирменных шрифтов.
+for sheet in (calc, base, prot, std):
+    sheet.sheet_view.showGridLines = False
+    sheet.sheet_format.defaultRowHeight = 20
+    sheet.row_dimensions[1].height = 30
+    if sheet != calc:
+        sheet.freeze_panes = 'A2'
+for row in (1, 2, 19, 23, 24):
+    calc.merge_cells(start_row=row, start_column=1, end_row=row, end_column=3)
+for row in (1, 19):
+    cell = calc[f'A{row}']
+    cell.font = Font(name=F, size=14 if row == 1 else 11, bold=True, color='FAFAFA')
+    cell.alignment = Alignment(vertical='center', indent=1)
+    cell.fill = head_fill
+    calc.row_dimensions[row].height = 34
+for row in (14, 21):
+    calc.row_dimensions[row].height = 30
+    calc[f'B{row}'].font = Font(name=F, size=16, bold=True, color='FAFAFA')
+    calc[f'B{row}'].fill = head_fill
+    calc[f'B{row}'].alignment = Alignment(horizontal='right', vertical='center', indent=1)
+for col in 'JK':
+    prot.column_dimensions[col].hidden = True
+std.column_dimensions['M'].hidden = True
 
 # По частоте использования: калькулятор, протокол, справочник
 wb._sheets = [calc, prot, base, std, lists]

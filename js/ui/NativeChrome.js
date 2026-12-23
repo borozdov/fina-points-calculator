@@ -1,46 +1,53 @@
-const STATUS_BAR_COLORS = {
-    dark: {
-        background: '#0d0d0d',
-        style: 'DARK'
-    },
-    light: {
-        background: '#fafafa',
-        style: 'LIGHT'
-    }
-};
-
-function getStatusBar() {
-    return window.Capacitor?.Plugins?.StatusBar || null;
+export async function syncNativeChrome(theme) {
+    const plugins = window.Capacitor?.Plugins;
+    const light = theme === 'light';
+    try {
+        await plugins?.SystemBars?.setStyle({ style: light ? 'LIGHT' : 'DARK' });
+        await plugins?.FinaChrome?.setCanvas({ light });
+    } catch { /* В старых версиях оболочки цвет задаёт система. */ }
 }
 
-function statusBarHeightToCssPx(height) {
-    if (!Number.isFinite(height) || height <= 0) return 0;
-
-    const dpr = window.devicePixelRatio || 1;
-    if (height > 48 && dpr > 1) {
-        return Math.round(height / dpr);
-    }
-
-    return Math.round(height);
+function blobToBase64(blob) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+            const dataUrl = String(reader.result || '');
+            resolve(dataUrl.includes(',') ? dataUrl.split(',')[1] : dataUrl);
+        };
+        reader.onerror = () => reject(reader.error || new Error('FileReader failed'));
+        reader.readAsDataURL(blob);
+    });
 }
 
-export function syncNativeChrome(theme) {
-    const statusBar = getStatusBar();
-    if (!statusBar) return;
+export async function nativeShare(blob, text, fileName = 'fina-result.png') {
+    const plugins = window.Capacitor?.Plugins || {};
+    const Share = plugins.Share;
+    const Filesystem = plugins.Filesystem;
 
-    const config = STATUS_BAR_COLORS[theme] || STATUS_BAR_COLORS.dark;
-    document.body.classList.add('native-app');
+    if (!Share?.share) throw new Error('Native Share plugin is not available');
+    if (!Filesystem?.writeFile) {
+        await Share.share({
+            title: 'FINA Points',
+            text,
+            dialogTitle: 'Поделиться результатом'
+        });
+        return;
+    }
 
-    Promise.resolve()
-        .then(() => statusBar.show?.())
-        .then(() => statusBar.setOverlaysWebView?.({ overlay: true }))
-        .then(() => statusBar.setBackgroundColor?.({ color: config.background }))
-        .then(() => statusBar.setStyle?.({ style: config.style }))
-        .then(() => statusBar.getInfo?.())
-        .then(info => {
-            if (!info || typeof info.height !== 'number') return;
-            document.body.classList.add('native-statusbar-overlay');
-            document.documentElement.style.setProperty('--native-statusbar-height', `${statusBarHeightToCssPx(info.height)}px`);
-        })
-        .catch(() => {});
+    const path = `share/${fileName}`;
+    const data = await blobToBase64(blob);
+    const written = await Filesystem.writeFile({
+        path,
+        data,
+        directory: 'CACHE',
+        recursive: true
+    });
+    const uri = written?.uri || (await Filesystem.getUri({ path, directory: 'CACHE' })).uri;
+
+    await Share.share({
+        title: 'FINA Points',
+        text,
+        files: [uri],
+        dialogTitle: 'Поделиться результатом'
+    });
 }

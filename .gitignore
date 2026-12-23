@@ -22,6 +22,7 @@ tmp/
 # Node/Capacitor
 node_modules/
 www/
+/dist/
 
 # Android
 android/.gradle/

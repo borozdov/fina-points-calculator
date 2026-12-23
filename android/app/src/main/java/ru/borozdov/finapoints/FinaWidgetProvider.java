@@ -6,6 +6,7 @@ import android.appwidget.AppWidgetProvider;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.net.Uri;
 import android.os.Bundle;
 import android.widget.RemoteViews;
 
@@ -15,7 +16,6 @@ import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 public class FinaWidgetProvider extends AppWidgetProvider {
     private static final String PREFS = "fina_widget_state";
@@ -39,7 +39,7 @@ public class FinaWidgetProvider extends AppWidgetProvider {
     private static final int DEFAULT_TIME_HUNDREDTHS = 1990;
     private static final int DEFAULT_POINTS = 1000;
     private static final int MIN_TIME_HUNDREDTHS = 1;
-    private static final int MAX_TIME_HUNDREDTHS = 359999;
+    private static final int MAX_TIME_HUNDREDTHS = 999999;
     private static final int MIN_POINTS = 1;
     private static final int MAX_POINTS = 9999;
     private static final int[] TIME_STEPS = new int[] {1, 10, 100, 1000};
@@ -119,10 +119,12 @@ public class FinaWidgetProvider extends AppWidgetProvider {
         double baseTime = getBaseTime(context, state.pool, state.gender, state.event);
         RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_fina_converter);
 
-        views.setTextViewText(R.id.widget_mode, state.mode.equals(MODE_TIME) ? "сек → очки" : "очки → сек");
-        views.setTextViewText(R.id.widget_pool, state.pool.equals(POOL_SCM) ? "25м" : "50м");
+        views.setTextViewText(R.id.widget_mode, state.mode.equals(MODE_TIME) ? "Время → Очки" : "Очки → Время");
+        views.setTextViewText(R.id.widget_pool, state.pool.equals(POOL_SCM) ? "25 м" : "50 м");
         views.setTextViewText(R.id.widget_gender, state.gender.equals(GENDER_MEN) ? "М" : "Ж");
         views.setTextViewText(R.id.widget_event, shortEventLabel(state.event));
+        views.setContentDescription(R.id.widget_gender, GENDER_MEN.equals(state.gender) ? "Мужчины" : "Женщины");
+        views.setContentDescription(R.id.widget_pool, POOL_SCM.equals(state.pool) ? "Бассейн 25 метров" : "Бассейн 50 метров");
 
         if (baseTime <= 0) {
             views.setTextViewText(R.id.widget_value_label, "ЗНАЧЕНИЕ");
@@ -130,18 +132,17 @@ public class FinaWidgetProvider extends AppWidgetProvider {
             views.setTextViewText(R.id.widget_result_label, "РЕЗУЛЬТАТ");
             views.setTextViewText(R.id.widget_result, "НЕТ БАЗЫ");
         } else if (state.mode.equals(MODE_TIME)) {
-            double seconds = state.timeHundredths / 100.0;
-            int points = calculatePoints(baseTime, seconds);
-            views.setTextViewText(R.id.widget_value_label, "СЕКУНДЫ · " + formatTimeStep(state.timeStepIndex));
-            views.setTextViewText(R.id.widget_value, formatTime(seconds));
+            long points = WidgetScoring.points(baseTime, state.timeHundredths);
+            views.setTextViewText(R.id.widget_value_label, "ВРЕМЯ · " + formatTimeStep(state.timeStepIndex));
+            views.setTextViewText(R.id.widget_value, WidgetScoring.formatTime(state.timeHundredths));
             views.setTextViewText(R.id.widget_result_label, "ОЧКИ FINA");
-            views.setTextViewText(R.id.widget_result, String.valueOf(points));
+            views.setTextViewText(R.id.widget_result, points > MAX_POINTS ? ">9999" : String.valueOf(points));
         } else {
-            double seconds = calculateTime(baseTime, state.points);
+            int hundredths = WidgetScoring.time(baseTime, state.points);
             views.setTextViewText(R.id.widget_value_label, "ОЧКИ · " + formatPointStep(state.pointStepIndex));
             views.setTextViewText(R.id.widget_value, String.valueOf(state.points));
             views.setTextViewText(R.id.widget_result_label, "ВРЕМЯ");
-            views.setTextViewText(R.id.widget_result, formatTime(seconds));
+            views.setTextViewText(R.id.widget_result, WidgetScoring.formatTime(hundredths));
         }
 
         views.setOnClickPendingIntent(R.id.widget_root, openAppPendingIntent(context, appWidgetId));
@@ -246,6 +247,7 @@ public class FinaWidgetProvider extends AppWidgetProvider {
         if (getBaseTime(context, pool, gender, event) > 0) {
             return event;
         }
+        if (pool.equals(POOL_LCM) && event.equals("100m Medley")) return "200m Medley";
         List<String> events = availableEvents(context, pool, gender);
         return events.isEmpty() ? "50m Freestyle" : events.get(0);
     }
@@ -297,51 +299,6 @@ public class FinaWidgetProvider extends AppWidgetProvider {
             baseTimes = new JSONObject(buffer.toString("UTF-8"));
             return baseTimes;
         }
-    }
-
-    private static int calculatePoints(double baseTime, double seconds) {
-        if (baseTime <= 0 || seconds <= 0) {
-            return 0;
-        }
-        double points = 1000 * Math.pow(baseTime / seconds, 3);
-        if (points > MAX_POINTS) {
-            return MAX_POINTS;
-        }
-        return Math.max(0, (int) Math.floor(points));
-    }
-
-    private static double calculateTime(double baseTime, int points) {
-        if (baseTime <= 0 || points <= 0) {
-            return 0;
-        }
-
-        double time = roundHundredths(baseTime / Math.pow(points / 1000.0, 1.0 / 3.0));
-        int guard = 0;
-        while (calculatePoints(baseTime, time) < points && time > 0.01 && guard++ < 10000) {
-            time = roundHundredths(time - 0.01);
-        }
-        while (time > 0.01 && calculatePoints(baseTime, roundHundredths(time - 0.01)) == calculatePoints(baseTime, time) && guard++ < 20000) {
-            time = roundHundredths(time - 0.01);
-        }
-        return time;
-    }
-
-    private static double roundHundredths(double value) {
-        return Math.round(value * 100.0) / 100.0;
-    }
-
-    private static String formatTime(double seconds) {
-        if (seconds <= 0) {
-            return "0.00";
-        }
-        double rounded = roundHundredths(seconds);
-        if (rounded < 60) {
-            return String.format(Locale.US, "%.2f", rounded);
-        }
-
-        int minutes = (int) Math.floor(rounded / 60);
-        double remaining = rounded - (minutes * 60);
-        return String.format(Locale.US, "%d:%05.2f", minutes, remaining);
     }
 
     private static int clampIndex(int index, int length) {
@@ -405,6 +362,7 @@ public class FinaWidgetProvider extends AppWidgetProvider {
     private static PendingIntent openAppPendingIntent(Context context, int appWidgetId) {
         Intent intent = new Intent(context, MainActivity.class);
         intent.setAction(Intent.ACTION_VIEW);
+        intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId);
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         return PendingIntent.getActivity(
                 context,
@@ -412,6 +370,28 @@ public class FinaWidgetProvider extends AppWidgetProvider {
                 intent,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
         );
+    }
+
+    // Открываем то же состояние, что и по обычной ссылке на заплыв.
+    static String resultQuery(Context context, int widgetId) {
+        WidgetState state = loadState(context, widgetId);
+        String[] event = state.event.split("m ");
+        String stroke = switch (event[1]) {
+            case "Backstroke" -> "back";
+            case "Breaststroke" -> "breast";
+            case "Butterfly" -> "fly";
+            case "Medley" -> "medley";
+            default -> "free";
+        };
+        boolean time = MODE_TIME.equals(state.mode);
+        return new Uri.Builder()
+                .appendQueryParameter("pool", state.pool)
+                .appendQueryParameter("sex", GENDER_MEN.equals(state.gender) ? "m" : "f")
+                .appendQueryParameter("stroke", stroke)
+                .appendQueryParameter("d", event[0])
+                .appendQueryParameter("mode", state.mode)
+                .appendQueryParameter(time ? "t" : "p", time ? String.valueOf(state.timeHundredths / 100.0) : String.valueOf(state.points))
+                .build().getEncodedQuery();
     }
 
     private static class WidgetState {

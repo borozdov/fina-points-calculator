@@ -33,15 +33,6 @@ export const BT = {
     }
 };
 
-export const RU = {
-    "50m Freestyle": "50 в/с", "100m Freestyle": "100 в/с", "200m Freestyle": "200 в/с",
-    "400m Freestyle": "400 в/с", "800m Freestyle": "800 в/с", "1500m Freestyle": "1500 в/с",
-    "50m Backstroke": "50 спина", "100m Backstroke": "100 спина", "200m Backstroke": "200 спина",
-    "50m Breaststroke": "50 брасс", "100m Breaststroke": "100 брасс", "200m Breaststroke": "200 брасс",
-    "50m Butterfly": "50 батт", "100m Butterfly": "100 батт", "200m Butterfly": "200 батт",
-    "100m Medley": "100 к/п", "200m Medley": "200 к/п", "400m Medley": "400 к/п"
-};
-
 export const STYLE_ORDER = ['Freestyle', 'Backstroke', 'Breaststroke', 'Butterfly', 'Medley'];
 export const STYLE_RU = {
     'Freestyle': 'Вольный',
@@ -53,4 +44,3 @@ export const STYLE_RU = {
 
 export const STD_MAP = { "Freestyle": "вольный стиль", "Backstroke": "на спине", "Breaststroke": "брасс", "Butterfly": "баттерфляй", "Medley": "комплекс" };
 export const RANKS = ["МСМК", "МС", "КМС", "I", "II", "III", "I юн", "II юн", "III юн"];
-

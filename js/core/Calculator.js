@@ -1,51 +1,48 @@
 import { BT, STD_MAP, RANKS } from '../data/constants.js';
-import { parseT } from '../helpers/utils.js';
+import { parseT, parseEventInfo } from '../helpers/utils.js';
 import { STANDARDS } from '../data/standards.js';
 
 export class Calculator {
     static getBase(pool, gender, eventKey) {
-        const e = BT[pool]?.[gender];
-        return (e && eventKey) ? (e[eventKey] ?? NaN) : NaN;
+        const base = BT[pool]?.[gender]?.[eventKey];
+        return Number.isFinite(base) ? base : NaN;
     }
 
-    static calcPts(b, t) {
-        return (t > 0 && isFinite(t) && isFinite(b)) ? 1000 * Math.pow(b / t, 3) : NaN;
+    // Считаем в целых сотых. Целочисленное деление отбрасывает дробь
+    // ровно один раз, без потери очка из-за погрешности на границе.
+    static calcPts(base, time) {
+        if (![base, time].every(n => Number.isFinite(n) && n >= 0.01)) return NaN;
+        const b = BigInt(Math.round(base * 100));
+        const t = BigInt(Math.round(time * 100));
+        return Number(1000n * b ** 3n / t ** 3n);
     }
 
-    static calcTime(b, p) {
-        return (p > 0 && isFinite(p) && isFinite(b)) ? b / Math.pow(p / 1000, 1 / 3) : NaN;
+    // Максимальное время, которое даёт не меньше цели. Иногда одна сотая
+    // перескакивает через целое очко: фактический балл тогда больше цели.
+    static calcTime(base, points) {
+        if (!Number.isFinite(base) || base < 0.01 || !Number.isInteger(points) || points < 1 || points > 9999) return NaN;
+        const estimate = Math.round(base * 100) * Math.cbrt(1000 / points);
+        const c = Math.round(estimate);
+        return (Calculator.calcPts(base, c / 100) >= points ? c : c - 1) / 100;
     }
 
-    /** Нормативы дистанции как [разряд, секунды], от МСМК к III юн; пусто, если их нет. */
     static getStandards(pool, gender, eventKey) {
-        if (!eventKey || gender === 'Mixed' || typeof STANDARDS === 'undefined') return [];
-        const gKey = gender.toLowerCase();
-        const pKey = pool === 'SCM' ? '25m' : '50m';
-
-        if (eventKey.includes('x')) return []; // no relays
-        const m = eventKey.match(/^(\d+)m (.*)$/);
-        if (!m || !STD_MAP[m[2]]) return [];
-
-        const eKey = `${m[1]}, ${STD_MAP[m[2]]}`;
-        const ranks = STANDARDS?.[gKey]?.[pKey]?.[eKey];
+        if (!Number.isFinite(Calculator.getBase(pool, gender, eventKey))) return [];
+        const { dist, style } = parseEventInfo(eventKey);
+        const course = pool === 'SCM' ? '25m' : '50m';
+        const ranks = STANDARDS[gender.toLowerCase()]?.[course]?.[dist + ', ' + STD_MAP[style]];
         if (!ranks) return [];
-        return RANKS.filter(r => ranks[r]).map(r => [r, parseT(ranks[r])]);
+        return RANKS.filter(rank => ranks[rank]).map(rank => [rank, parseT(ranks[rank])]);
     }
 
-    static getRank(pool, gender, eventKey, t) {
-        if (isNaN(t) || t <= 0) return "";
-        const met = Calculator.getStandards(pool, gender, eventKey).find(([, rt]) => t <= rt);
-        return met ? met[0] : "";
+    static getRank(pool, gender, eventKey, time) {
+        if (!Number.isFinite(time) || time <= 0) return '';
+        return Calculator.getStandards(pool, gender, eventKey).find(([, t]) => time <= t)?.[0] || '';
     }
 
-    /*
-      Ближайший разряд, которого время ещё не закрывает, и его норматив. Как на
-      razryad.borozdov.ru: самый медленный из невыполненных. Null, когда закрыт МСМК
-      или нормативов у дистанции нет.
-    */
-    static getNextRank(pool, gender, eventKey, t) {
-        if (isNaN(t) || t <= 0) return null;
-        const next = Calculator.getStandards(pool, gender, eventKey).reverse().find(([, rt]) => rt < t);
+    static getNextRank(pool, gender, eventKey, time) {
+        if (!Number.isFinite(time) || time <= 0) return null;
+        const next = Calculator.getStandards(pool, gender, eventKey).reverse().find(([, t]) => t < time);
         return next ? { rank: next[0], time: next[1] } : null;
     }
 }

@@ -1,174 +1,132 @@
-/*
-  Стили статических страниц. Собирается scripts/build-pages.mjs — правьте генератор, не этот файл.
-  Токены лика и @font-face вырезаны из css/style.css, чтобы цвет и шрифт были одни на весь сайт.
-*/
-:root {
-    --font: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --mono: 'JetBrains Mono', 'Berkeley Mono', ui-monospace, 'SF Mono', Menlo, monospace;
-    --tr: 0.15s ease;
+/* Таблицы, QR и страница 404 используют ту же шапку и роли, что и приложение. */
+.article { margin-block: 40px 64px; max-width: 960px }
+.article h1 { margin-bottom: 20px; max-width: 27ch; overflow-wrap: anywhere }
+.article h1 .course { display: block; font-size: clamp(17px, 2vw, 23px); font-weight: 500; color: var(--bz-soft); margin-top: 8px }
+.article h2 { font-size: 24px; margin: 36px 0 12px }
+.article p, .article ol { max-width: 68ch; font-size: 17px; line-height: 1.55; margin-block: 12px; color: var(--bz-soft) }
+.article ol { padding-left: 22px }
+.article ol li + li { margin-top: 8px }
+.article :is(p, ol) a, .compare a { color: var(--bz-ink); text-decoration: underline; text-underline-offset: 3px }
+.article .note { color: var(--bz-muted); font-size: 14px; margin-bottom: 16px }
+code { max-width: 100%; display: inline-block; vertical-align: middle; background: var(--bz-inset); padding: 2px 6px; font: 500 min(4vw, 16px)/1.45 var(--bz-font-mono); white-space: normal }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; font-size: 13px; color: var(--bz-muted); margin-bottom: 16px }
+.crumbs a { font-weight: 500; min-height: 36px }
+.crumbs span { color: var(--bz-soft) }
+.article .btn { padding-inline: 18px }
+.related { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 36px; border-top: 1px solid var(--bz-line); padding-top: 12px }
+.related a, .compare a { min-height: 44px; font-size: 15px; font-weight: 500 }
+.related a:hover { text-decoration: underline; text-underline-offset: 4px }
+.scroll small { display: inline-block; min-width: 9ch; color: var(--bz-soft); font-size: 13px }
+.compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: var(--bz-inset); border: 1px solid var(--bz-line);
+    border-radius: var(--bz-radius-panel); padding: clamp(12px, 3vw, 24px); gap: 16px; margin: 24px 0; max-width: 720px }
+.compare label { min-width: 0; font-size: 14px; color: var(--bz-soft); font-weight: 500 }
+.compare :is(select,input) { display: block; margin-top: 6px; min-height: 46px; width: 100%; font: inherit; font-size: 16px; padding: 6px 10px;
+    color: var(--bz-ink); background: var(--bz-surface); border: 1px solid var(--bz-strong); border-radius: var(--bz-radius-control) }
+.compare input { font-family: var(--bz-font-mono) }
+.compare output { grid-column: 1 / -1; font: 600 clamp(16px, 3vw, 21px)/1.4 var(--bz-font-mono); text-wrap: balance }
+.compare a { display: flex; align-items: center; grid-column: 1 / -1; margin-top: -12px; width: fit-content }
+.links { display: flex; flex-wrap: wrap; gap: 0 24px; margin-block: 16px; color: var(--bz-soft) }
+.links a { display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px }
+.scroll { max-width: 100%; overflow: auto; border: 1px solid var(--bz-line); border-radius: var(--bz-radius-menu) }
+.scroll table { width: 100%; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; font-size: 15px }
+.scroll th, .scroll td { padding: 0 16px; height: 48px; text-align: right; font-weight: 500; white-space: nowrap }
+.scroll thead th { color: var(--bz-soft); font-size: 14px; background: var(--bz-inset) }
+.scroll th:first-child { position: sticky; left: 0; text-align: left; white-space: normal; border-right: 1px solid var(--bz-line) }
+.scroll tbody :is(th, td) { border-top: 1px solid var(--bz-line); background: var(--bz-surface) }
+.scroll tbody tr:nth-child(even) :is(th, td) { background: var(--bz-zebra) }
+.scroll tbody td, .scroll tbody th:not(:has(a)) { font-family: var(--bz-font-mono) }
+.scroll a { display: flex; min-height: 44px; align-items: center; min-width: 44px }
+.scroll td a { justify-content: flex-end }
+.scroll a:focus-visible { outline-offset: -2px }
+.catalog { display: grid; grid-template-columns: 1fr 1fr; gap: 40px }
+#filter { width: min(100%, 460px); padding: 12px; background: var(--bz-surface); border: 1px solid var(--bz-strong); border-radius: var(--bz-radius-control) }
+#filter::placeholder { color: var(--bz-muted) }
+.event-links { list-style: none; padding: 0; margin: 0 }
+.event-links a { display: flex; align-items: center; min-height: 52px; border-top: 1px solid var(--bz-line); font-weight: 500 }
+.event-links a::after { content: '→'; margin-left: auto; color: var(--bz-muted) }
+.standalone { display: flex; align-items: center; flex-direction: column; margin-block: auto; text-align: center; padding-block: 48px }
+.standalone h1 { font-size: clamp(24px, 4vw, 36px) }
+.standalone .btn { flex: auto }
+#qr-container { width: min(100%, 320px, 48vh); margin-block: 28px 20px; border: 1px solid var(--bz-line); border-radius: var(--bz-radius-panel); overflow: hidden }
+#qr-container canvas { width: 100%; height: auto; display: block }
+.qr-address { font: 500 16px var(--bz-font-mono) }
+.not-found { margin-bottom: 12px; font: 700 clamp(72px, 15vw, 148px)/1 var(--bz-font-mono) }
+.rank-switch { display: none }
+@media (max-width: 920px) {
+    .rank-switch { display: block; position: sticky; top: calc(var(--safe-top) + var(--header-height) + 1px); z-index: 2; background: var(--bz-canvas); padding-block: 8px }
+    .rank-switch .options { gap: 4px }
+    .rank-switch span { font-size: clamp(12px, 3.8vw, 15px); padding-inline: 2px }
+    .rank-switch:has([value=top]:checked) ~ .scroll tr > :nth-child(n+5),
+    .rank-switch:has([value=senior]:checked) ~ .scroll tr > :is(:nth-child(n+2):nth-child(-n+4), :nth-child(n+8)),
+    .rank-switch:has([value=junior]:checked) ~ .scroll tr > :nth-child(n+2):nth-child(-n+7) { display: none }
+    .rank-switch ~ .scroll th:first-child { width: 40% }
+}
+@media (hover:hover) {
+    .scroll tr:hover :is(th,td) { background: var(--bz-hover) }
+    .scroll a:hover, .event-links a:hover { text-decoration: underline; text-underline-offset: 4px }
+    .links a:hover { color: var(--bz-ink) }
+}
+@media (max-width:700px) {
+    .article { margin-block: 16px 40px }
+    .article p, .article ol { font-size: 16px }
+    .related { gap: 0 16px; margin-top: 24px }
+    .related a { font-size: 14px }
+    .compare { gap: 12px; margin: 16px 0 }
+    .compare label:nth-child(n+3) { grid-column: 1 / -1 }
+    .compare select { padding-inline: 4px }
+    .compare a { margin-top: -6px }
+    .scroll small { display: block; font-size: 12px; line-height: 1.2; margin-bottom: 4px }
+    .article h1 { margin-bottom: 12px }
+    .article h2 { margin: 24px 0 12px; font-size: 20px }
+    .bar nav > a.back { width: auto; font-size: 14px; margin-right: 8px }
+    .catalog { display: block }
+    .scroll td, .scroll th { font-size: 14px; padding-inline: 10px }
+    .scroll th:first-child { min-width: 104px; max-width: 160px; line-height: 1.3 }
+    .scroll thead th { font-size: 13px }
+    .links { gap: 0 12px }
+    .links a { font-size: 14px }
+    .dialog-actions { flex-wrap: wrap; justify-content: center }
+}
+@media (max-width:385px) {
+    .scroll td, .scroll th { padding-inline: 6px; font-size: 13px }
+    .scroll thead th { font-size: 12px }
+    .scroll th:first-child { min-width: 76px }
+    .scroll th:first-child:has(a) { min-width: 102px }
+    .article { --edge: 12px }
+    .compare { gap: 8px; margin-block: 12px; padding: 10px }
+    .compare select { padding-inline: 2px }
+    .article .btn { padding-inline: 10px; font-size: 14px }
+    .compare output { font-size: 15px }
+    .article:has(.compare) .crumbs { margin-bottom: 4px }
+    .article:has(.compare) { margin-top: 8px }
+    .bar nav > a.back svg { display: none }
+    .crumbs { gap: 6px }
+    #filter { padding-inline: 8px }
+    #filter::placeholder { font-size: 13px }
 }
 
-[data-theme="dark"] {
-    --canvas: #0d0d0d;
-    --inset: #121212;
-    --surface: #1a1a1a;
-    --hov: #212121;
-    --zebra: #161616;
-    --border: #2e2e2e;
-    --border-strong: #6b6b6b;
-    --slate: #8a8a8a;
-    --tertiary: #6b6b6b;
-    --soft: #d1d1d1;
-    --text: #fafafa;
-    --ring: rgba(250, 250, 250, 0.22);
-    --scrim: rgba(0, 0, 0, 0.7);
+/* QR-код и действия доступны на одном экране даже с системными панелями. */
+@media (max-width: 900px), (max-width: 1100px) and (max-height: 620px) {
+    body:has(#qr-container) { height: 100dvh; min-height: 0; container: qr / size }
 }
-
-[data-theme="light"] {
-    --canvas: #fafafa;
-    --inset: #ececec;
-    --surface: #ffffff;
-    --hov: #f2f2f2;
-    --zebra: #f6f6f6;
-    --border: #e4e4e4;
-    --border-strong: #8a8a8a;
-    --slate: #6b6b6b;
-    --tertiary: #8a8a8a;
-    --soft: #3d3d3d;
-    --text: #0d0d0d;
-    --ring: rgba(13, 13, 13, 0.22);
-    --scrim: rgba(13, 13, 13, 0.45);
+@container qr (height < 800px) {
+    .bar { min-height: 50px }
+    .standalone { flex: 1; justify-content: center; gap: 10px; padding-block: 8px }
+    .standalone h1 { font-size: 20px }
+    .standalone .dialog-actions { margin: 0; justify-content: center; flex-wrap: wrap }
+    .standalone .btn { min-height: 44px; font-size: 14px; padding-inline: 6px }
+    #qr-container { margin: 0; width: min(100%, 300px, max(144px, 100cqh - 260px)) }
+    .footer { display: none }
 }
-
-@font-face {
-    font-family: 'Inter';
-    font-style: normal;
-    font-weight: 400 700;
-    font-display: swap;
-    src: url('../assets/fonts/inter-cyrillic.woff2') format('woff2');
-    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-@font-face {
-    font-family: 'Inter';
-    font-style: normal;
-    font-weight: 400 700;
-    font-display: swap;
-    src: url('../assets/fonts/inter-latin.woff2') format('woff2');
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-    font-family: 'JetBrains Mono';
-    font-style: normal;
-    font-weight: 400 700;
-    font-display: swap;
-    src: url('../assets/fonts/jetbrains-mono-cyrillic.woff2') format('woff2');
-    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-@font-face {
-    font-family: 'JetBrains Mono';
-    font-style: normal;
-    font-weight: 400 700;
-    font-display: swap;
-    src: url('../assets/fonts/jetbrains-mono-latin.woff2') format('woff2');
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-* { box-sizing: border-box; }
-
-html { -webkit-text-size-adjust: 100%; }
-
-body {
-    margin: 0;
-    background: var(--canvas);
-    color: var(--text);
-    font-family: var(--font);
-    font-size: 0.875rem;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-}
-
-.wrap {
-    max-width: 480px;
-    margin: 0 auto;
-    padding: max(10px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 40px max(14px, env(safe-area-inset-left));
-}
-
-.head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--border);
-}
-
-.logo { display: flex; flex-direction: column; line-height: 1; text-decoration: none; }
-.logo-top { font-size: 1.05rem; font-weight: 600; text-transform: uppercase; letter-spacing: -0.02em; color: var(--text); }
-.logo-bottom { margin-top: 3px; font-size: 0.55rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; color: var(--slate); }
-
-.calc-link {
-    padding: 7px 12px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    color: var(--text);
-    font-size: 0.75rem;
-    text-decoration: none;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-}
-
-.calc-link:hover { border-color: var(--border-strong); }
-
-.crumbs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin: 14px 0 10px;
-    color: var(--slate);
-    font-size: 0.62rem;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-}
-
-.crumbs a { color: var(--slate); text-decoration: none; }
-.crumbs a:hover { color: var(--text); }
-.crumbs .sep { color: var(--border); }
-
-h1 { margin: 0 0 12px; font-size: 1.125rem; font-weight: 600; line-height: 1.2; text-transform: uppercase; letter-spacing: -0.02em; }
-h2 { margin: 26px 0 8px; font-size: 0.62rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; color: var(--slate); }
-
-p { margin: 0 0 10px; }
-.lead { color: var(--text); }
-.note { color: var(--slate); font-size: 0.8125rem; }
-
-code { font-family: var(--mono); font-size: 0.9em; white-space: nowrap; }
-
-a { color: var(--text); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
-a:hover { text-decoration-color: var(--text); }
-
-/* Таблица шире экрана прокручивается внутри себя, а не тащит за собой страницу. */
-.scroll { overflow-x: auto; margin: 0 0 6px; }
-
-table { width: 100%; border-collapse: collapse; font-size: 0.8125rem; }
-th, td { padding: 7px 10px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
-thead th { color: var(--slate); font-size: 0.62rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; }
-tbody th { font-weight: 400; }
-/* Заголовок встаёт над своей колонкой: числа прижаты вправо, значит и подпись тоже. */
-th:not(:first-child), td { text-align: right; }
-
-/* Любое число моноширинное и с табличными цифрами: колонки обязаны стоять столбиком. */
-.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-
-.links { margin: 0; padding: 0; list-style: none; columns: 2; }
-.links li { margin-bottom: 5px; break-inside: avoid; }
-
-.foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-top: 32px;
-    padding-top: 12px;
-    border-top: 1px solid var(--border);
-    color: var(--slate);
-    font-size: 0.7rem;
+@container qr (width >= 448px) and (height < 560px) {
+    .bar { min-height: 46px }
+    .standalone {
+        display: grid; grid-template-columns: 1fr 1.16fr; gap: 6px 16px;
+        align-content: center; justify-items: center; max-width: 680px;
+    }
+    #qr-container { grid-area: 1 / 1 / span 4; width: min(100%, 100cqh - 68px) }
+    .standalone .dialog-actions { width: min(100%, 260px); flex-direction: column }
+    .standalone h1 { font-size: clamp(17px, 4cqw, 21px) }
+    .standalone .btn { width: 100%; font-size: 13px }
+    .qr-address { font-size: 14px }
 }
