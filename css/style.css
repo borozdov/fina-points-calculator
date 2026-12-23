@@ -62,11 +62,11 @@ h3 { font-size: 16px; margin: 20px 0 4px }
 .identity { display: grid; justify-items: start }
 .identity .product { align-items: flex-end; min-height: 24px; justify-content: flex-start }
 .byline {
-    font-size: 11px; font-weight: 500; line-height: 1.2; letter-spacing: .08em;
-    color: var(--bz-muted); white-space: nowrap;
+    font-size: 10px; font-weight: var(--bz-weight-display); line-height: 1;
+    color: var(--bz-ink); white-space: nowrap;
 }
-.identity .byline { width: 100%; height: 24px; padding-top: 4px }
-.byline:is(:hover, :focus-visible) { color: var(--bz-ink); text-decoration: underline; text-underline-offset: 2px }
+.identity .byline { width: 100%; height: 24px; padding-top: 5px }
+.byline:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 2px }
 .entry-label .byline { display: none }
 .bar, .bar nav, .tools, .title-row, .line, .entry-label, .hint-row, .below, .footer, .footer nav, .dialog-head, .dialog-actions {
     display: flex;
@@ -355,7 +355,7 @@ dialog > .btn { width: 100%; margin-top: 12px }
 @media (max-width:700px) {
     :root { --edge: 16px }
     .product { font-size: 19px }
-    .byline { font-size: 10px; letter-spacing: .07em }
+    .byline { font-size: 9px }
     :root { --header-height: 60px }
     .bar nav { gap: 0 }
     .bar nav > :is(button, a) { width: 44px; position: relative }

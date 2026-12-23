@@ -342,7 +342,7 @@
     .bar { width: calc((100% - 20px) * .51); margin: 0; pointer-events: auto }
     .identity { width: clamp(76px, 49cqw - 190px, 112px) }
     .identity .product { font-size: clamp(12px, 2.4cqw, 17px) }
-    .identity .byline { font-size: 10px; letter-spacing: 0 }
+    .identity .byline { font-size: 9px }
     #mobile-update svg { display: none }
     .bar nav > :is(button, a), .bar .tools .icon-btn { width: clamp(32px, 8cqw - 4px, 44px) }
     .choices { padding-top: 48px }
@@ -355,7 +355,7 @@
     [data-editing] .top, [data-editing] .choices { display: none }
     [data-editing] .entry-label { gap: 6px }
     [data-editing] .entry-label .quiet { flex: none }
-    [data-editing] .entry-label .byline { display: inline-flex; align-items: center; min-height: 26px; font-size: 10px; letter-spacing: .04em }
+    [data-editing] .entry-label .byline { display: inline-flex; align-items: center; min-height: 26px; font-size: 9px }
     [data-editing] #time-label { line-height: 14px; min-width: 0 }
     [data-editing] .time-suffix, [data-editing] .points-suffix { display: none }
     [data-editing] .workspace { grid-template-rows: 1fr; padding-block: 4px }
@@ -387,7 +387,7 @@
     [data-editing] .entry-label, [data-editing] .entry-label .quiet { font-size: 12px }
 }
 @container phone (448px <= width < 680px) and (height < 292px) {
-    [data-editing] .entry-label .byline { margin-right: auto; letter-spacing: 0 }
+    [data-editing] .entry-label .byline { margin-right: auto }
     [data-editing] .entry-label #time-label, [data-editing] .entry-label label { position: absolute; clip-path: inset(50%) }
 }
 @container phone (height < 162px) {

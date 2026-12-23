@@ -199,6 +199,10 @@ async function mobileScreen() {
             const authors = [...document.querySelectorAll('.byline')].filter(el => el.offsetWidth);
             if (authors.length !== 1) errors.push('Не видна подпись');
             for (const link of authors) {
+                const brand = getComputedStyle(document.querySelector('.product'));
+                const caption = getComputedStyle(link);
+                if (caption.fontWeight !== brand.fontWeight || caption.fontFamily !== brand.fontFamily ||
+                    parseFloat(caption.fontSize) >= parseFloat(brand.fontSize)) errors.push('Шрифт подписи');
                 const r = link.getBoundingClientRect();
                 if (!link.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2))) errors.push('Подпись перекрыта');
             }
